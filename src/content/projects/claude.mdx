@@ -9,19 +9,24 @@ typeLabel: AI · Built with Claude
 homeSubtitle: AI · Built with Claude
 heroTile:
   size: small
+wide: true
 ---
 
 import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
+import tinyMeImg from '../../assets/images/claude/tinyme-apartment.jpg';
 
 <div class="single-col wide" style="margin-top:32px">
 <p>I use Claude to build the tools I want and can't find. These are the ones worth showing, from desktop apps to a 3D game of my apartment.</p>
 </div>
 
-<div class="cp-clusters" style="--cp-accent:#a15c3e">
+<div class="cp-clusters">
 <section class="cp-cluster">
 <h2 class="cp-cluster__title">Apps I've built</h2>
+<div class="cp-cluster__grid">
 
 <ClaudeProjectCard
+  index="01"
+  accentColor="#a15c3e"
   name="Outfit"
   rundown="A wardrobe app on my iPhone that suggests outfits from the forecast and tracks what I wear."
   skills="Spec-driven development with Claude Code · On-device ML (ONNX, WebAssembly) · Rules engine design · Automated scenario testing · Rapid iteration from daily use"
@@ -36,6 +41,8 @@ import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
 />
 
 <ClaudeProjectCard
+  index="02"
+  accentColor="#4b4a3d"
   name="Command Center"
   rundown="A desktop dashboard that pulls my calendar, email, Canvas and to-dos into one view."
   skills="Connector and API integrations · Scheduled background sync · Data modeling · UI and layout design · Automated QA with a subagent"
@@ -50,6 +57,8 @@ import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
 />
 
 <ClaudeProjectCard
+  index="03"
+  accentColor="#7d8fa6"
   name="Pickup Tracker"
   rundown="A corner widget that follows a friend from takeoff to the AB1 bus into Boulder and tells me when to leave to pick them up."
   skills="Design-first prototyping · Real-time data (flight tracking, RTD transit) · Desktop notifications · Reusable Claude skill"
@@ -63,6 +72,8 @@ import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
 />
 
 <ClaudeProjectCard
+  index="04"
+  accentColor="#93807a"
   name="Glance"
   rundown="The Windows version of Mac Preview: open, mark up, sign and convert PDFs and photos."
   skills="Full app from a plain-language spec · PDF engine (pdf.js, pdf-lib) · Image processing · Desktop app packaging"
@@ -73,12 +84,19 @@ import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
   ]}
   tryHref="https://claude.ai/artifact/J4VSi3TvR87P8dAdqAxJrr"
 />
+</div>
 </section>
 
 <section class="cp-cluster">
 <h2 class="cp-cluster__title">3D and games</h2>
+<div class="cp-cluster__grid cp-cluster__grid--single">
 
 <ClaudeProjectCard
+  index="05"
+  accentColor="#8a9678"
+  image={tinyMeImg}
+  imagePosition="50% 60%"
+  large
   name="Tiny-Me"
   rundown="A 3D browser game where you're a 15 cm robot defending my apartment from waves of ants."
   skills="Multi-agent build with subagents · Packaging learnings into reusable skills · Real space to 3D · Physics simulation (three.js, cannon-es) · PBR materials"
@@ -90,5 +108,6 @@ import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
   ]}
   tryHref="https://claude.ai/artifact/S45gAL4AnhBvy3ou1ZPq19"
 />
+</div>
 </section>
 </div>

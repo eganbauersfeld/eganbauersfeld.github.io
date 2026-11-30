@@ -11,6 +11,8 @@ import ffoctImg from '../assets/images/ffoct/setup.jpg';
 import shelfImg from '../assets/images/shelf/assembled.jpg';
 import trussImg from '../assets/images/truss/load-test.jpg';
 import turbineImg from '../assets/images/turbine/render.png';
+import tinyMeImg from '../assets/images/claude/tinyme-apartment.jpg';
+import bookletImg from '../assets/images/wool/booklet-cover.webp';
 
 // A photo behind each home tile, keyed by project id.
 // panel: tall photos sit in a right-side panel this % wide (over a blurred fill) so they aren't cropped too tight.
@@ -24,7 +26,7 @@ const tileImages: Record<string, TilePhoto> = {
   shelf: { src: shelfImg, panel: 60 },
   truss: { src: trussImg },
   steadyflow: { src: turbineImg },
-  // claude: add the Tiny-Me screenshot here, e.g. { src: tinyMeImg }
+  claude: { src: tinyMeImg, position: '50% 62%' },
 };
 
 const projects = (await getCollection('projects', (p) => p.data.listed)).sort((a, b) => a.data.index.localeCompare(b.data.index));
@@ -95,10 +97,16 @@ const smalls = projects.filter((p) => p.data.heroTile.size === 'small');
           size="small"
         />
       ))}
-      <a href="/media/" class="home__media-tile">
-        <span class="home__media-title">Media</span>
-        <span class="home__media-type">Video · Literature</span>
-      </a>
+      <ProjectTile
+        href="/media/"
+        index=""
+        title="Media"
+        typeLabel="Video · Literature"
+        accentColor="#6b4a3a"
+        image={bookletImg}
+        imagePanel={45}
+        size="small"
+      />
     </div>
   </main>
 </BaseLayout>
@@ -174,46 +182,6 @@ const smalls = projects.filter((p) => p.data.heroTile.size === 'small');
 
   .home__small-grid > :global(*) {
     height: 153px;
-  }
-
-  .home__media-tile {
-    position: relative;
-    overflow: hidden;
-    border-radius: 14px;
-    background: #6b4a3a;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 16px 18px;
-    color: var(--color-surface) !important;
-    transition: transform var(--duration-standard) var(--ease-standard);
-  }
-
-  .home__media-tile:hover {
-    transform: scale(1.01);
-    color: var(--color-surface) !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .home__media-tile {
-      transition: none;
-    }
-    .home__media-tile:hover {
-      transform: none;
-    }
-  }
-
-  .home__media-title {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 19px;
-  }
-
-  .home__media-type {
-    font-family: var(--font-body);
-    font-size: 11px;
-    color: color-mix(in srgb, var(--color-surface) 87%, transparent);
-    margin-top: 3px;
   }
 
   @media (max-width: 900px) {

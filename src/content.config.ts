@@ -26,6 +26,8 @@ const projects = defineCollection({
       .default([]),
     // false keeps the project page live but leaves it off the home tiles and the Projects list.
     listed: z.boolean().default(true),
+    // true widens the page to the home page's width (for tile grids)
+    wide: z.boolean().default(false),
     footerLine: z.string().optional(),
     externalLink: z
       .object({

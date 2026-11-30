@@ -18,7 +18,7 @@ const { Content } = await render(project);
 ---
 
 <BaseLayout title={`${data.title} — Egan Bauersfeld`}>
-  <main class="project-detail">
+  <main class:list={['project-detail', data.wide && 'project-detail--wide']}>
     <div class="project-detail__index" style={`color:${data.accentColor}`}>{data.index}</div>
     <h1 class="project-detail__title">{data.title}</h1>
     {data.byline && <div class="project-detail__byline">{data.byline}</div>}
@@ -44,6 +44,11 @@ const { Content } = await render(project);
     max-width: 880px;
     margin: 0 auto;
     padding: 56px 48px 120px;
+  }
+
+  .project-detail--wide {
+    max-width: 1280px;
+    padding: 64px 48px 100px;
   }
 
   .project-detail__index {
@@ -82,6 +87,12 @@ const { Content } = await render(project);
     font-family: var(--font-mono);
     font-size: 13px;
     color: var(--color-muted);
+  }
+
+  @media (max-width: 900px) {
+    .project-detail--wide {
+      padding: 48px 24px 80px;
+    }
   }
 
   @media (max-width: 640px) {
