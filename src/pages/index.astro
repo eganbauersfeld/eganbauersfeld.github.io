@@ -11,7 +11,6 @@ import ffoctImg from '../assets/images/ffoct/setup.jpg';
 import shelfImg from '../assets/images/shelf/assembled.jpg';
 import trussImg from '../assets/images/truss/load-test.jpg';
 import turbineImg from '../assets/images/turbine/render.png';
-import outfitImg from '../assets/images/outfit/closet.jpg';
 
 // A photo behind each home tile, keyed by project id.
 // panel: tall photos sit in a right-side panel this % wide (over a blurred fill) so they aren't cropped too tight.
@@ -25,10 +24,10 @@ const tileImages: Record<string, TilePhoto> = {
   shelf: { src: shelfImg, panel: 60 },
   truss: { src: trussImg },
   steadyflow: { src: turbineImg },
-  outfit: { src: outfitImg, panel: 55, position: '50% 0%' },
+  // claude: add the Tiny-Me screenshot here, e.g. { src: tinyMeImg }
 };
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.index.localeCompare(b.data.index));
+const projects = (await getCollection('projects', (p) => p.data.listed)).sort((a, b) => a.data.index.localeCompare(b.data.index));
 
 const large = projects.find((p) => p.data.heroTile.size === 'large');
 const mediums = projects.filter((p) => p.data.heroTile.size === 'medium');

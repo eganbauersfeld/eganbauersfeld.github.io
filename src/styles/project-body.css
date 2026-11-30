@@ -263,3 +263,9 @@
   .project-body .gl-money { grid-template-columns: 1fr; }
   .project-body .gl-pair { grid-template-columns: 1fr; }
 }
+
+/* Claude projects page: two clusters of expandable cards */
+.project-body .cp-clusters { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; align-items: start; }
+.project-body .cp-cluster { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.project-body .cp-cluster__title { font-family: var(--font-mono); font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-muted); margin: 0 0 4px; }
+@media (max-width: 700px) { .project-body .cp-clusters { grid-template-columns: 1fr; gap: 40px; } }

@@ -1,0 +1,191 @@
+---
+import ImagePlaceholder from './ImagePlaceholder.astro';
+
+interface Props {
+  name: string;
+  rundown: string;
+  /** Skills separated by " · ", shown as pills */
+  skills: string;
+  bullets: string[];
+  tryHref?: string;
+  writeupHref?: string;
+  /** Label for a screenshot slot shown instead of buttons */
+  imageSlot?: string;
+}
+
+const { name, rundown, skills, bullets, tryHref, writeupHref, imageSlot } = Astro.props;
+const pills = skills.split('·').map((s) => s.trim()).filter(Boolean);
+---
+
+<details class="cp-card">
+  <summary class="cp-card__summary">
+    <span class="cp-card__head">
+      <span class="cp-card__name">{name}</span>
+      <span class="cp-card__toggle" aria-hidden="true"></span>
+    </span>
+    <span class="cp-card__rundown">{rundown}</span>
+    <span class="cp-card__pills">
+      {pills.map((pill) => <span class="cp-card__pill">{pill}</span>)}
+    </span>
+  </summary>
+  <div class="cp-card__body">
+    <ul class="cp-card__bullets">
+      {bullets.map((b) => <li>{b}</li>)}
+    </ul>
+    {imageSlot && (
+      <div class="cp-card__image">
+        <slot name="image"><ImagePlaceholder label={imageSlot} aspectRatio="16/10" /></slot>
+      </div>
+    )}
+    {(tryHref || writeupHref) && (
+      <div class="cp-card__actions">
+        {tryHref && <a class="cp-card__btn" href={tryHref} target="_blank" rel="noopener">Try it ↗</a>}
+        {writeupHref && <a class="cp-card__btn cp-card__btn--ghost" href={writeupHref}>Full write-up</a>}
+      </div>
+    )}
+  </div>
+</details>
+
+<style>
+  .cp-card {
+    background: var(--color-surface);
+    border-left: 4px solid var(--cp-accent, var(--accent-brick));
+  }
+
+  .cp-card__summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+  }
+  .cp-card__summary::-webkit-details-marker {
+    display: none;
+  }
+  .cp-card__summary:focus-visible {
+    outline: 2px solid var(--accent-slate);
+    outline-offset: 2px;
+  }
+
+  .cp-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .cp-card__name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--color-ink);
+    line-height: 1.15;
+  }
+
+  /* Plus that turns into a minus when open */
+  .cp-card__toggle {
+    position: relative;
+    flex: none;
+    width: 12px;
+    height: 12px;
+  }
+  .cp-card__toggle::before,
+  .cp-card__toggle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 12px;
+    height: 2px;
+    background: var(--cp-accent, var(--accent-brick));
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+  .cp-card__toggle::after {
+    transform: rotate(90deg);
+  }
+  .cp-card[open] .cp-card__toggle::after {
+    transform: rotate(0deg);
+  }
+
+  .cp-card__rundown {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-body);
+  }
+
+  .cp-card__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .cp-card__pill {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    color: var(--color-body-soft);
+    background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    line-height: 1.4;
+  }
+
+  .cp-card__body {
+    padding: 0 20px 20px;
+  }
+
+  .cp-card__bullets {
+    margin: 0;
+    padding: 14px 0 0 18px;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-body);
+  }
+  .cp-card__bullets li + li {
+    margin-top: 6px;
+  }
+
+  .cp-card__image {
+    margin-top: 16px;
+  }
+
+  .cp-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .cp-card__btn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--cp-accent, var(--accent-brick));
+    color: var(--color-surface) !important;
+    border: 1px solid var(--cp-accent, var(--accent-brick));
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+  .cp-card__btn:hover {
+    opacity: 0.85;
+  }
+  .cp-card__btn--ghost {
+    background: transparent;
+    color: var(--cp-accent, var(--accent-brick)) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cp-card__toggle::before,
+    .cp-card__toggle::after,
+    .cp-card__btn {
+      transition: none;
+    }
+  }
+</style>

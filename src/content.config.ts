@@ -12,16 +12,20 @@ const projects = defineCollection({
     accentColor: z.string(),
     typeLabel: z.string(),
     homeSubtitle: z.string(),
-    byline: z.string(),
+    byline: z.string().optional(),
     heroTile: z.object({
       size: z.enum(['large', 'medium', 'small']),
     }),
-    specBar: z.array(
-      z.object({
-        label: z.string(),
-        value: z.string(),
-      }),
-    ),
+    specBar: z
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.string(),
+        }),
+      )
+      .default([]),
+    // false keeps the project page live but leaves it off the home tiles and the Projects list.
+    listed: z.boolean().default(true),
     footerLine: z.string().optional(),
     externalLink: z
       .object({

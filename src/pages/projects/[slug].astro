@@ -21,9 +21,9 @@ const { Content } = await render(project);
   <main class="project-detail">
     <div class="project-detail__index" style={`color:${data.accentColor}`}>{data.index}</div>
     <h1 class="project-detail__title">{data.title}</h1>
-    <div class="project-detail__byline">{data.byline}</div>
+    {data.byline && <div class="project-detail__byline">{data.byline}</div>}
 
-    <SpecBar specs={data.specBar} accentColor={data.accentColor} />
+    {data.specBar.length > 0 && <SpecBar specs={data.specBar} accentColor={data.accentColor} />}
 
     {data.externalLink && (
       <div class="project-detail__external">

@@ -1,0 +1,94 @@
+---
+type: build
+title: Claude projects
+indexTitle: Claude projects
+homeTileTitle: Claude projects
+index: '09'
+accentColor: '#a15c3e'
+typeLabel: AI · Built with Claude
+homeSubtitle: AI · Built with Claude
+heroTile:
+  size: small
+---
+
+import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
+
+<div class="single-col wide" style="margin-top:32px">
+<p>I use Claude to build the tools I want and can't find. These are the ones worth showing, from desktop apps to a 3D game of my apartment.</p>
+</div>
+
+<div class="cp-clusters" style="--cp-accent:#a15c3e">
+<section class="cp-cluster">
+<h2 class="cp-cluster__title">Apps I've built</h2>
+
+<ClaudeProjectCard
+  name="Outfit"
+  rundown="A wardrobe app on my iPhone that suggests outfits from the forecast and tracks what I wear."
+  skills="Spec-driven development with Claude Code · On-device ML (ONNX, WebAssembly) · Rules engine design · Automated scenario testing · Rapid iteration from daily use"
+  bullets={[
+    'I wrote the spec and made the design calls; Claude Code built it over three days and 19 versions',
+    'On-device background removal puts every clothing photo on the same backdrop',
+    'Swapped a Claude API outfit picker for a free rules engine that works offline',
+    '29 automated scenario tests, no accounts or server, all data stays on the phone',
+  ]}
+  tryHref="https://eganbauersfeld.github.io/outfit-app/"
+  writeupHref="/projects/outfit/"
+/>
+
+<ClaudeProjectCard
+  name="Command Center"
+  rundown="A desktop dashboard that pulls my calendar, email, Canvas and to-dos into one view."
+  skills="Connector and API integrations · Scheduled background sync · Data modeling · UI and layout design · Automated QA with a subagent"
+  bullets={[
+    'Connects Google Calendar, Gmail and Canvas, and syncs them on a schedule or on demand',
+    'One data model behind five tabs: Today, Finals, Weekly review, Trips and Projects',
+    'Spots deadlines missing from my calendar and adds them in one click',
+    'Installs as a desktop app with a tray icon and a keyboard shortcut',
+    'A separate subagent checks every update for bugs before it ships',
+  ]}
+  imageSlot="Command Center screenshot"
+/>
+
+<ClaudeProjectCard
+  name="Pickup Tracker"
+  rundown="A corner widget that follows a friend from takeoff to the AB1 bus into Boulder and tells me when to leave to pick them up."
+  skills="Design-first prototyping · Real-time data (flight tracking, RTD transit) · Desktop notifications · Reusable Claude skill"
+  bullets={[
+    'Started as a visual mockup from a design subagent, then built and tested from it',
+    'Combines live flight position and landing estimates with RTD bus data and schedules',
+    'Tracks several friends at once and focuses on whoever needs me next',
+    'I packaged the process into a corner widget skill so new widgets take minutes',
+  ]}
+  tryHref="https://claude.ai/artifact/NDFxqrS57yip1ZGkNnBYoz"
+/>
+
+<ClaudeProjectCard
+  name="Glance"
+  rundown="The Windows version of Mac Preview: open, mark up, sign and convert PDFs and photos."
+  skills="Full app from a plain-language spec · PDF engine (pdf.js, pdf-lib) · Image processing · Desktop app packaging"
+  bullets={[
+    'Edits text already on a PDF, matching its font and color',
+    'Saved signatures, highlights, shapes, crop and color adjust',
+    'Exports to PDF, PNG, JPEG or WebP, and batch converts photos',
+  ]}
+  tryHref="https://claude.ai/artifact/J4VSi3TvR87P8dAdqAxJrr"
+/>
+</section>
+
+<section class="cp-cluster">
+<h2 class="cp-cluster__title">3D and games</h2>
+
+<ClaudeProjectCard
+  name="Tiny-Me"
+  rundown="A 3D browser game where you're a 15 cm robot defending my apartment from waves of ants."
+  skills="Multi-agent build with subagents · Packaging learnings into reusable skills · Real space to 3D · Physics simulation (three.js, cannon-es) · PBR materials"
+  bullets={[
+    'Built one room first, had Claude package what worked into skills, then used them to build the next room',
+    'Rooms rebuilt from my real apartment, with textures from photos',
+    'Eight game modes, weapons and upgrades, climbing, ziplines, first and third person',
+    'A Unity version is in progress',
+  ]}
+  tryHref="https://claude.ai/artifact/GGMAAt117CSBBj71f8oXSn"
+/>
+</section>
+</div>
