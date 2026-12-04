@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny-Me: Apartment</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","cannon-es":"https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful toy-sized defense game in a real home at night
+   IDEA: a board-game box lid: the live 3D room is the art, cards are the game's tokens
+   PICTURE: the living room from 15 cm up, with the wooden figure, ants and the wave target
+   COLOUR and TYPE: hickory orange, teal from the armchairs, ant red, warm near-black; Fredoka + Nunito
+   LAYOUT: canvas fills the frame; HUD in corners; centered cards for start, upgrades, game over */
+:root{color-scheme:dark;--bg:#16110d;--ink:#f6efe6;--muted:#cdbfae;--wood:#d0793a;--teal:#5aa3a8;--ant:#c2412b;--card:rgba(26,19,14,.9)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+#game{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at center,rgba(22,17,13,.35),rgba(22,17,13,.84));overflow:auto}
+.overlay[hidden]{display:none}
+.card{width:min(460px,100%);background:var(--card);border:1px solid rgba(208,121,58,.45);border-radius:18px;padding:24px;text-align:center}
+h1{font:600 46px/1.05 Fredoka,system-ui,sans-serif;margin:0 0 4px;text-wrap:balance}
+h1 span{color:var(--wood)}
+h2{font:600 30px/1.1 Fredoka,system-ui,sans-serif;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{font:600 17px Fredoka,system-ui,sans-serif;color:#1b120b;background:var(--wood);border:0;border-radius:12px;min-height:46px;padding:0 22px;cursor:pointer}
+button.alt{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid rgba(255,255,255,.22)}
+button:hover{filter:brightness(1.08)}button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button:disabled{opacity:.55;cursor:progress}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;text-align:left;margin:16px auto 0;max-width:360px;font-size:14px;color:var(--muted)}
+kbd{font:700 12px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.hud{position:absolute;pointer-events:none;font-size:14px}
+.pill{background:rgba(22,17,13,.7);border-radius:12px;padding:7px 12px}
+#tl{top:12px;left:12px;display:grid;gap:6px;min-width:210px}
+#tr{top:12px;right:12px;text-align:right}
+#wave{font:600 18px Fredoka,sans-serif}
+.meter{height:9px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:5px}
+.meter i{display:block;height:100%;width:100%;background:var(--teal)}
+#rel{left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;opacity:0;transition:opacity .15s;
+  -webkit-mask:radial-gradient(circle,transparent 11px,#000 12px);mask:radial-gradient(circle,transparent 11px,#000 12px);pointer-events:none}
+/* combat HUD: big bold numbers, thin bars, minimal chrome. Role icons are inline SVG silhouettes, tinted per role */
+.assault{--rc:#9fb36a}.scout{--rc:#ff8a6a}.medic{--rc:#ff6a6a}.engineer{--rc:#f2c230}.sniper{--rc:#7bd36a}.heavy{--rc:#9ab0c8}.melee{--rc:#e07a8a}
+#hp{left:16px;bottom:16px;display:flex;align-items:flex-end;gap:12px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+#pieceIcon{font-size:38px;line-height:1;color:var(--rc,var(--ink));width:58px;height:62px;display:grid;place-items:center;background:rgba(22,17,13,.55);border-radius:30px 30px 10px 10px;border-bottom:4px solid var(--wood)}
+#hpnum{font:600 52px/0.9 Fredoka,sans-serif;letter-spacing:-1px}
+.hbar{width:200px;height:7px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;margin-top:6px}
+.hbar i{display:block;height:100%;width:100%;background:var(--ink);transition:width .12s}
+.hlab{font:700 11px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#ammo{right:16px;bottom:16px;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+#ammoNum{font:600 52px/0.9 Fredoka,sans-serif}
+#ammoMax{font:600 18px Fredoka,sans-serif;color:var(--muted);margin-left:6px}
+#ammo .hbar{width:150px;margin-left:auto}
+#bar{left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:flex-end}
+.ab{position:relative;width:72px;height:62px;border-radius:12px;background:rgba(22,17,13,.72);border:2px solid rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden;font:600 12px/1.1 Fredoka,sans-serif;text-align:center;padding:0 3px}
+.ab.ready{border-color:var(--wood)}
+.ab .sweep{position:absolute;inset:0;pointer-events:none}
+.ab kbd{position:relative;font-size:11px}
+.ab span{position:relative}
+.ab .cdn{position:absolute;inset:0;display:grid;place-items:center;font:600 24px Fredoka,sans-serif;text-shadow:0 2px 4px #000}
+.lvpips{font-size:11px;color:var(--wood);letter-spacing:1px;align-self:center;writing-mode:vertical-rl;transform:rotate(180deg)}
+#hold{left:50%;bottom:96px;transform:translateX(-50%)}
+#feed{right:16px;top:96px;display:grid;gap:4px;justify-items:end}
+.kf{background:rgba(22,17,13,.72);border-radius:8px;padding:3px 10px;font:600 13px Fredoka,sans-serif;transition:opacity .5s,transform .5s}
+.kf.hs{border-left:3px solid #ffb02e}.kf.out{opacity:0;transform:translateX(12px)}
+#pop{left:50%;top:50%;margin:26px 0 0 18px;font:600 20px Fredoka,sans-serif;color:#ffe08a;opacity:0;text-shadow:0 2px 6px #000}
+#pop.go{animation:pop .8s ease-out}
+@keyframes pop{0%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-26px) scale(1)}}
+#hitm{left:50%;top:50%;width:26px;height:26px;opacity:0;transform:translate(-50%,-50%)}
+#hitm::before,#hitm::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:2px;margin:-1px 0 0 -13px;background:currentColor;
+  -webkit-mask:linear-gradient(90deg,#000 35%,transparent 35% 65%,#000 65%);mask:linear-gradient(90deg,#000 35%,transparent 35% 65%,#000 65%);transform:rotate(45deg)}
+#hitm::after{transform:rotate(-45deg)}
+#scope{inset:0;opacity:0;transition:opacity .1s;background:radial-gradient(circle at center,transparent 0 31vmin,rgba(0,0,0,.92) 31.5vmin);pointer-events:none}
+#scope::before,#scope::after{content:"";position:absolute;background:rgba(0,0,0,.7);left:50%;top:calc(50% - 31vmin);width:1px;height:62vmin}
+#scope::after{left:calc(50% - 31vmin);top:50%;width:62vmin;height:1px}
+@media (max-width:760px){#hpnum,#ammoNum{font-size:36px}#pieceIcon{font-size:28px;width:44px;height:48px}.hbar{width:120px}#ammo .hbar{width:90px}
+  .ab{width:56px;height:50px;font-size:10px}#hp,#ammo{bottom:84px}#bar{bottom:14px}#feed{top:130px}}
+/* character picker cards */
+#kitCards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:min(980px,100%);margin-top:14px}
+.piece{position:relative;width:128px;min-height:250px;padding:18px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink);background:var(--card);
+  border:2px solid rgba(208,121,58,.45);border-radius:73px 73px 14px 14px;font:14px/1.3 Nunito,sans-serif}
+.piece::after{content:"";position:absolute;left:-8px;right:-8px;bottom:-8px;height:12px;border-radius:6px;background:var(--wood);opacity:.8}
+.piece:hover,.piece.on{border-color:var(--wood);transform:translateY(-3px)}
+.piece .pg{font-size:54px;line-height:1;color:var(--rc,var(--ink));display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.06);margin-bottom:4px}
+.piece.locked{opacity:.5;filter:grayscale(.8);cursor:not-allowed}.piece.locked:hover{transform:none;border-color:transparent}
+.piece.mini small{font-size:10px;color:var(--muted)}
+.xpbox{margin-top:12px;display:grid;gap:5px;text-align:left}
+.xpbox .xpl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.xpbox .xpl b{font:600 20px Fredoka,sans-serif;color:#ffe08a}
+.xpbox .xpl span{color:var(--muted);font-size:13px}.xpbox .xpl em{font-style:normal;font-weight:700;color:#7bd36a;font-size:13px;margin-left:auto}
+.xpbox .xpb{height:9px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.xpbox .xpb i{display:block;height:100%;background:linear-gradient(90deg,#f0c04a,#ffe08a);transition:width .4s}
+.xpbox small{color:var(--muted);font-size:12px}
+#unlock{left:50%;top:16%;transform:translateX(-50%);z-index:70;display:flex;gap:16px;align-items:center;padding:16px 24px 16px 16px;border-radius:20px;background:rgba(22,17,13,.92);border:2px solid #ffd24a;box-shadow:0 10px 40px rgba(0,0,0,.6);opacity:0;pointer-events:none}
+#unlock .ui{font-size:56px;width:84px;height:84px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(255,210,74,.35),rgba(255,210,74,.05));color:#ffd24a}
+#unlock small{display:block;font:800 12px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffd24a}
+#unlock b{display:block;font:600 26px Fredoka,sans-serif}#unlock span{color:var(--muted);font-size:13px}
+#unlock.go{animation:unl 3.6s ease-out forwards}
+@keyframes unl{0%{opacity:0;transform:translateX(-50%) scale(.6)}10%{opacity:1;transform:translateX(-50%) scale(1.06)}16%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+.piece b{font:600 22px Fredoka,sans-serif}
+.piece .pw{color:var(--wood);font-weight:700}
+.piece .pa{color:var(--muted);font-size:12px}
+.piece .ps{margin-top:auto;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.piece kbd{position:absolute;top:10px;right:16px}
+.piece.mini{width:74px;min-height:96px;padding:8px 4px 10px;border-radius:37px 37px 10px 10px;gap:0}
+.piece.mini .pg{font-size:34px}.piece.mini b{font-size:14px}.piece.mini kbd{display:none}.piece.mini::after{height:7px;bottom:-5px;left:-4px;right:-4px}
+#upKits{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:18px}
+#upKits small{width:100%;text-align:center;color:var(--muted)}
+#toast{left:50%;top:22%;transform:translateX(-50%);font:600 22px Fredoka,sans-serif;opacity:0;transition:opacity .3s;text-align:center;text-shadow:0 2px 8px #000}
+#toast.on{opacity:1}
+#dot{left:50%;top:50%;width:0;height:0;--gap:5px}
+#dot i{position:absolute;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.9);transition:all .06s}
+#dot i:nth-child(1){left:-1px;top:calc(-1 * var(--gap) - 7px);width:2px;height:7px}#dot i:nth-child(2){left:-1px;top:var(--gap);width:2px;height:7px}
+#dot i:nth-child(3){top:-1px;left:calc(-1 * var(--gap) - 7px);width:7px;height:2px}#dot i:nth-child(4){top:-1px;left:var(--gap);width:7px;height:2px}
+#dot::after{content:"";position:absolute;left:-1px;top:-1px;width:2px;height:2px;background:#fff;border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;width:min(640px,100%);margin-top:14px}
+.up{background:var(--card);border:2px solid rgba(90,163,168,.5);border-radius:16px;padding:16px;text-align:left;color:var(--ink);font:15px/1.4 Nunito,sans-serif;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.up:hover{border-color:var(--wood);filter:none;transform:translateY(-2px)}
+.up b{font:600 19px Fredoka,sans-serif}
+.up small{color:var(--muted)}
+.tag{font:700 11px Nunito,sans-serif;color:#1b120b;background:var(--teal);border-radius:6px;padding:1px 7px;align-self:flex-start}
+#touch{position:absolute;right:18px;bottom:150px;display:none;gap:10px;flex-wrap:wrap;max-width:220px;justify-content:flex-end}
+#touch button{min-width:60px;min-height:60px;border-radius:50%;padding:0;background:rgba(208,121,58,.85)}
+@media (hover:none){#touch{display:flex}.desk{display:none}}
+@media (max-width:600px){h1{font-size:36px}.slot{width:70px}#tl{min-width:160px}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}.up:hover{transform:none}}
+#room option{color:#111}
+.hud[hidden]{display:none!important}
+
+#reload{position:fixed;right:12px;bottom:110px;z-index:50;min-height:36px;padding:0 12px;font-size:14px;border-radius:10px;background:rgba(22,17,13,.75);color:var(--ink);border:1px solid rgba(255,255,255,.22)}
+@media (hover:none),(max-width:760px){#reload{bottom:auto;top:96px}}
+#crash{z-index:60}
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="c"></canvas>
+  <div class="hud" id="scope"></div>
+  <div class="hud" id="dot" hidden><i></i><i></i><i></i><i></i></div>
+  <div class="hud" id="rel"></div>
+  <div class="hud" id="hitm"></div>
+  <div class="hud" id="pop"></div>
+  <div class="hud" id="tl" hidden>
+    <div class="pill"><div id="wave">Free roam</div><div id="goal" style="color:var(--muted)"></div><div class="meter"><i id="meter"></i></div></div>
+  </div>
+  <div class="hud" id="hurt" style="inset:0;opacity:0;background:radial-gradient(ellipse at center,rgba(224,83,59,0) 55%,rgba(224,83,59,.75) 100%)"></div>
+  <div class="hud" id="hp" hidden><div id="pieceIcon"></div><div><div class="hlab" id="pieceName">Assault</div><div id="hpnum">100</div><div class="hbar"><i id="hpfill"></i></div></div></div>
+  <div class="hud" id="ammo" hidden><div class="hlab" id="wName">Pea AR</div><div><span id="ammoNum">1</span><span id="ammoMax">/ 1</span></div><div class="hbar"><i id="ammoFill"></i></div></div>
+  <div class="hud" id="feed" hidden></div>
+  <div class="hud pill" id="tr" hidden>Ants left <b id="antsLeft">0</b><br><span style="color:var(--muted)">Squashed <b id="kills">0</b></span></div>
+  <div class="hud" id="bar" hidden></div>
+  <div class="hud pill" id="hold" hidden></div>
+  <div class="hud" id="toast"></div>
+  <div id="touch"><button id="tjump">Jump</button><button id="tfire">Fire</button><button id="tgrab">Grab</button><button id="tq">Q</button><button id="ts">Shift</button><button id="tmelee">Sword</button></div>
+
+  <div class="overlay" id="start">
+    <div class="card">
+      <h1>Tiny<span>-</span>Me</h1>
+      <p class="sub" id="startSub">Ant invasion. You're a 15 cm wooden figure defending the living room.</p>
+      <div class="row"><button id="play" disabled>Loading room…</button><button class="alt" id="roam" disabled>Free roam</button></div>
+      <select id="room" hidden aria-label="Room" style="margin-top:10px;min-height:38px;font-size:14px;border-radius:10px;padding:0 10px;background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.2)"></select>
+      <button class="alt" id="gfx" style="margin-top:10px;min-height:38px;font-size:14px">Graphics: High</button>
+      <div class="keys desk">
+        <kbd>W A S D</kbd><span>move, <kbd>Shift</kbd> sprint / your character's Shift ability</span>
+        <kbd>Space</kbd><span>jump, again in the air to double jump</span>
+        <kbd>Click</kbd><span>shoot or swing (hold: AR, draw the bow) · throw what you're holding · <kbd>Right click</kbd> aim / scope / guard · <kbd>F</kbd> toothpick sword</span>
+        <kbd>E</kbd><span>grab and throw stuff · open the hutch doors · ride ziplines · climb the hanging plant</span>
+        <kbd>Q</kbd><span>your character's ability · <kbd>R</kbd> reload</span>
+        <kbd>1 - 7</kbd><span>Assault, Scout, Medic, Engineer, Sniper, Heavy, Melee (free roam and between waves; more unlock as you level up)</span>
+        <kbd>V</kbd><span>first / third person · <kbd>T</kbd> respawn</span>
+      </div>
+      <p class="sub" style="margin:14px 0 0;font-size:14px">Each wave the ants want something different (the cookies, your charging dock, or the sleeping cat) and come from different directions: doors, windows, the kitchen, even the ceiling vents. Red arrows point to ants you can't see. Up top: jump from the dining table into the hanging plant's tassel, climb to the beam, ride the fan, and take the long zipline across the room.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="kits" hidden>
+    <div style="display:grid;justify-items:center;width:100%">
+      <div class="card" style="width:min(640px,100%)"><h2>Pick your character</h2><p class="sub" id="kitInfo">Level up to unlock more characters.</p></div>
+      <div id="kitCards"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="pause" hidden>
+    <div class="card"><h2>Paused</h2><p class="sub">Click to jump back in.</p><button id="resume">Keep playing</button></div>
+  </div>
+
+  <div class="overlay" id="upgrade" hidden>
+    <div style="display:grid;justify-items:center;width:100%">
+      <div class="card" style="width:min(640px,100%)"><h2 id="upTitle">Wave cleared</h2><p class="sub" id="upSub">Pick one upgrade.</p></div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="over" hidden>
+    <div class="card"><h2 id="overTitle">The ants won</h2><p class="sub" id="overSub"></p><div class="row"><button id="again">Try again</button><button class="alt" id="overRoam">Free roam</button></div></div>
+  </div>
+  <button id="reload" title="Reload the game">⟳ Reload</button>
+  <div class="overlay" id="crash" hidden>
+    <div class="card"><h2>Something broke</h2><p class="sub" id="crashMsg">The game hit an error. Reloading usually fixes it.</p><div class="row"><button id="crashReload">Reload game</button><button class="alt" id="crashKeep">Keep playing</button></div></div>
+  </div>
+</div>
+<script>
+{ // reload button + crash screen (plain script so it works even if the game module fails)
+  const go = () => { try { location.reload(); } catch (e) { location.href = location.href; } };
+  document.getElementById('reload').addEventListener('click', go);
+  document.getElementById('crashReload').addEventListener('click', go);
+  document.getElementById('crashKeep').addEventListener('click', () => { document.getElementById('crash').hidden = true; });
+  let shown = false;
+  const crash = msg => { if (shown) return; shown = true; try { document.exitPointerLock && document.exitPointerLock(); } catch (e) {}
+    document.getElementById('crashMsg').textContent = msg; document.getElementById('crash').hidden = false; };
+  addEventListener('error', e => { if (e && e.message && !/ResizeObserver/.test(e.message)) crash('The game hit an error. Reloading usually fixes it.'); });
+  addEventListener('unhandledrejection', () => crash('The game hit an error. Reloading usually fixes it.'));
+  document.getElementById('c').addEventListener('webglcontextlost', e => { e.preventDefault(); crash('The graphics crashed (this can happen when the laptop gets hot or low on memory). Reload to keep going; Low graphics in Settings helps.'); });
+  addEventListener('keydown', e => { if (e.code === 'F9') go(); });
+}
+</script>
+<script type="module" src="core.js"></script>
+</body>
+</html>
