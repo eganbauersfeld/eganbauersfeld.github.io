@@ -26,7 +26,7 @@ const tileImages: Record<string, TilePhoto> = {
   shelf: { src: shelfImg, panel: 60 },
   truss: { src: trussImg },
   steadyflow: { src: turbineImg },
-  claude: { src: tinyMeImg, position: '50% 62%' },
+  claude: { src: tinyMeImg, position: '50% 55%' },
 };
 
 const projects = (await getCollection('projects', (p) => p.data.listed)).sort((a, b) => a.data.index.localeCompare(b.data.index));
