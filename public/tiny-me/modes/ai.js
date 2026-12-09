@@ -201,11 +201,28 @@ export function makeArena(TM) {
   }
 
   // ---------- damage ----------
+  // thrown or falling items hit bots too (bot bodies don't collide with props, so check distance)
+  function propHits() {
+    const t = performance.now();
+    for (const d of TM.dynamics) {
+      if (d.held || d.dead) continue; const v = d.body.velocity, sp = Math.hypot(v.x, v.y, v.z); if (sp < 1.6) continue;
+      const p = d.mesh.position;
+      for (const b of A.bots) {
+        if (b.down > 0 || b.gone) continue; const c = b.c3(); if (Math.abs(p.x - c.x) > 0.12 || Math.abs(p.z - c.z) > 0.12) continue;
+        if (Math.hypot(p.x - c.x, Math.max(0, Math.abs(p.y - c.y) - HALF + R), p.z - c.z) > R + 0.03) continue;
+        d.hitBots = d.hitBots || {}; if (d.hitBots[b.id] && t - d.hitBots[b.id] < 600) continue; d.hitBots[b.id] = t;
+        const dmg = TM.propHitDmg ? TM.propHitDmg(d, sp) : 0; if (dmg < 1) continue;
+        hurt(b.id, dmg, d.thrownBy === 'me' && t - d.thrown < 4000 ? meId() : null, 'item', v.x || v.z ? new THREE.Vector3(v.x, 0, v.z).normalize().multiplyScalar(0.3) : null);
+      }
+    }
+  }
   function hurt(victim, dmg, from, kind, kb) {
     if (!(dmg >= 0)) return;
     if (victim === meId()) {
       if (TM.hp.down > 0) return;
-      TM.damagePlayer(dmg);
+      const fb = A.find(from); if (fb) TM.killedBy = { name: fb.name, t: performance.now() };
+      TM.damagePlayer(dmg, fb ? fb.body.position : null);
+      if (TM.hp.down > 0 && fb) { TM.emit('pvpKO', from, victim); TM.toast(`${fb.name} eliminated you`, 1800); }
       if (kb) { const v = TM.player.velocity; v.x += kb.x; v.z += kb.z; v.y = Math.max(v.y, kb.y || 0); }
     } else {
       const b = A.bots.find(q => q.id === victim); if (!b || b.down > 0) return;
@@ -271,6 +288,9 @@ export function makeArena(TM) {
         hurt(best.t.id, dmg, s.owner, s.kind, s.vel.clone().setY(0).normalize().multiplyScalar(s.kind === 'band' ? 0.4 : 0.15));
         TM.spark(best.t.c.clone(), 0xff8a7a, 4); s.life = 0;
       } else if (wh) { if (A.debugShots) A.debugShots.push([s.kind, +RR.distance.toFixed(2), +(2.5 - s.life).toFixed(2)]); TM.spark(new THREE.Vector3(RR.hitPointWorld.x, RR.hitPointWorld.y, RR.hitPointWorld.z), 0xfff2a8, 3); s.life = 0; }
+      // near miss on me: the HUD shows where it came from
+      if (s.life > 0 && !s.whiz && TM.threat && s.owner !== meId() && foes(s.owner, meId())) { const me = TM.player.position, mc = new THREE.Vector3(me.x, me.y, me.z);
+        if (segPoint(s.pos, next, mc) < 0.22) { s.whiz = true; const ob = A.find(s.owner); if (ob) TM.threat(ob.body.position, 0.45); } }
       if (s.life > 0) { s.pos.copy(next); s.mesh.position.copy(next); }
     }
     for (let i = A.shots.length - 1; i >= 0; i--) if (A.shots[i].life <= 0) { TM.scene.remove(A.shots[i].mesh); A.shots.splice(i, 1); }
@@ -377,7 +397,7 @@ export function makeArena(TM) {
         b.hp -= dmg; b.hurtT = 0;
         if (kb) b.knock(kb);
         const f = everyone().find(t => t.id === from); if (f && foes(b.id, from)) b.mem[from] = { pos: [f.c.x, f.c.y - HALF, -f.c.z], t: A.t, seen: false };
-        if (b.hp <= 0) { b.hp = 0; b.down = 3; b.mv = 'down'; b.path = []; TM.puff(b.c3(), 0xcfc6b8, 2.2); TM.emit('botDown', b.id, from); }
+        if (b.hp <= 0) { b.hp = 0; b.down = 3; b.mv = 'down'; b.path = []; TM.puff(b.c3(), 0xcfc6b8, 2.2); TM.emit('botDown', b.id, from); if (from != null) { TM.emit('pvpKO', from, b.id); const fb = A.find(from); TM.toast(from === meId() ? `You eliminated ${b.name}` : `${fb ? fb.name : 'Someone'} eliminated ${b.name}`, 1600); } }
       },
       heard(id, p) { const m = b.mem[id]; if (!m || A.t - m.t > 0.6) b.mem[id] = { pos: p, t: A.t, seen: false, heard: true }; },
       dispose() { robot.dispose(); TM.world.removeBody(body); },
@@ -692,7 +712,7 @@ export function makeArena(TM) {
     b.fireCd = Math.max(0, b.fireCd - dt); b.pickCd = Math.max(0, b.pickCd - dt); b.pickT = Math.max(0, b.pickT - dt); b.swingT = Math.max(0, b.swingT - dt);
     b.qCd -= dt; b.sCd -= dt; b.rest -= dt; b.reactT -= dt; b.bloom = Math.max(0, b.bloom - dt * 0.06); b.dashT -= dt;
     if (b.reload > 0) { b.reload -= dt; if (b.reload <= 0) b.ammo = b.gun.mag; }
-    b.hurtT += dt; if (b.hurtT > 4 && b.hp < b.hpMax) b.hp = Math.min(b.hpMax, b.hp + 6 * dt);
+    b.hurtT += dt; { const rg = b.W.regen; if (rg && b.hurtT > rg[1] && b.hp < b.hpMax) b.hp = Math.min(b.hpMax, b.hp + rg[0] * dt); }   // only some characters regenerate
     // what the mode wants: { goal, fight, sprint, hold (stay near goal), noGun, look }
     const want = (A.brain && A.brain.want && A.brain.want(b, dt)) || {};
     b.fight = want.fight !== false; b.noGun = !!want.noGun; b.mul = want.speed || 1; b.seeK = want.see || 1;
@@ -756,6 +776,7 @@ export function makeArena(TM) {
 
   function tick(dt) {
     if (!A.on || A.paused) return;   // paused: tests and screenshots
+    propHits();
     const md = TM.mode && TM.mode.debug && TM.mode.debug();
     if (!TM.playing || !TM.mode || (md && md.done)) { for (const b of A.bots) sync(b, dt); stepShots(dt); return; }
     dt = Math.min(dt, 0.05); A.t += dt; A.plans = 0;

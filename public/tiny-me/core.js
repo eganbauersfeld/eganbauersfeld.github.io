@@ -627,7 +627,21 @@ player.addShape(new CANNON.Sphere(R), new CANNON.Vec3(0, -HALF + R, 0));
 player.addShape(new CANNON.Sphere(R), new CANNON.Vec3(0, HALF - R, 0));
 player.updateMassProperties(); world.addBody(player);
 let heavyHintT = 0;
+// items that hit you hard enough hurt: damage grows with impact speed and the item's weight (thrown, knocked off a shelf, falling)
+function propHitDmg(d, speed) {
+  const m = d.body.mass || 0.05;
+  return Math.min(35, Math.max(0, speed - 1.6) * 10 * THREE.MathUtils.clamp(m / 0.05, 0.4, 3));
+}
+TM.propHitDmg = propHitDmg;
 player.addEventListener('collide', e => {
+  const d = e.body && e.body.prop;
+  if (d && !d.held && d.body.type === CANNON.Body.DYNAMIC) {
+    const t = performance.now(), v = e.body.velocity, rel = Math.hypot(v.x - player.velocity.x, v.y - player.velocity.y, v.z - player.velocity.z);
+    if (!(d.thrown && d.thrownBy === 'me' && t - d.thrown < 400) && !(d.hitMeT && t - d.hitMeT < 600)) {
+      const dmg = propHitDmg(d, rel);
+      if (dmg >= 1) { d.hitMeT = t; if (d.thrownBy && d.thrownBy !== 'me' && TM.nameOf) TM.killedBy = { name: TM.nameOf(d.thrownBy), t }; damagePlayer(dmg, d.mesh.position); }
+    }
+  }
   const r = e.body && e.body.rig; if (!r) return;
   r.touch.set('me', simTime);
   if (r.pushers < r.need && simTime > heavyHintT && Math.hypot(player.velocity.x, player.velocity.z) > 0.2 && e.contact.ni && Math.abs(e.contact.ni.y) < 0.5) {
@@ -1087,7 +1101,7 @@ function throwHeld() {
   const v = launchVel(d.mesh.position, 3.2 * throwMul, 9.81);
   d.body.velocity.set(v.x, v.y, v.z);
   d.body.angularVelocity.set(rand(-6, 6), rand(-6, 6), rand(-6, 6));
-  d.thrown = performance.now();
+  d.thrown = performance.now(); d.thrownBy = 'me';
   facing = yaw; spin = 0;
 }
 function updateHeld() {
@@ -1136,7 +1150,7 @@ const WEAPONS = [
     look: 'Olive helmet, vest and pouches', blurb: 'Full-auto pea AR that shoots fast; spread grows the longer you hold. Lob a bottle-cap grenade that blasts ants and launches you.' },
   { id: 'musket', kit: 'scout', piece: 'Scout', unlock: 1, name: 'Musket', long: 'Pea musket', q: 'Decoy', s: 'Dash', sp: 'Glide', rmb: 'Iron sights', skill: 3, hp: 80, walk: 1.1, sprint: 1.95,
     look: 'Red cap, backpack, paper glider wings', blurb: 'Fastest on its feet. One accurate shot. Dash, sprint, and hold Space while falling to glide on paper wings.' },
-  { id: 'bow', kit: 'medic', piece: 'Medic', unlock: 2, name: 'Bow', long: 'Toothpick bow', q: 'Heal', s: 'Sprint', rmb: 'Steady aim', skill: 2, hp: 90,
+  { id: 'bow', kit: 'medic', piece: 'Medic', unlock: 2, name: 'Bow', long: 'Toothpick bow', q: 'Heal', s: 'Sprint', rmb: 'Steady aim', skill: 2, hp: 90, regen: [5, 3],
     look: 'White headband and satchel with red crosses', blurb: 'Hold to draw, release to loose; headshots hit double. Q heals you and every teammate close by.' },
   { id: 'stapler', kit: 'engineer', piece: 'Engineer', unlock: 3, name: 'Staple gun', long: 'Staple gun', q: 'Book wall', s: 'Turret', rmb: 'Iron sights', skill: 2, hp: 100,
     look: 'Yellow hard hat, goggles, tool belt', blurb: 'Steady semi-auto staples. Stand up a book wall that blocks ants, and drop a spool turret that shoots ants for you.' },
@@ -1144,7 +1158,7 @@ const WEAPONS = [
     look: 'Knit beanie and a ghillie of leaves', blurb: 'Right mouse for a real scope; headshots triple. Grapple to high ground, and leave a wooden decoy to pull ants off their path.' },
   { id: 'shotgun', kit: 'heavy', piece: 'Heavy', unlock: 5, name: 'Shotgun', long: 'Double pea shotgun', q: 'Stomp', s: 'Sprint', rmb: 'Aim', skill: 1, hp: 175, walk: 0.85, sprint: 1.2,
     look: 'Steel helmet, bottle-cap chest plate, shoulder pads', blurb: 'A ton of health and a big spread up close, but slower. Stomp knocks back every ant around you (from the air too).' },
-  { id: 'sword', kit: 'melee', piece: 'Melee', unlock: 6, name: 'Greatsword', long: 'Greatsword', q: 'Plunge', s: 'Tractor', rmb: 'Guard', skill: 1, hp: 130,
+  { id: 'sword', kit: 'melee', piece: 'Melee', unlock: 6, name: 'Greatsword', long: 'Greatsword', q: 'Plunge', s: 'Tractor', rmb: 'Guard', skill: 1, hp: 130, regen: [4, 4],
     look: 'Knight helm with a red crest, cape, pauldrons', blurb: 'Huge swings, no range. Right mouse to guard. Plunge into a crowd from the air; tractor yanks the aimed ant to you.' },
 ];
 for (const w of WEAPONS) Object.assign(w, { lvl: 1, max: 4, desc: [w.blurb, 'Level 2: +20% damage, faster cooldowns and reloads', 'Level 3: +40% damage, faster again', 'Level 4: +65% damage, fastest cooldowns'] });
@@ -1182,7 +1196,9 @@ const XP_KEY = 'tinyme-xp', xpNeed = L => 60 + 50 * L;   // XP from level L to L
 let xpTotal = 0, xpGame = 0;
 try { xpTotal = Math.max(0, +localStorage.getItem(XP_KEY) || 0); } catch {}
 function xpInfo(total = xpTotal) { let L = 1, rest = Math.floor(total); while (rest >= xpNeed(L)) { rest -= xpNeed(L); L++; } return { level: L, into: rest, need: xpNeed(L), frac: rest / xpNeed(L), total: Math.floor(total), game: Math.floor(xpGame) }; }
-const unlocked = i => !!WEAPONS[i] && xpInfo().level >= (WEAPONS[i].unlock || 1);
+// Dec 8: Egan is testing with friends, so every character is open. Set UNLOCK_ALL = false to bring back the XP unlocks (they still work underneath).
+const UNLOCK_ALL = true;
+const unlocked = i => !!WEAPONS[i] && (UNLOCK_ALL || xpInfo().level >= (WEAPONS[i].unlock || 1));
 function addXP(n) {
   if (!(n > 0)) return;
   const before = xpInfo().level; xpTotal += n; xpGame += n; try { localStorage.setItem(XP_KEY, String(Math.round(xpTotal * 10) / 10)); } catch {}
@@ -1878,22 +1894,54 @@ function orientAnt(a, fwd, up) {
   a.mesh.g.quaternion.setFromRotationMatrix(_m);
 }
 const hp = { max: 100, cur: 100, hurtT: 0, down: 0, armor: 1, bonus: 0 };
-function damagePlayer(d) {
+function damagePlayer(d, from) {
   if (hp.down > 0 || zip) return;
+  if (from) threat(from, Math.min(1, 0.55 + d * 0.02));
   if (guarding) { d *= 0.35; spark(new THREE.Vector3(player.position.x, player.position.y, player.position.z), 0xffffff, 3); }
   hp.cur -= d * hp.armor; hp.hurtT = 0; hurtFlash = Math.min(1, hurtFlash + d * 0.08);
   if (hp.cur <= 0) {
-    hp.cur = 0; hp.down = 3; toast('Knocked out! Getting back up…', 2500); TM.emit('playerDown');
+    const pvp = TM.mode && TM.mode.kind === 'pvp' && (TM.netRole !== 'solo' || (TM.arena && TM.arena.on));
+    hp.cur = 0; hp.down = pvp ? 4 : 3; deathCard(true); TM.emit('playerDown');
     if (held) throwHeld(); climb = null; player.collisionResponse = true;
   }
 }
-let hurtFlash = 0;
+let hurtFlash = 0, hpLag = 100;
+// you're out: big card in the middle with a respawn countdown (who got you comes from TM.killedBy, set by PvP code)
+function deathCard(on) {
+  const c = document.getElementById && document.getElementById('dead'); if (!c) return;
+  c.hidden = !on; if (on) { const by = document.getElementById('deadBy'); if (by) by.textContent = TM.killedBy && performance.now() - TM.killedBy.t < 3000 ? `by ${TM.killedBy.name}` : ''; }
+}
+// ---- hit direction markers: a red wedge around the crosshair pointing at whoever shot you (fainter for near misses) ----
+const threats = [];
+function threat(from, k = 1) {
+  const box = document.getElementById && document.getElementById('dmgDir'); if (!box || !from) return;
+  const src = new THREE.Vector3(from.x, from.y, from.z);
+  let t = threats.find(q => q.src.distanceTo(src) < 0.4);
+  if (!t) { const el = document.createElement('i'); box.append(el); t = { el, src, k: 0, life: 0 }; threats.push(t); if (threats.length > 6) { const o = threats.shift(); o.el.remove(); } }
+  t.src.copy(src); t.k = Math.max(t.k, k); t.life = 1.6;
+}
+TM.threat = threat;
+const _tv = new THREE.Vector3();
+function updateThreats(dt) {
+  for (let i = threats.length - 1; i >= 0; i--) {
+    const t = threats[i]; t.life -= dt;
+    if (t.life <= 0) { t.el.remove(); threats.splice(i, 1); continue; }
+    _tv.copy(t.src).applyMatrix4(camera.matrixWorldInverse);
+    const a = Math.atan2(_tv.x, -_tv.z);
+    t.el.style.transform = `rotate(${a}rad)`; t.el.style.opacity = String(Math.min(1, t.life / 0.6) * t.k);
+  }
+}
 function updateHealth(dt) {
+  updateThreats(dt);
+  hpLag = hpLag > hp.cur ? Math.max(hp.cur, hpLag - (hp.hurtT > 0.5 ? 60 : 0) * dt) : hp.cur;
+  const lag = document.getElementById && document.getElementById('hplag'); if (lag) lag.style.width = (100 * hpLag / (hp.max || 100)).toFixed(1) + '%';
+  const hb = document.getElementById && document.getElementById('hp'); if (hb) hb.classList.toggle('low', hp.cur > 0 && hp.cur / (hp.max || 100) <= 0.25);
   hp.hurtT += dt;
   if (hp.down > 0) {
     hp.down -= dt;
-    if (hp.down <= 0) { hp.cur = hp.max; teleport(0); toast('Back online', 1200); }
-  } else if (hp.hurtT > 4 && hp.cur < hp.max) hp.cur = Math.min(hp.max, hp.cur + 6 * dt);
+    const dc = document.getElementById && document.getElementById('deadNum'); if (dc) dc.textContent = String(Math.max(1, Math.ceil(hp.down)));
+    if (hp.down <= 0) { hp.cur = hp.max; hpLag = hp.max; deathCard(false); teleport(TM.spawns.length > 1 && TM.mode && TM.mode.kind === 'pvp' ? Math.floor(Math.random() * TM.spawns.length) : 0); }
+  } else { const rg = WEAPONS[current].regen; if (rg && hp.hurtT > rg[1] && hp.cur < hp.max) hp.cur = Math.min(hp.max, hp.cur + rg[0] * dt); }   // only some characters regenerate
   hurtFlash = Math.max(0, hurtFlash - dt * 2);
   const v = document.getElementById ? document.getElementById('hurt') : null; if (v) v.style.opacity = String(Math.min(0.8, hurtFlash));
 }
@@ -2105,6 +2153,7 @@ function pickLane() {
 }
 function startWave(w) {
   game.wave = w; const cfg = waveConfig(w);
+  if (hp.down <= 0) hp.cur = hp.max;   // most characters don't regenerate, so every wave starts at full health
   game.target = cfg.target; game.toSpawn = cfg.list; game.interval = cfg.interval; game.mult = cfg.mult; game.spawnT = 1.5;
   // each wave uses a different mix of directions
   const idx = GAME.entries.map((_, i) => i).sort(() => Math.random() - 0.5);

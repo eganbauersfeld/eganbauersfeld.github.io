@@ -449,7 +449,7 @@ export async function init(TM) {
     const cookies = TM.tgt.cookies.map(c => !c.mesh.parent ? 'g' : c.state === 'carried' ? 'c' : c.state === 'returning' ? 'r' : 'p').join('');
     const doors = TM.doors.map(d => (d.target ? '1' : '0')).join('');
     const t = now(); while (events.length && t - events[0].t > 1.5) events.shift();
-    const snap = { st: startedSt, s: ++snapSeq, g, a: ants, ac: 1, k: cookies, d: doors, h: Object.entries(dmgTot).map(([id, v]) => [id, Math.round(v * 10)]), ev: events.map(e => e.e) };
+    const snap = { st: startedSt, s: ++snapSeq, g, a: ants, ac: 1, k: cookies, d: doors, h: Object.entries(dmgTot).map(([id, v]) => [id, Math.round(v * 10), (lastHitBy[id] && now() - lastHitBy[id].t < 1.5) ? lastHitBy[id].a : 0]), ev: events.map(e => e.e) };
     const map = propMap(); const dead = breakablePids.filter(pid => !map.has(pid)); if (dead.length) snap.x = dead;
     if (TM.mode && TM.mode.getState && G.state === 'mode') { try { const m = TM.mode.getState(); if (m != null) { const n = JSON.stringify(m).length; if (n < 2200) snap.m = m; else if (!sendSnap.warned) { sendSnap.warned = true; console.warn('mode state too big for a snapshot', n); } } } catch (e) { console.error('getState', e); } }
     if (TM.toys && TM.toys.getState) { try { const y = TM.toys.getState(); if (y && JSON.stringify(y).length < 600) snap.y = y; } catch (e) { console.error('toys getState', e); } }
@@ -585,7 +585,7 @@ export async function init(TM) {
     const kb = [clampN(+kx, -4, 4), clampN(+kz, -4, 4), clampN(+ky, 0, 4)], hasKb = kb[0] || kb[1] || kb[2];
     if (dmg > 0) { lastHitBy[vic] = { a: att, t }; TM.emit('pvpHit', att, vic, dmg, w); }
     if (TM.mode && TM.mode.pvpDamage === false) { if (hasKb) knock(vic, kb); return; }
-    if (dmg > 0) { if (vic === net.myId) TM.damagePlayer(dmg); else dmgTot[vic] = (dmgTot[vic] || 0) + dmg; }
+    if (dmg > 0) { if (vic === net.myId) { const AP = players.get(att); if (AP) TM.killedBy = { name: AP.name, t: performance.now() }; TM.damagePlayer(dmg, srcOf(att)); } else dmgTot[vic] = (dmgTot[vic] || 0) + dmg; }
     if (hasKb) knock(vic, kb);
   }
   function knock(vic, kb) {
@@ -669,7 +669,7 @@ export async function init(TM) {
     if (Array.isArray(s.h)) {
       if (lastDmgSt !== s.st) { lastDmgSt = s.st; lastDmg = 0; }
       const mine = s.h.find(e => Array.isArray(e) && e[0] === net.myId);
-      if (mine) { const tot = clampN(mine[1] / 10, 0, 1e6), d = tot - lastDmg; if (d > 0) { lastDmg = tot; TM.damagePlayer(Math.min(60, d)); } }
+      if (mine) { const tot = clampN(mine[1] / 10, 0, 1e6), d = tot - lastDmg; if (d > 0) { lastDmg = tot; const AP = mine[2] && players.get(mine[2]); if (AP) TM.killedBy = { name: AP.name, t: performance.now() }; TM.damagePlayer(Math.min(60, d), srcOf(mine[2])); } }
     }
     if (Array.isArray(s.ev)) for (const e of s.ev) {
       if (!Array.isArray(e) || seenEv.has(e[0])) continue; seenEv.add(e[0]); if (seenEv.size > 200) seenEv.delete(seenEv.values().next().value);
@@ -682,7 +682,7 @@ export async function init(TM) {
   }
   function koToast(a, v) {
     const an = (players.get(a) || {}).name || 'Someone', vn = (players.get(v) || {}).name || 'someone';
-    TM.toast(v === net.myId ? `${an} knocked you out!` : a === net.myId ? `You knocked out ${vn}!` : `${an} knocked out ${vn}`, 1800);
+    TM.toast(v === net.myId ? `${an} eliminated you` : a === net.myId ? `You eliminated ${vn}` : `${an} eliminated ${vn}`, 1800);
   }
   TM.on('pvpKO', (a, v) => { if (net.role === 'host') koToast(a, v); });
 
@@ -998,6 +998,8 @@ export async function init(TM) {
     for (const f of listeners[m.t] || []) { try { f(m.d, msg.peer); } catch (e) { console.error(e); } }
   }
   // damage a robot without it counting as a PvP hit (ant bites in custom modes, lava...). Host: applies; client: asks the host.
+  // where a hit came from (for the HUD's direction marker): the attacker's last pose
+  function srcOf(id) { const P = id && players.get(id); return P && P.pose && P.pose.p ? { x: P.pose.p[0], y: P.pose.p[1], z: P.pose.p[2] } : null; }
   function hitPlayer(id, dmg) {
     dmg = clampN(+dmg, 0, 100); if (!dmg) return;
     if (id === net.myId || (!mr && id === 'me')) { TM.damagePlayer(dmg); return; }

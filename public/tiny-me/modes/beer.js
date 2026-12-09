@@ -68,7 +68,7 @@ export default function (TM) {
       // bonk enemies in reach
       if (b.hitCd <= 0) for (const m of all) if (m.team !== b.team && dist(m.pos, b.pos) < 0.16) {
         b.hitCd = 1.1; b.face(m.pos); TM.puff(TM.toV([m.pos[0], m.pos[1] + 0.08, m.pos[2]]), 0xffffff, 1.2);
-        if (m.me) TM.damagePlayer(7);
+        if (m.me) TM.damagePlayer(7, TM.toV([b.pos[0], b.pos[1] + 0.08, b.pos[2]]));
         else if (m.bot) { m.bot.stun = 1.2; }
         const f = S.flags.find(f => f.st === 'carry' && f.by === m.id); if (f) drop(f, m.pos);
         break;

@@ -48,6 +48,12 @@ kbd{font:700 12px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255
 #hpnum{font:600 52px/0.9 Fredoka,sans-serif;letter-spacing:-1px}
 .hbar{width:200px;height:7px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;margin-top:6px}
 .hbar i{display:block;height:100%;width:100%;background:var(--ink);transition:width .12s}
+.hpbar{position:relative;width:260px;height:14px;border-radius:7px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+.hpbar i,.hpbar b{position:absolute;left:0;top:0;bottom:0;border-radius:7px}.hpbar b{display:block;width:100%;background:#fff;opacity:.55}
+#hp.low .hpbar{animation:hpPulse .7s ease-in-out infinite alternate}@keyframes hpPulse{to{box-shadow:inset 0 0 0 2px #ff5a3c,0 0 14px #ff5a3c}}
+#dead{left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.8);pointer-events:none}#dead b{display:block;font:700 54px/1 Fredoka,sans-serif;color:#ff5a3c;letter-spacing:1px;text-transform:uppercase}#dead span{display:block;font:600 22px Fredoka,sans-serif;margin-top:4px}#dead small{display:block;font-size:15px;opacity:.85;margin-top:8px}
+#dmgDir{left:50%;top:50%;width:0;height:0;pointer-events:none}
+#dmgDir i{position:absolute;left:-95px;top:-95px;width:190px;height:190px;border-radius:50%;border:9px solid transparent;border-top-color:#ff3b28;filter:drop-shadow(0 0 6px rgba(255,40,20,.9));opacity:0;box-sizing:border-box}
 .hlab{font:700 11px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 #ammo{right:16px;bottom:16px;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 #ammoNum{font:600 52px/0.9 Fredoka,sans-serif}
@@ -75,7 +81,7 @@ kbd{font:700 12px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255
 #scope{inset:0;opacity:0;transition:opacity .1s;background:radial-gradient(circle at center,transparent 0 31vmin,rgba(0,0,0,.92) 31.5vmin);pointer-events:none}
 #scope::before,#scope::after{content:"";position:absolute;background:rgba(0,0,0,.7);left:50%;top:calc(50% - 31vmin);width:1px;height:62vmin}
 #scope::after{left:calc(50% - 31vmin);top:50%;width:62vmin;height:1px}
-@media (max-width:760px){#hpnum,#ammoNum{font-size:36px}#pieceIcon{font-size:28px;width:44px;height:48px}.hbar{width:120px}#ammo .hbar{width:90px}
+@media (max-width:760px){#hpnum,#ammoNum{font-size:36px}#pieceIcon{font-size:28px;width:44px;height:48px}.hbar{width:120px}.hpbar{width:170px}#ammo .hbar{width:90px}
   .ab{width:56px;height:50px;font-size:10px}#hp,#ammo{bottom:84px}#bar{bottom:14px}#feed{top:130px}}
 /* character picker cards */
 #kitCards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:min(980px,100%);margin-top:14px}
@@ -144,7 +150,9 @@ kbd{font:700 12px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255
     <div class="pill"><div id="wave">Free roam</div><div id="goal" style="color:var(--muted)"></div><div class="meter"><i id="meter"></i></div></div>
   </div>
   <div class="hud" id="hurt" style="inset:0;opacity:0;background:radial-gradient(ellipse at center,rgba(224,83,59,0) 55%,rgba(224,83,59,.75) 100%)"></div>
-  <div class="hud" id="hp" hidden><div id="pieceIcon"></div><div><div class="hlab" id="pieceName">Assault</div><div id="hpnum">100</div><div class="hbar"><i id="hpfill"></i></div></div></div>
+  <div class="hud" id="hp" hidden><div id="pieceIcon"></div><div><div class="hlab" id="pieceName">Assault</div><div id="hpnum">100</div><div class="hbar hpbar"><b id="hplag"></b><i id="hpfill"></i></div></div></div>
+  <div class="hud" id="dmgDir"></div>
+  <div class="hud" id="dead" hidden><b>Eliminated</b><span id="deadBy"></span><small>Back in <span id="deadNum">4</span></small></div>
   <div class="hud" id="ammo" hidden><div class="hlab" id="wName">Pea AR</div><div><span id="ammoNum">1</span><span id="ammoMax">/ 1</span></div><div class="hbar"><i id="ammoFill"></i></div></div>
   <div class="hud" id="feed" hidden></div>
   <div class="hud pill" id="tr" hidden>Ants left <b id="antsLeft">0</b><br><span style="color:var(--muted)">Squashed <b id="kills">0</b></span></div>
