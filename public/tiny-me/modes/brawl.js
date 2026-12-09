@@ -1,6 +1,6 @@
 // Pea brawl (PvP): full weapons, every hit on another robot scores. First to the target score wins.
 // Solo it becomes Ant squash: squash 30 ants from every direction as fast as you can.
-import { players, inMatch, fmt, end, scoreboard, myId, setWeapons, antBites, spawnFromAnywhere } from './lib.js';
+import { players, inMatch, fmt, end, scoreboard, myId, setWeapons, antBites, spawnFromAnywhere, isHost } from './lib.js';
 
 export default function (TM) {
   let S = null, off = [];
@@ -14,7 +14,7 @@ export default function (TM) {
       S = { pvp, t: 0, time: 150, goal: opts.goal || 100, score: {}, kills: 0, need: opts.need || 30, spawnT: 1.5, done: false };
       setWeapons(TM, pvp ? [2, 2, 1] : [2, 2, 1]);
       if (pvp) {
-        off.push(TM.on('pvpHit', (from, to, dmg) => { if (!S || S.done || TM.netRole !== 'host' || from === to) return; S.score[from] = (S.score[from] || 0) + Math.max(1, Math.min(20, +dmg || 1)); }));
+        off.push(TM.on('pvpHit', (from, to, dmg) => { if (!S || S.done || !isHost(TM) || from === to) return; S.score[from] = (S.score[from] || 0) + Math.max(1, Math.min(20, +dmg || 1)); }));
         TM.toast('Pea brawl! Hit the other players', 2200);
       } else {
         off.push(TM.on('antKilled', () => { if (S && !S.done) S.kills++; }));

@@ -82,11 +82,14 @@ export function players(TM) {
   const me = myId(TM), out = [{ id: me, name: TM.settings.name || 'You', color: TM.settings.color, pose: TM.localPose(), me: true }];
   const P = TM.net && TM.net.players;
   if (P && P.size) for (const [id, p] of P) if (id !== me && p && p.pose && p.pose.p) out.push({ id, name: p.name || 'Robot', color: p.color, pose: p.pose, me: false });
+  const A = TM.arena; if (A && A.on) for (const b of A.bots) if (b.pose) out.push({ id: b.id, name: b.name, color: b.color, pose: b.pose, me: false, bot: true });   // PvP bots (modes/ai.js)
   return out;
 }
-export const inMatch = TM => TM.netRole === 'host' || TM.netRole === 'client';
+// solo with bots counts as a match (the bots are the other players) and this page is its host
+export const inMatch = TM => TM.netRole === 'host' || TM.netRole === 'client' || !!(TM.arena && TM.arena.on);
+export const isHost = TM => TM.netRole === 'host' || (TM.netRole === 'solo' && !!(TM.arena && TM.arena.on));
 export const nameOf = (TM, id) => (players(TM).find(p => p.id === id) || {}).name || 'Robot';
-export function send(TM, data) { try { TM.net && TM.net.send && TM.net.send('mode', { m: TM.mode && TM.mode.id, ...data }); } catch {} }
+export function send(TM, data) { try { if (TM.arena && TM.arena.on) TM.arena.modeMsg(data); } catch (e) { console.error(e); } try { TM.net && TM.net.send && TM.net.send('mode', { m: TM.mode && TM.mode.id, ...data }); } catch {} }
 export const feet = (TM, pose) => pose.p[1] - TM.HALF;
 export const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = s - m * 60; return m ? `${m}:${String(Math.floor(r)).padStart(2, '0')}` : r.toFixed(1); };
 

@@ -14,6 +14,7 @@ import heist from './heist.js';
 import sniper from './sniper.js';
 import campaign from './campaign.js';
 import { players, inMatch } from './lib.js';
+import { makeArena } from './ai.js';
 
 export const ROOMS = ['apartment', 'room1'];   // rooms the menu offers (template stays hidden)
 
@@ -30,6 +31,21 @@ export async function init(TM) {
   });
   Object.assign(TM.modes.roam, { icon: '🧭', badges: ['solo', 'coop'], blurb: 'No ants, no timer. Explore, climb, zipline and throw stuff around.', maxPlayers: 4 });
   for (const m of [lava, race, hunt, queen, hill, tag, brawl, beer, hide, heist, sniper]) { try { m(TM); } catch (e) { console.error('mode failed to load', e); } }
+
+  // PvP bots (modes/ai.js): every PvP mode gets "Bots" + "Bot skill" in the solo menu. With bots on, the arena starts
+  // before the mode so the mode sees them as players and runs its normal PvP rules; Off keeps the old solo variant.
+  try {
+    TM.arena = makeArena(TM);
+    for (const id of ['brawl', 'hill', 'tag', 'beer', 'hide', 'sniper']) {
+      const m = TM.modes[id]; if (!m) continue;
+      m.options = [...(m.options || []),
+        { key: 'bots', label: 'Bots', choices: [['Off', 0], ['1', 1], ['2', 2], ['3', 3]], def: 3 },
+        { key: 'skill', label: 'Bot skill', choices: [['Easy', 'easy'], ['Normal', 'normal'], ['Hard', 'hard']], def: 'normal' }];
+      const s0 = m.start, st0 = m.stop;
+      m.start = function (opts = {}) { try { TM.arena.begin(m, opts); } catch (e) { console.error('bots', e); TM.arena.end(); } return s0.call(this, opts); };
+      m.stop = function () { try { return st0.call(this); } finally { TM.arena.end(); } };
+    }
+  } catch (e) { console.error('bots failed to load', e); }
 
   // co-op: ant waves get bigger with more robots (count scales with players) unless the caller set count
   const start0 = TM.start;

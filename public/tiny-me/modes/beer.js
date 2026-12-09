@@ -1,7 +1,7 @@
 // Beer run (PvP capture the flag). Two teams, each with a Coors can at its base (apartment: coffee table vs bar top).
 // Grab the other team's can, carry it home to score. Carriers walk slower and can't shoot. A hit drops the can;
 // touch your own dropped can to send it home. First to 3 or most after the timer. Solo: you + a bot vs 2 bots.
-import { roomData, surfaces, spread, snap, players, inMatch, send, place, fmt, disposeAll, end, scoreboard, myId, makeBeacon, setWeapons } from './lib.js';
+import { roomData, surfaces, spread, snap, players, inMatch, send, place, fmt, disposeAll, end, scoreboard, myId, makeBeacon, setWeapons, isHost } from './lib.js';
 import { makeBot, swingWatch, inSwing, shotHits, shotsSeen, canMesh } from './bots.js';
 
 const TEAM = [{ name: 'Blue', col: 0x4a8fe0, css: '#4a8fe0' }, { name: 'Orange', col: 0xe8834a, css: '#e8834a' }];
@@ -50,7 +50,7 @@ export default function (TM) {
       place(TM, snap(TM, [B[mine][0] + 0.12, B[mine][1], B[mine][2] - 0.1]));
       setWeapons(TM, [2, 1, 1]);
       S.swing = swingWatch(TM);
-      off.push(TM.on('pvpHit', (from, to) => { if (!S || S.done || TM.netRole !== 'host') return; const f = S.flags.find(f => f.st === 'carry' && f.by === to); if (f) { const m = members().find(m => m.id === to); if (m) drop(f, m.pos); } }));
+      off.push(TM.on('pvpHit', (from, to) => { if (!S || S.done || !isHost(TM)) return; const f = S.flags.find(f => f.st === 'carry' && f.by === to); if (f) { const m = members().find(m => m.id === to); if (m) drop(f, m.pos); } }));
       TM.toast(`You're on ${TEAM[mine].name}! Steal the ${TEAM[1 - mine].name} beer`, 2600);
     },
     botAI(b, dt, all) {

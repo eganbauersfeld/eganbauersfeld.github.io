@@ -2,7 +2,7 @@
 // touches the mini fridge. Runners score per touch (then start again); the sniper scores per hit and gets a bonus
 // if nobody touches the fridge. The sniper rotates every round. Solo: round 1 you snipe AI runners, round 2 you run
 // against an AI sniper. room1: nest = a high reachable spot, goal = a floor spot far from the start.
-import { roomData, surfaces, snap, players, inMatch, send, place, fmt, disposeAll, end, scoreboard, myId, makeBeacon, setWeapons } from './lib.js';
+import { roomData, surfaces, snap, players, inMatch, send, place, fmt, disposeAll, end, scoreboard, myId, makeBeacon, setWeapons, isHost } from './lib.js';
 import { makeBot, shotHits, shotsSeen, los, floorPts } from './bots.js';
 
 export default function (TM) {
@@ -28,7 +28,7 @@ export default function (TM) {
       S.goalM = makeBeacon(TM, 0x5aa3a8); S.goalM.position.copy(TM.toV(L.goal)); S.goalM.scale.setScalar(2.4); objs.push(S.goalM);
       S.tracer = new THREE.Mesh(new THREE.CylinderGeometry(0.002, 0.002, 1, 6).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.9 }));
       S.tracer.visible = false; TM.scene.add(S.tracer); objs.push(S.tracer);
-      if (pvp) off.push(TM.on('pvpHit', (from, to) => { if (!S || S.done || TM.netRole !== 'host' || from !== S.sniper || to === from) return; S.sc[from] = (S.sc[from] || 0) + 1; send(TM, { reset: to }); if (to === myId(TM)) this.reset(); }));
+      if (pvp) off.push(TM.on('pvpHit', (from, to) => { if (!S || S.done || !isHost(TM) || from !== S.sniper || to === from) return; S.sc[from] = (S.sc[from] || 0) + 1; send(TM, { reset: to }); if (to === myId(TM)) this.reset(); }));
       this.next();
     },
     sniperId() { const id = S.order[S.round % S.order.length]; return id === 'me' ? myId(TM) : id; },

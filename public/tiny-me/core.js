@@ -2298,6 +2298,7 @@ let locked = false, dragLook = false, playing = false, jumpQ = false, grabQ = fa
 const showHud = on => { for (const id of ['#tl', '#tr', '#bar', '#dot', '#hp', '#ammo', '#feed']) { const e = $(id); if (e) e.hidden = !on; } };
 addEventListener('keydown', e => {
   if (kitPick && /^Digit[1-7]$/.test(e.code)) { kitPick(+e.code.slice(5) - 1); return; }
+  if (e.code === 'KeyK' && !e.repeat && !kitPick && playing && TM.netRole !== 'solo' && matchPickT && performance.now() - matchPickT < 20000) { mpPick(); return; }
   if (!playing) return;
   keys.add(e.code);
   if (e.code === 'Space') { jumpQ = true; e.preventDefault(); }
@@ -2382,7 +2383,15 @@ TM.start = (id, opts = {}) => {
   else { clearAnts(); resetTargets(); buildBar(); game.state = 'mode'; game.wave = 0; game.kills = 0; teleport(opts.spawn || 0); try { m.start(opts); } catch (e) { console.error('mode start', e); } }
   TM.emit('start', id, opts);
   if (!opts.noLock) lockPointer();
+  // multiplayer: everyone picks (or switches) their character at the start of a match; K reopens it for the first 20 s
+  matchPickT = 0;
+  if (TM.netRole !== 'solo' && id !== 'roam' && !opts._resume) { matchPickT = performance.now(); setTimeout(mpPick, 0); }
 };
+let matchPickT = 0;
+function mpPick() {
+  showKitPicker(i => { setKit(i, true); hp.cur = hp.max; buildBar(); if (playing) lockPointer(); toast('Changed your mind? Press K to switch (first 20 s)', 2200); });
+}
+TM.mpPick = mpPick;
 TM.stop = () => { if (TM.mode && TM.mode.stop) { try { TM.mode.stop(); } catch (e) { console.error(e); } } TM.mode = null; clearAnts(); game.state = 'roam'; TM.emit('stop'); };
 TM.showMenu = () => { TM.stop(); playing = false; showHud(false); $('#over').hidden = true; $('#pause').hidden = true; $('#start').hidden = false; document.exitPointerLock?.(); TM.emit('menu'); };
 TM.finish = ({ win = false, title = '', sub = '' } = {}) => {

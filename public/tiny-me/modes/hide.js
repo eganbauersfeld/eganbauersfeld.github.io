@@ -2,7 +2,7 @@
 // with a sword hit. Hiders get a head start while the seeker is frozen and blind. Hiders can press C (Disguise) to turn
 // into a room object (glass, can, ping pong ball, book, remote, grinder, mug); press again for the next one / back to the
 // mannequin. Moving while disguised wobbles and ticks. Solo: hide from a bot seeker, or seek disguised bot hiders.
-import { roomData, surfaces, spread, snap, players, inMatch, send, place, fmt, disposeAll, end, scoreboard, myId, setWeapons } from './lib.js';
+import { roomData, surfaces, spread, snap, players, inMatch, send, place, fmt, disposeAll, end, scoreboard, myId, setWeapons, isHost } from './lib.js';
 import { makeBot, swingWatch, inSwing, disguiseMesh, DISGUISES, darken, flashlight, tick, los, hudButton, floorPts } from './bots.js';
 
 export default function (TM) {
@@ -37,7 +37,8 @@ export default function (TM) {
     start(opts = {}) {
       const pvp = inMatch(TM), me = myId(TM);
       S = { pvp, t: 0, time: opts.time || 150, head: opts.head ?? HEAD, done: false, dg: {}, dgMesh: {}, out: {}, bots: [], seeker: null, tickT: 0, lights: {} };
-      if (pvp) { const ps = players(TM); S.seeker = ps[Math.floor(Math.random() * ps.length)].id; }
+      if (pvp && TM.arena && TM.arena.on) S.seeker = opts.role === 'seek' ? me : TM.arena.bots[0].id;   // solo with bots: the menu's "Solo: you" picks my role
+      else if (pvp) { const ps = players(TM); S.seeker = ps[Math.floor(Math.random() * ps.length)].id; }
       else if (opts.role === 'seek') {
         S.seeker = me;
         const sp = spots(4);
@@ -51,7 +52,7 @@ export default function (TM) {
       setWeapons(TM, [1, 0, 0]); TM.swordOut = true;
       S.swing = swingWatch(TM);
       S.key = e => { if (e.code === 'KeyC' && !e.repeat && TM.playing) cycle(); }; addEventListener('keydown', S.key);
-      off.push(TM.on('pvpHit', (from, to) => { if (S && !S.done && TM.netRole === 'host' && from === S.seeker && S.t > S.head) this.tag(to); }));
+      off.push(TM.on('pvpHit', (from, to) => { if (S && !S.done && isHost(TM) && from === S.seeker && S.t > S.head) this.tag(to); }));
       TM.toast(S.seeker === me ? `You're the seeker. Counting to ${S.head}...` : `Hide! The seeker opens their eyes in ${S.head} s`, 2600);
     },
     // lights, flashlight, blindfold and the Disguise button for my role (again if the host's snapshot names another seeker)
@@ -137,6 +138,7 @@ export default function (TM) {
       }
       // remote robots in disguise are hidden (veil)
       const P = TM.net && TM.net.players; if (P) for (const [id, q] of P) if (q.robot) q.robot.group.userData.veil = (S.dg[id] ?? -1) >= 0;
+      if (TM.arena && TM.arena.on) for (const b of TM.arena.bots) b.robot.group.userData.veil = (S.dg[b.id] ?? -1) >= 0;   // disguised bots
       scoreboard(TM, this.hiders().map(id => ({ name: (S.bots.find(b => b.id === id) ? 'Bot' : (ps.find(p => p.id === id) || {}).name || '?'), me: id === me, score: S.out[id] ? 'found' : 'hidden' })), '🔦 Hiders');
     },
     endMatch(o) {
