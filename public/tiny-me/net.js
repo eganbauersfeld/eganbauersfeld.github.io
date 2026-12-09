@@ -564,7 +564,7 @@ export async function init(TM) {
       if (propOwner.get(d.i) !== msg.peer && P.lastOwned !== d.i) return;
       const p = d.p.map(v => clampN(v / 1000, -60, 60)), v = d.v.map(v => clampN(v / 1000, -8, 8)), w = (Array.isArray(d.w) ? d.w : [0, 0, 0]).map(v => clampN(v / 100, -30, 30));
       if (P.pose && Math.hypot(p[0] - P.pose.p[0], p[1] - P.pose.p[1], p[2] - P.pose.p[2]) > 0.8) return;
-      if (propOwner.get(d.i) === msg.peer) releaseProp(d.i, { p, v, w });
+      if (propOwner.get(d.i) === msg.peer) { releaseProp(d.i, { p, v, w }); const pd = propMap().get(d.i); if (pd) { pd.thrownBy = msg.peer; pd.live = true; } }
     } else if (d.k === 'door' && Number.isInteger(d.i) && TM.doors[d.i]) {
       const door = TM.doors[d.i]; door.target = d.o ? door.open : 0;
     } else if (d.k === 'hp' && typeof d.to === 'string') hitPlayer(d.to, clampN(d.d, 0, 30));
@@ -588,6 +588,12 @@ export async function init(TM) {
     if (dmg > 0) { if (vic === net.myId) { const AP = players.get(att); if (AP) TM.killedBy = { name: AP.name, t: performance.now() }; TM.damagePlayer(dmg, srcOf(att)); } else dmgTot[vic] = (dmgTot[vic] || 0) + dmg; }
     if (hasKb) knock(vic, kb);
   }
+  // thrown items (core emits itemHit when a live throw hits a robot): the host turns it into a PvP hit
+  TM.on('itemHit', (by, vic, dmg) => {
+    if (!mr || net.role !== 'host') return;
+    const att = by === 'me' ? net.myId : by, v = vic === 'me' ? net.myId : vic;
+    hostPvp(att, v, Math.min(35, dmg), 'item', 0, 0, 0);
+  });
   function knock(vic, kb) {
     if (vic === net.myId) knockMe(kb[0], kb[1], kb[2]);
     else pushEvent('kb', vic, Math.round(kb[0] * 100), Math.round(kb[1] * 100), Math.round(kb[2] * 100));

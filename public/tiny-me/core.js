@@ -415,6 +415,7 @@ function addPart(p) {
     const half = p.kind === 'box' || p.kind === 'soft' || p.kind === 'book' ? p.size[1] / 2 : 0.05;
     const d = { mesh, body, breakable: p.breakable, grab: tags.includes('grab'), dead: false, half, name: p.name };
     body.prop = d;
+    body.addEventListener('collide', e => { if (d.live && e.body !== player && !e.body.remoteId) d.live = false; });   // hit the floor/furniture: no longer a live throw
     if (p.breakable) body.addEventListener('collide', e => {
       if (!d.dead && !d.held && Math.abs(e.contact.getImpactVelocityAlongNormal()) > 2.4) { d.dead = true; pendingShatter.push(d); }
     });
@@ -634,13 +635,11 @@ function propHitDmg(d, speed) {
 }
 TM.propHitDmg = propHitDmg;
 player.addEventListener('collide', e => {
+  // a thrown item only hurts if another player threw it and it hits you before touching anything else
   const d = e.body && e.body.prop;
-  if (d && !d.held && d.body.type === CANNON.Body.DYNAMIC) {
-    const t = performance.now(), v = e.body.velocity, rel = Math.hypot(v.x - player.velocity.x, v.y - player.velocity.y, v.z - player.velocity.z);
-    if (!(d.thrown && d.thrownBy === 'me' && t - d.thrown < 400) && !(d.hitMeT && t - d.hitMeT < 600)) {
-      const dmg = propHitDmg(d, rel);
-      if (dmg >= 1) { d.hitMeT = t; if (d.thrownBy && d.thrownBy !== 'me' && TM.nameOf) TM.killedBy = { name: TM.nameOf(d.thrownBy), t }; damagePlayer(dmg, d.mesh.position); }
-    }
+  if (d && d.live && d.thrownBy && d.thrownBy !== 'me') {
+    const v = e.body.velocity, rel = Math.hypot(v.x - player.velocity.x, v.y - player.velocity.y, v.z - player.velocity.z), dmg = propHitDmg(d, rel);
+    d.live = false; if (dmg >= 1) TM.emit('itemHit', d.thrownBy, 'me', dmg, d);
   }
   const r = e.body && e.body.rig; if (!r) return;
   r.touch.set('me', simTime);
@@ -652,7 +651,11 @@ TM.makeRemoteBody = (id) => {
   const b = new CANNON.Body({ mass: 0, type: CANNON.Body.KINEMATIC, material: playerMat, collisionFilterGroup: G.PLAYER, collisionFilterMask: G.WORLD | G.RIG });
   b.addShape(new CANNON.Sphere(R), new CANNON.Vec3(0, -HALF + R, 0)); b.addShape(new CANNON.Sphere(R), new CANNON.Vec3(0, HALF - R, 0));
   b.remoteId = id; world.addBody(b);
-  b.addEventListener('collide', e => { const r = e.body && e.body.rig; if (r) r.touch.set(id, simTime); });
+  b.addEventListener('collide', e => {
+    const r = e.body && e.body.rig; if (r) r.touch.set(id, simTime);
+    const d = e.body && e.body.prop;   // a live throw hitting another player's robot (the host decides the damage)
+    if (d && d.live && d.thrownBy && d.thrownBy !== id) { const v = e.body.velocity, dmg = propHitDmg(d, Math.hypot(v.x, v.y, v.z)); d.live = false; if (dmg >= 1) TM.emit('itemHit', d.thrownBy, id, dmg, d); }
+  });
   return b;
 };
 const JUMP = 0.2, DOUBLE = 0.7, G_UP = 6.0, G_DOWN = 4.9, FALL_MAX = 2.25, ACC_GROUND = 7, ACC_AIR = 5;   // Dec 4: fall at 75% (jump height unchanged)
@@ -1101,7 +1104,7 @@ function throwHeld() {
   const v = launchVel(d.mesh.position, 3.2 * throwMul, 9.81);
   d.body.velocity.set(v.x, v.y, v.z);
   d.body.angularVelocity.set(rand(-6, 6), rand(-6, 6), rand(-6, 6));
-  d.thrown = performance.now(); d.thrownBy = 'me';
+  d.thrown = performance.now(); d.thrownBy = 'me'; d.live = true;   // live until it touches something
   facing = yaw; spin = 0;
 }
 function updateHeld() {

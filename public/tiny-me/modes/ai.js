@@ -201,18 +201,20 @@ export function makeArena(TM) {
   }
 
   // ---------- damage ----------
+  // your live throws hitting a bot's body (core emits itemHit from the body's collision)
+  TM.on('itemHit', (by, vic, dmg) => { if (!A.on || by !== 'me') return; const b = A.bots.find(q => q.body && q.body.remoteId === vic); if (b) hurt(b.id, Math.min(35, dmg), meId(), 'item', null); });
   // thrown or falling items hit bots too (bot bodies don't collide with props, so check distance)
   function propHits() {
     const t = performance.now();
     for (const d of TM.dynamics) {
-      if (d.held || d.dead) continue; const v = d.body.velocity, sp = Math.hypot(v.x, v.y, v.z); if (sp < 1.6) continue;
+      if (d.held || d.dead || !d.live || d.thrownBy !== 'me') continue; const v = d.body.velocity, sp = Math.hypot(v.x, v.y, v.z); if (sp < 1.6) continue;   // only live throws from you
       const p = d.mesh.position;
       for (const b of A.bots) {
         if (b.down > 0 || b.gone) continue; const c = b.c3(); if (Math.abs(p.x - c.x) > 0.12 || Math.abs(p.z - c.z) > 0.12) continue;
         if (Math.hypot(p.x - c.x, Math.max(0, Math.abs(p.y - c.y) - HALF + R), p.z - c.z) > R + 0.03) continue;
         d.hitBots = d.hitBots || {}; if (d.hitBots[b.id] && t - d.hitBots[b.id] < 600) continue; d.hitBots[b.id] = t;
-        const dmg = TM.propHitDmg ? TM.propHitDmg(d, sp) : 0; if (dmg < 1) continue;
-        hurt(b.id, dmg, d.thrownBy === 'me' && t - d.thrown < 4000 ? meId() : null, 'item', v.x || v.z ? new THREE.Vector3(v.x, 0, v.z).normalize().multiplyScalar(0.3) : null);
+        const dmg = TM.propHitDmg ? TM.propHitDmg(d, sp) : 0; d.live = false; if (dmg < 1) continue;
+        hurt(b.id, dmg, meId(), 'item', v.x || v.z ? new THREE.Vector3(v.x, 0, v.z).normalize().multiplyScalar(0.3) : null);
       }
     }
   }
