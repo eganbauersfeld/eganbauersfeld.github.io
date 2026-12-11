@@ -208,7 +208,7 @@ export async function init(TM) {
       el('span', {}, k('E')), el('span', { text: 'grab, throw, open doors, ride ziplines, climb' }),
       el('span', {}, k('Q')), el('span', { text: "your character's ability · R reloads" }),
       el('span', {}, k('1'), k('-'), k('7')), el('span', { text: 'Assault · Scout · Medic · Engineer · Sniper · Heavy · Melee (free roam, between waves)' }),
-      el('span', {}, k('V')), el('span', { text: 'first / third person · T respawn · Esc pause' }));
+      el('span', {}, k('V')), el('span', { text: 'first / third person · T respawn · P or Esc pause' }));
     const icon = i => { const s = el('span', { class: 'ri ' + TM.WEAPONS[i].kit }); s.innerHTML = TM.roleIcon ? TM.roleIcon(i) : ''; return s; };
     const lv = TM.xp ? TM.xp.info().level : 99;
     const pieces = el('div', { class: 'tm-ml' }, el('h3', { text: 'The characters' }),
@@ -217,7 +217,8 @@ export async function init(TM) {
     const touch = el('div', { class: 'tm-ml' }, el('h3', { text: 'On a phone or tablet' }),
       el('div', {}, el('span', { text: '👈' }), el('span', { text: 'Left half of the screen: drag to move' })),
       el('div', {}, el('span', { text: '👉' }), el('span', { text: 'Right half: drag to look around' })),
-      el('div', {}, el('span', { text: '🔘' }), el('span', { text: 'Jump, Fire, Grab, Q and Shift buttons bottom right' })));
+      el('div', {}, el('span', { text: '🔘' }), el('span', { text: 'Jump, Fire, Grab, Q and Shift buttons bottom right' })),
+      el('div', {}, el('span', { text: '⌨️' }), el('span', { text: 'iPad with a mouse or trackpad and keyboard: use the keyboard controls above' })));
     const ml = el('div', { class: 'tm-ml' }, el('h3', { text: 'The modes' }));
     for (const m of Object.values(TM.modes)) ml.append(el('div', {}, el('span', { text: m.icon || '🎮' }), el('span', {}, el('b', { text: m.name + ': ' }), m.blurb || '')));
     panel.append(el('div', { class: 'tm-how' }, el('div', {}, el('h3', { text: 'Controls' }), keys, touch), el('div', {}, pieces, ml)));

@@ -2352,6 +2352,9 @@ addEventListener('keydown', e => {
   if (kitPick && /^Digit[1-7]$/.test(e.code)) { kitPick(+e.code.slice(5) - 1); return; }
   if (e.code === 'KeyK' && !e.repeat && !kitPick && playing && TM.netRole !== 'solo' && matchPickT && performance.now() - matchPickT < 20000) { mpPick(); return; }
   if (!playing) return;
+  if (e.code === 'KeyP' && !e.repeat && (game.state === 'wave' || game.state === 'roam' || game.state === 'count' || game.state === 'mode')) {   // P pauses: many iPad keyboards have no Esc
+    if (locked) document.exitPointerLock(); else { playing = TM.netRole !== 'solo'; $('#pause').hidden = false; } return;
+  }
   keys.add(e.code);
   if (e.code === 'Space') { jumpQ = true; e.preventDefault(); }
   if (e.code === 'KeyE') grabQ = true;
@@ -2368,9 +2371,17 @@ addEventListener('keyup', e => { keys.delete(e.code); });
 addEventListener('blur', () => keys.clear());
 const look = (dx, dy, s = 0.0022) => { s *= (settings.sens || 1) * (zoomed ? 0.38 : 1) * (1 - 0.35 * aimK); if (settings.invertY) dy = -dy; yaw -= dx * s; pitch = THREE.MathUtils.clamp(pitch - dy * s, third ? -1.25 : -1.5, third ? 0.7 : 1.5); };
 function applySettings() { camera.fov = settings.fov || 75; camera.updateProjectionMatrix(); if (settings.quality && settings.quality !== quality && typeof applyQuality === 'function') applyQuality(settings.quality); myBot.shell.color.set(settings.color || '#e8834a'); }
+// Input style: a touch device (phone/iPad) can also have a mouse or trackpad and keyboard plugged in, so go by what was
+// last used rather than by the device. The html.touch class shows the on-screen buttons and hides the keyboard hints.
+let mouseMode = !matchMedia('(hover:none)').matches;
+const setInput = m => { if (m === mouseMode) return; mouseMode = m; document.documentElement.classList.toggle('touch', !m); if (m && playing && !locked) dragLook = false; };
+document.documentElement.classList.toggle('touch', !mouseMode);
+addEventListener('pointerdown', e => setInput(e.pointerType === 'mouse'), true);
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) setInput(true); }, true);
 async function lockPointer() {
-  if (matchMedia('(hover:none)').matches) { dragLook = true; return; }
-  try { await canvas.requestPointerLock(); } catch { dragLook = true; toast('Drag with the mouse to look around'); }
+  if (!mouseMode) { dragLook = true; return; }
+  dragLook = false;
+  try { await canvas.requestPointerLock(); } catch { dragLook = true; toast('Click to shoot, drag the mouse to look around'); }
 }
 document.addEventListener('pointerlockerror', () => { dragLook = true; });
 document.addEventListener('pointerlockchange', () => {
@@ -2379,7 +2390,12 @@ document.addEventListener('pointerlockchange', () => {
 });
 addEventListener('mousemove', e => { if (locked) look(e.movementX, e.movementY); });
 let dragging = false;
-canvas.addEventListener('mousedown', e => { if (locked && e.button === 0) { fireQ = true; fireHeld = true; } else if (locked && e.button === 2) zoomHeld = true; else if (dragLook) dragging = true; });
+canvas.addEventListener('mousedown', e => {
+  if (locked) { if (e.button === 0) { fireQ = true; fireHeld = true; } else if (e.button === 2) zoomHeld = true; return; }
+  if (!playing || !mouseMode) return;
+  if (!dragLook) { lockPointer(); return; }   // e.g. a mouse plugged into an iPad mid-game: click to capture it
+  dragging = true; if (e.button === 0) { fireQ = true; fireHeld = true; } else if (e.button === 2) zoomHeld = true;   // no pointer lock: drag looks, click still fires
+});
 addEventListener('mouseup', e => { dragging = false; if (e.button === 2) zoomHeld = false; else fireHeld = false; });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('mousemove', e => { if (dragging && !locked) look(e.movementX, e.movementY, 0.004); });

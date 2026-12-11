@@ -127,14 +127,15 @@ kbd{font:700 12px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255
 .tag{font:700 11px Nunito,sans-serif;color:#1b120b;background:var(--teal);border-radius:6px;padding:1px 7px;align-self:flex-start}
 #touch{position:absolute;right:18px;bottom:150px;display:none;gap:10px;flex-wrap:wrap;max-width:220px;justify-content:flex-end}
 #touch button{min-width:60px;min-height:60px;border-radius:50%;padding:0;background:rgba(208,121,58,.85)}
-@media (hover:none){#touch{display:flex}.desk{display:none}}
+.touch #touch{display:flex}.touch .desk{display:none}
 @media (max-width:600px){h1{font-size:36px}.slot{width:70px}#tl{min-width:160px}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.up:hover{transform:none}}
 #room option{color:#111}
 .hud[hidden]{display:none!important}
 
 #reload{position:fixed;right:12px;bottom:110px;z-index:50;min-height:36px;padding:0 12px;font-size:14px;border-radius:10px;background:rgba(22,17,13,.75);color:var(--ink);border:1px solid rgba(255,255,255,.22)}
-@media (hover:none),(max-width:760px){#reload{bottom:auto;top:96px}}
+.touch #reload{bottom:auto;top:96px}
+@media (max-width:760px){#reload{bottom:auto;top:96px}}
 #crash{z-index:60}
 </style>
 </head>
@@ -175,7 +176,7 @@ kbd{font:700 12px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255
         <kbd>E</kbd><span>grab and throw stuff · open the hutch doors · ride ziplines · climb the hanging plant</span>
         <kbd>Q</kbd><span>your character's ability · <kbd>R</kbd> reload</span>
         <kbd>1 - 7</kbd><span>Assault, Scout, Medic, Engineer, Sniper, Heavy, Melee (free roam and between waves; more unlock as you level up)</span>
-        <kbd>V</kbd><span>first / third person · <kbd>T</kbd> respawn</span>
+        <kbd>V</kbd><span>first / third person · <kbd>T</kbd> respawn · <kbd>P</kbd> or <kbd>Esc</kbd> pause</span>
       </div>
       <p class="sub" style="margin:14px 0 0;font-size:14px">Each wave the ants want something different (the cookies, your charging dock, or the sleeping cat) and come from different directions: doors, windows, the kitchen, even the ceiling vents. Red arrows point to ants you can't see. Up top: jump from the dining table into the hanging plant's tassel, climb to the beam, ride the fan, and take the long zipline across the room.</p>
     </div>
