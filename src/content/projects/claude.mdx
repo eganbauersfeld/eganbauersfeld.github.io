@@ -14,26 +14,69 @@ wide: true
 
 import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
 import tinyMeImg from '../../assets/images/claude/tinyme-apartment.jpg';
+import commandCenterImg from '../../assets/images/claude/command-center.jpg';
+import outfitImg from '../../assets/images/outfit/today.jpg';
 
 <div class="single-col wide" style="margin-top:32px">
-<p>I use Claude to build the tools I want and can't find. These are the ones worth showing, from desktop apps to a 3D game of my apartment.</p>
+<p>I use Claude to build the tools I want and can't find. I write the spec and make the design calls; Claude writes the code. Five projects, from phone and desktop apps to a 3D game of my apartment. Most you can open and try right here.</p>
 </div>
 
-<div class="cp-clusters">
-<section class="cp-cluster">
-<h2 class="cp-cluster__title">Apps I've built</h2>
-<div class="cp-cluster__grid">
+<nav class="cp-jump" aria-label="Jump to a project">
+  <a href="#tiny-me">Tiny-Me</a>
+  <a href="#outfit">Outfit</a>
+  <a href="#command-center">Command Center</a>
+  <a href="#pickup-tracker">Pickup Tracker</a>
+  <a href="#glance">Glance</a>
+</nav>
+
+<section class="cp-section">
+<h2 class="cp-section__title">3D and games</h2>
 
 <ClaudeProjectCard
+  id="tiny-me"
   index="01"
+  accentColor="#8a9678"
+  image={tinyMeImg}
+  imageAlt="Tiny-Me gameplay: the wooden figure in Egan's living room"
+  imagePosition="50% 50%"
+  featured
+  platform="Browser game · desktop"
+  name="Tiny-Me"
+  rundown="A 3D game where you're a 15 cm wooden figure defending my apartment from waves of ants."
+  skills="Multi-agent build with subagents · Reusable Claude skills · Real space to 3D · three.js and cannon-es physics · PBR materials"
+  bullets={[
+    'Rooms rebuilt from my real apartment, with textures from photos',
+    'Twelve game modes and a 12-level campaign, with seven characters that each have their own weapons and abilities',
+    'Play online with friends using a room code, or solo against bots',
+    'Built one room first, had Claude package what worked into skills, then used them to build the next room',
+    'Modes include ant waves, capture the flag with beer cans, hide and seek with disguises, a stealth heist, floor is lava and a sniper nest',
+    'Climbing, ziplines, first and third person; level up to unlock characters',
+    'A Unity version is in progress',
+  ]}
+  tryHref="/tiny-me/"
+  tryLabel="Play in browser"
+/>
+</section>
+
+<section class="cp-section">
+<h2 class="cp-section__title">Apps I've built</h2>
+<div class="cp-grid">
+
+<ClaudeProjectCard
+  id="outfit"
+  index="02"
   accentColor="#a15c3e"
+  image={outfitImg}
+  imageAlt="Outfit app's Today screen on an iPhone"
+  imageStyle="phone"
+  platform="iPhone web app"
   name="Outfit"
-  rundown="A wardrobe app on my iPhone that suggests outfits from the forecast and tracks what I wear."
-  skills="Spec-driven development with Claude Code · On-device ML (ONNX, WebAssembly) · Rules engine design · Automated scenario testing · Rapid iteration from daily use"
+  rundown="A wardrobe app that suggests outfits from the forecast and tracks what I wear."
+  skills="Spec-driven development with Claude Code · On-device ML (ONNX, WebAssembly) · Rules engine design · Automated scenario testing"
   bullets={[
     'I wrote the spec and made the design calls; Claude Code built it over three days and 19 versions',
     'On-device background removal puts every clothing photo on the same backdrop',
-    'Swapped a Claude API outfit picker for a free rules engine that works offline',
+    'A free rules engine picks outfits offline, replacing a Claude API picker',
     '29 automated scenario tests, no accounts or server, all data stays on the phone',
   ]}
   tryHref="https://eganbauersfeld.github.io/outfit-app/"
@@ -41,39 +84,49 @@ import tinyMeImg from '../../assets/images/claude/tinyme-apartment.jpg';
 />
 
 <ClaudeProjectCard
-  index="02"
+  id="command-center"
+  index="03"
   accentColor="#4b4a3d"
+  image={commandCenterImg}
+  imageAlt="Command Center's Today tab with countdowns and a next-up list"
+  imageStyle="screen"
+  imagePosition="0% 0%"
+  platform="Desktop app"
   name="Command Center"
   rundown="A desktop dashboard that pulls my calendar, email, Canvas and to-dos into one view."
-  skills="Connector and API integrations · Scheduled background sync · Data modeling · UI and layout design · Automated QA with a subagent"
+  skills="Connector and API integrations · Scheduled background sync · Data modeling · UI design · Automated QA with a subagent"
   bullets={[
     'Connects Google Calendar, Gmail and Canvas, and syncs them on a schedule or on demand',
-    'One data model behind five tabs: Today, Finals, Weekly review, Trips and Projects',
     'Spots deadlines missing from my calendar and adds them in one click',
+    'One data model behind five tabs: Today, Finals, Weekly review, Trips and Projects',
     'Installs as a desktop app with a tray icon and a keyboard shortcut',
     'A separate subagent checks every update for bugs before it ships',
   ]}
-  imageSlot="Command Center screenshot"
+  note="Runs on my own accounts, so there's no public demo"
 />
 
 <ClaudeProjectCard
-  index="03"
+  id="pickup-tracker"
+  index="04"
   accentColor="#7d8fa6"
+  platform="Desktop widget"
   name="Pickup Tracker"
   rundown="A corner widget that follows a friend from takeoff to the AB1 bus into Boulder and tells me when to leave to pick them up."
-  skills="Design-first prototyping · Real-time data (flight tracking, RTD transit) · Desktop notifications · Reusable Claude skill"
+  skills="Design-first prototyping · Real-time flight and RTD transit data · Desktop notifications · Reusable Claude skill"
   bullets={[
-    'Started as a visual mockup from a design subagent, then built and tested from it',
     'Combines live flight position and landing estimates with RTD bus data and schedules',
     'Tracks several friends at once and focuses on whoever needs me next',
+    'Started as a visual mockup from a design subagent, then built and tested from it',
     'I packaged the process into a corner widget skill so new widgets take minutes',
   ]}
   tryHref="https://claude.ai/artifact/NDFxqrS57yip1ZGkNnBYoz"
 />
 
 <ClaudeProjectCard
-  index="04"
+  id="glance"
+  index="05"
   accentColor="#93807a"
+  platform="Windows app"
   name="Glance"
   rundown="The Windows version of Mac Preview: open, mark up, sign and convert PDFs and photos."
   skills="Full app from a plain-language spec · PDF engine (pdf.js, pdf-lib) · Image processing · Desktop app packaging"
@@ -86,30 +139,3 @@ import tinyMeImg from '../../assets/images/claude/tinyme-apartment.jpg';
 />
 </div>
 </section>
-
-<section class="cp-cluster">
-<h2 class="cp-cluster__title">3D and games</h2>
-<div class="cp-cluster__grid cp-cluster__grid--single">
-
-<ClaudeProjectCard
-  index="05"
-  accentColor="#8a9678"
-  image={tinyMeImg}
-  imagePosition="50% 50%"
-  large
-  name="Tiny-Me"
-  rundown="A 3D browser game where you're a 15 cm wooden figure defending my apartment from waves of ants."
-  skills="Multi-agent build with subagents · Packaging learnings into reusable skills · Real space to 3D · Physics simulation (three.js, cannon-es) · PBR materials"
-  bullets={[
-    'Built one room first, had Claude package what worked into skills, then used them to build the next room',
-    'Rooms rebuilt from my real apartment, with textures from photos',
-    'Twelve game modes and a 12-level campaign, seven characters with their own weapons and abilities, climbing, ziplines, first and third person',
-    'Modes include ant waves, capture the flag with beer cans, hide and seek with disguises, a stealth heist, floor is lava and a sniper nest',
-    'Level up to unlock characters, play online with friends using a room code, or play solo against bots',
-    'A Unity version is in progress',
-  ]}
-  tryHref="/tiny-me/"
-/>
-</div>
-</section>
-</div>

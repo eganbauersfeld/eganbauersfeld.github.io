@@ -1,305 +1,402 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import ImagePlaceholder from './ImagePlaceholder.astro';
 
 interface Props {
+  /** Anchor id, used by the jump links at the top of the page */
+  id: string;
   index: string;
   name: string;
+  /** One sentence: what it is and who it's for */
   rundown: string;
-  /** Skills separated by " · ", shown as pills */
+  /** Where it runs, shown as a tag: "iPhone web app", "Desktop app", "Browser game" */
+  platform: string;
+  /** Skills separated by " · " */
   skills: string;
+  /** The first three show on the card; any more go under "More details" */
   bullets: string[];
-  /** Tile color, from the home page palette */
+  /** Header color, from the home page palette */
   accentColor: string;
   image?: ImageMetadata;
+  imageAlt?: string;
+  /** cover: photo fills the header. phone: a tall screenshot framed like a phone. screen: a desktop screenshot in a window frame */
+  imageStyle?: 'cover' | 'phone' | 'screen';
   imagePosition?: string;
-  /** Width (% of the tile) for a right-side photo panel over a blurred fill, like the home tiles */
-  imagePanel?: number;
-  /** Tall tile, for a cluster with a single project */
-  large?: boolean;
+  /** Wide card with the picture beside the text */
+  featured?: boolean;
   tryHref?: string;
+  tryLabel?: string;
   writeupHref?: string;
-  /** Label for a screenshot slot shown instead of buttons */
-  imageSlot?: string;
+  /** Shown in place of a Try button when there is nothing public to open */
+  note?: string;
 }
 
 const {
+  id,
   index,
   name,
   rundown,
+  platform,
   skills,
   bullets,
   accentColor,
   image,
+  imageAlt = '',
+  imageStyle = 'cover',
   imagePosition = '50% 50%',
-  imagePanel,
-  large = false,
+  featured = false,
   tryHref,
+  tryLabel = 'Try it',
   writeupHref,
-  imageSlot,
+  note,
 } = Astro.props;
-const pills = skills.split('·').map((s) => s.trim()).filter(Boolean);
+
+const shown = bullets.slice(0, featured ? 4 : 3);
+const more = bullets.slice(shown.length);
+const skillList = skills.split('·').map((s) => s.trim()).filter(Boolean);
+const external = tryHref && /^https?:/.test(tryHref);
 ---
 
-<details class:list={['cp-card', large && 'cp-card--large']} style={`--cp-accent:${accentColor}`}>
-  <summary class:list={['cp-card__tile', image && 'cp-card__tile--photo']}>
-    {image && imagePanel && (
-      <Image src={image} alt="" class="cp-card__photo cp-card__photo--fill" widths={[200]} sizes="200px" />
-    )}
-    {image && (
+<article id={id} class:list={['cpc', featured && 'cpc--featured']} style={`--cpc-accent:${accentColor}`}>
+  <div class:list={['cpc__media', `cpc__media--${image ? imageStyle : 'none'}`]}>
+    {image && imageStyle === 'cover' && (
       <Image
         src={image}
-        alt=""
-        class:list={['cp-card__photo', imagePanel && 'cp-card__photo--panel']}
-        style={`object-position:${imagePosition}` + (imagePanel ? `;--panel:${imagePanel}%` : '')}
-        widths={[600, 1200]}
-        sizes="(max-width: 900px) 100vw, 600px"
+        alt={imageAlt}
+        class="cpc__cover"
+        style={`object-position:${imagePosition}`}
+        widths={featured ? [700, 1100, 1500] : [500, 900]}
+        sizes={featured ? '(max-width: 900px) 100vw, 760px' : '(max-width: 700px) 100vw, 600px'}
       />
     )}
-    <span class="cp-card__index">{index}</span>
-    <span class="cp-card__toggle" aria-hidden="true"></span>
-    <span class="cp-card__name">{name}</span>
-    <span class="cp-card__rundown">{rundown}</span>
-    <span class="cp-card__pills">
-      {pills.map((pill) => <span class="cp-card__pill">{pill}</span>)}
-    </span>
-  </summary>
-  <div class="cp-card__body">
-    <ul class="cp-card__bullets">
-      {bullets.map((b) => <li>{b}</li>)}
-    </ul>
-    {imageSlot && (
-      <div class="cp-card__image">
-        <slot name="image"><ImagePlaceholder label={imageSlot} aspectRatio="16/10" /></slot>
+    {image && imageStyle === 'phone' && (
+      <div class="cpc__phone">
+        <Image src={image} alt={imageAlt} widths={[240, 480]} sizes="200px" />
       </div>
     )}
-    {(tryHref || writeupHref) && (
-      <div class="cp-card__actions">
-        {tryHref && <a class="cp-card__btn" href={tryHref} target="_blank" rel="noopener">Try it ↗</a>}
-        {writeupHref && <a class="cp-card__btn cp-card__btn--ghost" href={writeupHref}>Full write-up</a>}
+    {image && imageStyle === 'screen' && (
+      <div class="cpc__window">
+        <span class="cpc__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <Image src={image} alt={imageAlt} widths={[500, 900]} sizes="(max-width: 700px) 90vw, 520px" style={`object-position:${imagePosition}`} />
       </div>
     )}
+    {!image && <span class="cpc__monogram" aria-hidden="true">{name}</span>}
+    <span class="cpc__index">{index}</span>
   </div>
-</details>
+
+  <div class="cpc__body">
+    <span class="cpc__platform">{platform}</span>
+    <h3 class="cpc__name">{name}</h3>
+    <p class="cpc__rundown">{rundown}</p>
+
+    <ul class="cpc__bullets">
+      {shown.map((b) => <li>{b}</li>)}
+    </ul>
+
+    {more.length > 0 && (
+      <details class="cpc__more">
+        <summary>More details</summary>
+        <ul class="cpc__bullets">
+          {more.map((b) => <li>{b}</li>)}
+        </ul>
+      </details>
+    )}
+
+    <p class="cpc__skills"><span>Built with</span> {skillList.join(' · ')}</p>
+
+    <div class="cpc__actions">
+      {tryHref && (
+        <a class="cpc__btn" href={tryHref} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+          {tryLabel} <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      {writeupHref && <a class="cpc__btn cpc__btn--ghost" href={writeupHref}>Full write-up</a>}
+      {!tryHref && note && <span class="cpc__note">{note}</span>}
+    </div>
+  </div>
+</article>
 
 <style>
-  /* Closed, a card is a home-page tile: color or photo, index top left, title at the bottom.
-     Open, a surface panel with the details drops down under it. */
-  .cp-card {
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--color-surface);
-  }
-
-  .cp-card__tile {
-    position: relative;
+  .cpc {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    min-height: 292px;
-    padding: 46px 20px 18px;
-    background: var(--cp-accent);
-    color: var(--color-surface);
-    cursor: pointer;
-    list-style: none;
+    background: var(--color-surface);
+    border-radius: 16px;
     overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
+    scroll-margin-top: 90px;
+    transition: box-shadow var(--duration-standard) var(--ease-standard), transform var(--duration-standard) var(--ease-standard);
   }
-  .cp-card--large .cp-card__tile {
-    min-height: 606px;
-    padding: 24px 26px 24px;
+  .cpc:hover {
+    box-shadow: 0 14px 34px -18px rgb(46 42 32 / 0.45);
+    transform: translateY(-2px);
   }
-  .cp-card__tile::-webkit-details-marker {
-    display: none;
-  }
-  .cp-card__tile:focus-visible {
-    outline: 2px solid var(--accent-slate);
-    outline-offset: -2px;
-  }
-
-  .cp-card__tile--photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(20 16 12 / 0.86) 0%, rgb(20 16 12 / 0.5) 50%, rgb(20 16 12 / 0.3) 100%);
-    pointer-events: none;
+  .cpc:target {
+    outline: 2px solid var(--cpc-accent);
+    outline-offset: 3px;
   }
 
-  .cp-card__photo {
+  /* Picture header */
+  .cpc__media {
+    position: relative;
+    height: 210px;
+    background: var(--cpc-accent);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .cpc__media--none {
+    height: 120px;
+  }
+  .cpc__cover {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--duration-standard) var(--ease-standard);
   }
-  .cp-card__photo--panel {
-    left: auto;
-    width: var(--panel);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
-    mask-image: linear-gradient(to right, transparent, #000 22%);
-  }
-  .cp-card__photo--fill {
-    filter: blur(16px) brightness(0.7) saturate(1.1);
-    transform: scale(1.2);
-  }
-  .cp-card__tile--photo:hover .cp-card__photo:not(.cp-card__photo--fill) {
-    transform: scale(1.04);
-  }
-
-  .cp-card__index,
-  .cp-card__toggle,
-  .cp-card__name,
-  .cp-card__rundown,
-  .cp-card__pills {
-    position: relative;
-    z-index: 1;
-  }
-
-  .cp-card__index {
+  .cpc__phone {
     position: absolute;
-    top: 16px;
-    left: 18px;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    left: 50%;
+    top: 26px;
+    width: 150px;
+    transform: translateX(-50%) rotate(-3deg);
+    border: 6px solid #1d1b16;
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+    overflow: hidden;
+    box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.5);
   }
-  .cp-card--large .cp-card__index {
-    top: 20px;
+  .cpc__phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cpc__window {
+    position: absolute;
     left: 24px;
-    font-size: 14px;
+    right: 24px;
+    top: 28px;
+    bottom: -10px;
+    background: #f5f4ef;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+    box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.5);
   }
-
-  /* Plus that turns into a minus when open */
-  .cp-card__toggle {
+  .cpc__dots {
+    display: flex;
+    gap: 5px;
+    padding: 8px 10px;
+    background: #e4e1d8;
+  }
+  .cpc__dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c9c4b6;
+  }
+  .cpc__window img {
+    display: block;
+    width: 100%;
+    height: calc(100% - 24px);
+    object-fit: cover;
+  }
+  .cpc__monogram {
     position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 14px;
-    height: 14px;
-  }
-  .cp-card__toggle::before,
-  .cp-card__toggle::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 6px;
-    width: 14px;
-    height: 2px;
-    background: var(--color-surface);
-    transition: transform var(--duration-fast) var(--ease-standard);
-  }
-  .cp-card__toggle::after {
-    transform: rotate(90deg);
-  }
-  .cp-card[open] .cp-card__toggle::after {
-    transform: rotate(0deg);
-  }
-
-  .cp-card__name {
+    left: 24px;
+    bottom: 14px;
     font-family: var(--font-display);
     font-style: italic;
-    font-size: 24px;
-    line-height: 1.1;
+    font-size: 52px;
+    line-height: 1;
+    color: color-mix(in srgb, var(--color-surface) 30%, transparent);
+    white-space: nowrap;
   }
-  .cp-card--large .cp-card__name {
-    font-size: 34px;
+  .cpc__index {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-surface);
+    background: rgb(20 16 12 / 0.35);
+    padding: 2px 7px;
+    border-radius: 6px;
   }
 
-  .cp-card__rundown {
-    margin-top: 6px;
-    font-family: var(--font-body);
+  /* Text */
+  .cpc__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 22px 22px;
+  }
+  .cpc__platform {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--cpc-accent) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--cpc-accent) 60%, transparent);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+  .cpc__name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--color-ink);
+    margin: 10px 0 0;
+  }
+  .cpc__rundown {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-body);
+    margin: 8px 0 0;
+  }
+  .cpc__bullets {
+    margin: 14px 0 0;
+    padding-left: 18px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--color-body-soft);
+  }
+  .cpc__bullets li + li {
+    margin-top: 5px;
+  }
+  .cpc__bullets li::marker {
+    color: var(--cpc-accent);
+  }
+
+  .cpc__more {
+    margin-top: 8px;
+  }
+  .cpc__more summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--accent-brick);
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+  }
+  .cpc__more summary::-webkit-details-marker {
+    display: none;
+  }
+  .cpc__more summary::before {
+    content: '+';
+    font-size: 15px;
+    line-height: 1;
+  }
+  .cpc__more[open] summary::before {
+    content: '−';
+  }
+  .cpc__more .cpc__bullets {
+    margin-top: 4px;
+  }
+
+  .cpc__skills {
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
     font-size: 13px;
     line-height: 1.5;
-    color: color-mix(in srgb, var(--color-surface) 87%, transparent);
+    color: var(--color-muted);
   }
-  .cp-card--large .cp-card__rundown {
-    font-size: 14px;
-    max-width: 440px;
-  }
-
-  .cp-card__pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 12px;
-  }
-
-  .cp-card__pill {
+  .cpc__skills span {
     font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.02em;
-    color: var(--color-surface);
-    background: rgb(240 234 216 / 0.14);
-    border: 1px solid rgb(240 234 216 / 0.3);
-    border-radius: 10px;
-    padding: 2px 8px;
-    line-height: 1.4;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    margin-right: 4px;
   }
 
-  .cp-card__body {
-    padding: 4px 20px 20px;
-  }
-
-  .cp-card__bullets {
-    margin: 0;
-    padding: 14px 0 0 18px;
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--color-body);
-  }
-  .cp-card__bullets li + li {
-    margin-top: 6px;
-  }
-
-  .cp-card__image {
-    margin-top: 16px;
-  }
-
-  .cp-card__actions {
+  .cpc__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: auto;
+    padding-top: 18px;
   }
-
-  .cp-card__btn {
+  .cpc__btn {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: 9px 16px;
+    padding: 10px 18px;
     border-radius: 999px;
     background: var(--accent-brick);
     color: var(--color-surface) !important;
     border: 1px solid var(--accent-brick);
     transition: opacity var(--duration-fast) var(--ease-standard);
   }
-  .cp-card__btn:hover {
+  .cpc__btn:hover {
     opacity: 0.85;
   }
-  .cp-card__btn--ghost {
+  .cpc__btn:focus-visible,
+  .cpc__more summary:focus-visible {
+    outline: 2px solid var(--accent-slate);
+    outline-offset: 2px;
+  }
+  .cpc__btn--ghost {
     background: transparent;
     color: var(--accent-brick) !important;
   }
+  .cpc__note {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  /* Featured: picture on the left, text on the right */
+  .cpc--featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .cpc--featured .cpc__media {
+    height: auto;
+    min-height: 460px;
+  }
+  .cpc--featured .cpc__body {
+    padding: 30px 32px 30px;
+  }
+  .cpc--featured .cpc__name {
+    font-size: 40px;
+  }
+  .cpc--featured .cpc__rundown {
+    font-size: 17px;
+  }
 
   @media (max-width: 900px) {
-    .cp-card__tile {
-      min-height: 220px;
+    .cpc--featured {
+      display: flex;
     }
-    .cp-card--large .cp-card__tile {
-      min-height: 420px;
+    .cpc--featured .cpc__media {
+      min-height: 0;
+      height: 280px;
+    }
+    .cpc--featured .cpc__body {
+      padding: 20px 22px 22px;
+    }
+    .cpc--featured .cpc__name {
+      font-size: 32px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cp-card__toggle::before,
-    .cp-card__toggle::after,
-    .cp-card__btn,
-    .cp-card__photo {
+    .cpc,
+    .cpc__btn {
       transition: none;
     }
-    .cp-card__tile--photo:hover .cp-card__photo:not(.cp-card__photo--fill) {
+    .cpc:hover {
       transform: none;
     }
   }

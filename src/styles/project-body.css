@@ -265,10 +265,10 @@
 }
 
 /* Claude projects page: two clusters of expandable cards */
-.project-body .cp-clusters { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; margin-top: 36px; align-items: start; }
-.project-body .cp-cluster { min-width: 0; }
-.project-body .cp-cluster__title { font-family: var(--font-mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-brick); margin: 0 0 14px; }
-.project-body .cp-cluster__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
-.project-body .cp-cluster__grid--single { grid-template-columns: 1fr; }
-@media (max-width: 900px) { .project-body .cp-clusters { grid-template-columns: 1fr; gap: 40px; } }
-@media (max-width: 640px) { .project-body .cp-cluster__grid { grid-template-columns: 1fr; gap: 16px; } }
+.project-body .cp-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.project-body .cp-jump a { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; padding: 7px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent); color: var(--color-ink); background: color-mix(in srgb, var(--color-surface) 60%, transparent); transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard); }
+.project-body .cp-jump a:hover { background: var(--color-surface); border-color: var(--accent-brick); color: var(--accent-brick); }
+.project-body .cp-section { margin-top: 44px; }
+.project-body .cp-section__title { font-family: var(--font-mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-brick); margin: 0 0 14px; }
+.project-body .cp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 760px) { .project-body .cp-grid { grid-template-columns: 1fr; gap: 18px; } .project-body .cp-section { margin-top: 36px; } }
