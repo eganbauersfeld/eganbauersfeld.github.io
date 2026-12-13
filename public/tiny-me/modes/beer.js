@@ -13,7 +13,7 @@ export default function (TM) {
   function bases() {
     const D = roomData(TM).beer;
     if (D && D.bases && D.bases.length >= 2) return D.bases.map(p => snap(TM, p));
-    const c = surfaces(TM).pts.filter(p => p[1] < 0.8); let best = null, bd = -1;   // room1: two reachable spots far apart
+    const c = surfaces(TM).pts.filter(p => p[1] < 0.8); let best = null, bd = -1;   // no beer data: two reachable spots far apart
     for (let k = 0; k < 300; k++) { const a = TM.pick(c), b = TM.pick(c), d = Math.hypot(a[0] - b[0], a[2] - b[2]); if (d > bd) { bd = d; best = [a, b]; } }
     return best;
   }

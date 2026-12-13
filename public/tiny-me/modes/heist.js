@@ -1,7 +1,7 @@
 // Heist (solo / co-op): sneak the grinder off the bookshelf and out the hallway. A big guard bug walks a loop with a
 // vision cone; while it sees you a meter fills (fast if you hold the loot, slower otherwise, and it stops to stare:
 // that's how a teammate distracts it). Full meter = caught. Under furniture (shadows) it only sees you up close.
-// Stars: escaped, fast (under par), never spotted. room1: loot on a high reachable spot, exit = where you started.
+// Stars: escaped, fast (under par), never spotted. Rooms without heist data: loot on a high reachable spot, exit = where you started.
 import { roomData, surfaces, spread, snap, players, inMatch, place, fmt, disposeAll, end, myId, makeBeacon, setWeapons } from './lib.js';
 import { gridPath, los, floorPts } from './bots.js';
 

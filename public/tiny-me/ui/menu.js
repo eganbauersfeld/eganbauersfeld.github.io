@@ -69,7 +69,6 @@ const CSS = `
 `;
 const ROOM_INFO = {
   apartment: { ic: '🛋️', name: 'Apartment', text: "Egan's apartment living room: cream couch, swivel chairs, the bar, the bookshelf, glass table and the fireplace. The main stage." },
-  room1: { ic: '🏠', name: 'Home lab', text: 'The home living + dining room where Tiny-Me started: hanging plant, ceiling fan, long ziplines and a sleeping cat.' },
 };
 const COLORS = ['#e8834a', '#5aa3a8', '#7bd36a', '#ffd24a', '#b05a90', '#e0533b', '#6a8cff', '#f4f1ea'];
 
@@ -77,7 +76,7 @@ export async function init(TM) {
   const $ = s => document.querySelector(s), el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? '' : v); } e.append(...kids.flat().filter(k => k != null)); return e; };
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
   const start = $('#start'); if (!start) return;
-  const ROOMS = ['apartment', 'room1'], have = id => TM.PACKS.some(p => p.id === id) || id === TM.PACK;
+  const ROOMS = ['apartment'], have = id => TM.PACKS.some(p => p.id === id) || id === TM.PACK;
   const roomName = id => (ROOM_INFO[id] || {}).name || id;
   const C = TM.campaign;
   let tab = 'play';

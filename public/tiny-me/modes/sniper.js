@@ -1,7 +1,7 @@
 // Sniper nest: one player perches in the nest on the stair post with the sniper; everyone else crosses the floor and
 // touches the mini fridge. Runners score per touch (then start again); the sniper scores per hit and gets a bonus
 // if nobody touches the fridge. The sniper rotates every round. Solo: round 1 you snipe AI runners, round 2 you run
-// against an AI sniper. room1: nest = a high reachable spot, goal = a floor spot far from the start.
+// against an AI sniper. Rooms without sniper data: nest = a high reachable spot, goal = a floor spot far from the start.
 import { roomData, surfaces, snap, players, inMatch, send, place, fmt, disposeAll, end, scoreboard, myId, makeBeacon, setWeapons, isHost } from './lib.js';
 import { makeBot, shotHits, shotsSeen, los, floorPts } from './bots.js';
 

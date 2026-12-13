@@ -5,10 +5,6 @@
    "name": "Apartment",
    "default": true,
    "blurb": "Egan's apartment. Defend it from the ants, or just run around."
-  },
-  {
-   "id": "room1",
-   "name": "Home test room"
   }
  ]
 }
