@@ -2,18 +2,8 @@
 // Pack coords (Unity, meters) are what room data uses; TM.toV() turns them into three coords (z flipped).
 
 // ---------- per-room mode data ----------
-// room1 has no game.py of ours, so its mode data lives here. Other rooms put it in GAME.modes (rooms/<room>/game.py).
-export const ROOM_DATA = {
-  room1: {
-    // race: checkpoints in order [x, y, z] (pack coords); y is snapped to the surface below at runtime
-    race: { par: 38, points: [
-      [1.15, 0.0, 4.75], [2.10, 0.0, 3.40], [2.95, 0.47, 4.62], [3.45, 0.56, 5.40], [3.95, 0.0, 4.30],
-      [3.30, 0.0, 2.10], [2.60, 0.762, 1.40], [3.80, 0.762, 0.70], [4.60, 0.0, 1.60], [1.80, 0.0, 2.40], [0.70, 0.0, 4.40],
-    ] },
-    hide: [[0.55, 0.0, 5.30], [3.21, 0.762, 0.82], [2.95, 0.47, 4.62], [4.80, 0.0, 6.60], [0.20, 0.0, 2.20]],
-    hills: [[3.20, 0.762, 1.05], [2.95, 0.47, 4.80], [1.20, 0.0, 2.20], [3.90, 0.47, 5.60]],
-  },
-};
+// Each room puts its mode data in GAME.modes (rooms/<room>/game.py). Extra built-in data can go in ROOM_DATA by pack id.
+export const ROOM_DATA = {};
 export const roomData = TM => ({ ...(ROOM_DATA[TM.PACK] || {}), ...((TM.GAME && TM.GAME.modes) || {}) });
 
 // ---------- surfaces: everything the robot can stand on, found by raycasting down on a grid ----------

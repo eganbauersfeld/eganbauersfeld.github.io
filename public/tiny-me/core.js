@@ -44,10 +44,10 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-// Which room to load: #<pack> in the URL, else the default from packs/index.json, else room1.
+// Which room to load: #<pack> in the URL (only if it's a listed pack), else the default from packs/index.json, else apartment.
 let PACKS = [];
 try { PACKS = (await (await fetch('packs/index.json')).json()).packs || []; } catch {}
-const PACK = (location.hash.slice(1).match(/^[a-z0-9-]+$/) || [(PACKS.find(p => p.default) || PACKS[0] || { id: 'room1' }).id])[0];
+const PACK = ((h => h && PACKS.some(p => p.id === h[0]) ? h : null)(location.hash.slice(1).match(/^[a-z0-9-]+$/)) || [(PACKS.find(p => p.default) || PACKS[0] || { id: 'apartment' }).id])[0];
 const $ = s => document.querySelector(s);
 const canvas = $('#c');
 let toastT = 0;
@@ -553,7 +553,7 @@ function placeGlasses() {
 placeGlasses();
 
 // lights
-// per-pack look (packs may set "look" in layout.json; room1 uses the defaults):
+// per-pack look (packs may set "look" in layout.json; otherwise the defaults are used):
 //   look = { exposure, hemi: {sky:[r,g,b], ground:[r,g,b], intensity}, sun: null | {pos:[x,y,z], target:[x,y,z], color:[r,g,b], intensity}  (pack coords),
 //            spots: [light indices that become shadow-casting spotlights] (default [1, 4]), envIntensity, background:[r,g,b] }
 // each pack light may also carry  dir:[x,y,z] (spot aim, pack coords), angle (rad), penumbra, spot:true

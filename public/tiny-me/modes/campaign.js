@@ -1,17 +1,13 @@
-// Campaign: 12 levels across the apartment and the home test room, mixing every solo mode,
+// Campaign: 8 levels in the apartment, mixing every solo mode,
 // ending with the queen. Finishing a level unlocks the next; 1-3 stars per level (saved in localStorage).
 
 export const LEVELS = [
   { id: 'a1', room: 'apartment', mode: 'ants', name: 'Party crashers', blurb: 'Ants smelled the snacks on the glass table. Hold them off for 3 waves.', opts: { waves: 3, diff: 0.8, targets: ['snack'] } },
   { id: 'a2', room: 'apartment', mode: 'lava', name: 'Juice spill', blurb: 'Someone knocked over the juice. The floor is lava!', opts: { diff: 'easy' } },
-  { id: 'h1', room: 'room1', mode: 'race', name: 'Ring run: home lab', blurb: 'Run the rings around the living room. Beat par for 3 stars.', opts: {} },
   { id: 'a3', room: 'apartment', mode: 'hunt', name: 'Spare parts', blurb: 'Your spare bolts are all over the apartment. Find them.', opts: { diff: 'easy' } },
-  { id: 'h2', room: 'room1', mode: 'ants', name: 'Dock defense', blurb: 'They\'re after your charging dock. 4 waves.', opts: { waves: 4, diff: 1, targets: ['dock', 'snack'] } },
   { id: 'a4', room: 'apartment', mode: 'tag', name: 'Golden ant', blurb: 'A golden ant is loose. Tag it 6 times before it escapes.', opts: {} },
   { id: 'a5', room: 'apartment', mode: 'lava', name: 'High tide', blurb: 'More juice, higher and faster. Only the tallest furniture is safe.', opts: { diff: 'normal' } },
-  { id: 'h3', room: 'room1', mode: 'ants', name: 'Cat nap', blurb: 'Keep the ants off the sleeping cat and the cookies. 5 waves.', opts: { waves: 5, diff: 1.15, targets: ['cat', 'snack'] } },
   { id: 'a6', room: 'apartment', mode: 'race', name: 'Ring run: bar crawl', blurb: 'Rings over the couch, the coffee table and the bar.', opts: {} },
-  { id: 'h4', room: 'room1', mode: 'brawl', name: 'Ant squash', blurb: 'Squash 30 ants as fast as you can.', opts: {} },
   { id: 'a7', room: 'apartment', mode: 'ants', name: 'The swarm', blurb: 'Six huge waves with brutes, ending in a boss wave.', opts: { waves: 6, diff: 1.25, count: 1.25, boss: true, targets: ['dock', 'snack'] } },
   { id: 'a8', room: 'apartment', mode: 'queen', name: 'The queen', blurb: 'The queen ant herself. Save your dock and end the invasion.', opts: { diff: 'normal' } },
 ];
