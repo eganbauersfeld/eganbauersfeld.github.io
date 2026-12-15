@@ -4,6 +4,7 @@
     { "source": "/striketoo", "destination": "/striketoo/", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/striketoo/", "destination": "https://eganbauersfeld.github.io/striketoo/index.html" },
     { "source": "/striketoo/:path*", "destination": "https://eganbauersfeld.github.io/striketoo/:path*" }
   ]
 }
