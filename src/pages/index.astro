@@ -81,10 +81,20 @@ const projects = (await getCollection('projects', (p) => p.data.homeDescription 
   .home__all {
     display: inline-block;
     margin-top: 36px;
-    font-family: var(--font-body);
-    font-size: 17px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    padding: 12px 28px;
+    border: 1px solid var(--color-ink);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink) !important;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .home__all:hover {
+    background: var(--color-ink);
+    color: var(--color-bg) !important;
   }
 
   /* Computers: everything on one screen. Photos take the height left over after the text. */
@@ -106,8 +116,9 @@ const projects = (await getCollection('projects', (p) => p.data.homeDescription 
     }
     .home__all {
       grid-area: 2 / 2;
+      align-self: center;
       margin-top: 0;
-      font-size: 16px;
+      padding: 9px 22px;
     }
     .home__grid {
       --card-img-height: clamp(110px, calc((100svh - 470px) / 2), 209px);
