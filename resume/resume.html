@@ -4,98 +4,114 @@
 <meta charset="utf-8">
 <title>Egan Bauersfeld Resume</title>
 <!-- Source for public/docs/Egan-Bauersfeld-Resume.pdf. Rebuild with: node resume/build.cjs
-     Styling matches Egan's August 2026 resume. Content updated end of Fall 2026. -->
+     Matches Egan's own Google Docs resume: 11pt, 1.15 spacing, small-caps ruled headings. -->
 <style>
-  @page { size: letter; margin: 0.42in 0.5in 0.4in; }
+  @page { size: letter; margin: 0.5in 0.5in 0.45in; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Caladea', 'Liberation Serif', serif; font-size: 10.5pt; line-height: 1.2; color: #000; }
-  h1 { font-size: 17pt; text-align: center; font-weight: bold; line-height: 1.1; }
-  .contact { text-align: center; font-size: 9.5pt; margin-top: 2pt; }
-  .contact a { color: #1155cc; }
-  h2 { font-size: 10.5pt; font-weight: bold; text-transform: uppercase; border-bottom: 0.75pt solid #000; padding-bottom: 1pt; margin: 7pt 0 3pt; }
+  body { font-family: 'Caladea', serif; font-size: 11pt; line-height: 1.22; color: #000; }
+  h1 { font-size: 20pt; text-align: center; font-weight: bold; line-height: 1.15; }
+  .contact { text-align: center; padding-bottom: 3pt; border-bottom: 1pt solid #000; margin-bottom: 1pt; }
+  h2 { font-size: 9.2pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.01em; border-bottom: 1pt solid #000; padding-top: 1pt; }
+  .entry { padding-left: 0.3in; }
   .row { display: flex; justify-content: space-between; gap: 12pt; }
   .row .r { text-align: right; white-space: nowrap; }
-  .org { font-weight: bold; margin-top: 2pt; }
+  .org { font-weight: bold; }
   .role { font-style: italic; }
-  ul { margin-left: 15pt; }
-  li { padding-left: 2pt; }
-  .skills p { margin-top: 1pt; }
-  .aff { font-size: 9.5pt; }
-  .aff .row { margin-top: 0.5pt; }
+  ul { list-style: none; margin-left: 0.75in; }
+  li { position: relative; }
+  li::before { content: '•'; position: absolute; left: -0.27in; font-weight: bold; }
+  .block { padding-left: 0.3in; }
+  h2 .c { font-size: 11pt; }
 </style>
 </head>
 <body>
   <h1>Egan Bauersfeld</h1>
-  <p class="contact">eganbauersfeld@gmail.com &nbsp;|&nbsp; (970) 461-0033 &nbsp;|&nbsp; <a href="https://eganbauersfeld.com">eganbauersfeld.com</a></p>
+  <p class="contact">eganbauersfeld@gmail.com | (970) 461-0033 | eganbauersfeld.com</p>
 
-  <h2>Education</h2>
-  <div class="row org"><span>University of Colorado Boulder</span><span class="r">Expected Graduation: May 2028</span></div>
-  <p>B.S. Integrated Design Engineering, Mechanical Engineering Emphasis | GPA: 3.3</p>
-  <p>2024 Boettcher Scholar | Gold Medal Congressional Award</p>
-  <div class="row org"><span>Munich University of Applied Sciences — Exchange Semester (upcoming)</span><span class="r">March – July 2027</span></div>
-
-  <h2>Professional Experience</h2>
-  <div class="row org"><span>WindAid Institute</span><span class="r">Trujillo, Peru</span></div>
-  <div class="row role"><span>Engineering Intern (upcoming): wind turbines for low-income families</span><span class="r">January – February 2027</span></div>
-  <div class="row org"><span>CU Boulder — Mechanical Engineering</span><span class="r">Boulder, CO</span></div>
-  <div class="row role"><span>Thermodynamics Course Assistant</span><span class="r">August 2026 – Present</span></div>
+  <h2><span class="c">E</span>ducation</h2>
+  <div class="entry"><div class="row"><span class="org">University of Colorado Boulder</span><span class="r">Expected Graduation Date: May 2028</span></div></div>
   <ul>
-    <li>Designed and built a laser-cut acrylic manometer so students can measure pressure on steady-flow devices</li>
+    <li><div class="row"><span>Bachelor of Science in Integrated Design Engineering</span><span class="r">GPA: 3.3</span></div></li>
+    <li>Mechanical Engineering Emphasis</li>
+    <li>2024 Boettcher Scholar | Gold Medal Congressional Award</li>
   </ul>
-  <div class="row org"><span>CU Boulder — Engineering Leadership Program</span><span class="r">Boulder, CO</span></div>
-  <div class="row role"><span>Undergraduate Researcher</span><span class="r">2026 – Present</span></div>
+  <div class="entry"><div class="row"><span><b>Munich University of Applied Sciences</b> | <i>Exchange Semester (upcoming)</i></span><span class="r">March 2027-July 2027</span></div></div>
+
+  <h2><span class="c">P</span>rofessional <span class="c">E</span>xperience</h2>
+  <div class="entry">
+    <div class="row"><span class="org">WindAid Institute</span><span class="r">Trujillo, Peru</span></div>
+    <div class="row"><span class="role">Engineering Intern (upcoming)</span><span class="r">January 2027-February 2027</span></div>
+  </div>
+  <div class="entry">
+    <div class="row"><span class="org">CU Boulder – Mechanical Engineering</span><span class="r">Boulder, CO</span></div>
+    <div class="row"><span class="role">Thermodynamics Course Assistant</span><span class="r">August 2026-Present</span></div>
+  </div>
+  <ul>
+    <li>Built a laser-cut acrylic manometer so students can measure pressure on steady-flow devices</li>
+  </ul>
+  <div class="entry">
+    <div class="row"><span class="org">CU Boulder – Engineering Leadership Program</span><span class="r">Boulder, CO</span></div>
+    <div class="row"><span class="role">Undergraduate Researcher</span><span class="r">2026-Present</span></div>
+  </div>
   <ul>
     <li>Research how study abroad builds competencies students don't learn in the classroom</li>
-    <li>Panel speaker at the CIEE 79th Annual Study Abroad Conference in Cape Town, South Africa (November 2026)</li>
+    <li>Panel speaker at the CIEE Study Abroad Conference in Cape Town, South Africa (November 2026)</li>
   </ul>
-  <div class="row org"><span>University of Limerick — School of Product Design and Architecture</span><span class="r">Limerick, Ireland</span></div>
-  <div class="row role"><span>Sustainable Materials Researcher</span><span class="r">May – July 2026</span></div>
+  <div class="entry">
+    <div class="row"><span class="org">University of Limerick – School of Product Design and Architecture</span><span class="r">Limerick, Ireland</span></div>
+    <div class="row"><span class="role">Sustainable Materials Researcher</span><span class="r">May 2026-July 2026</span></div>
+  </div>
   <ul>
     <li>Created and tested waste wool and bio-resin composites, designing testing protocols to international standards</li>
     <li>Authored a technical report detailing material formulation, testing methodology, and performance results</li>
   </ul>
-  <div class="row org"><span>Colorado State University — Wilson Laboratory</span><span class="r">Fort Collins, CO</span></div>
-  <div class="row role"><span>Optics Researcher</span><span class="r">May – August 2025</span></div>
+  <div class="entry">
+    <div class="row"><span class="org">Colorado State University – Wilson Laboratory</span><span class="r">Fort Collins, CO</span></div>
+    <div class="row"><span class="role">Undergraduate Optics Researcher</span><span class="r">May 2025-August 2025</span></div>
+  </div>
   <ul>
-    <li>Designed and fabricated custom mechanical components for optical systems, retrofitting outdated hardware when commercial solutions were unavailable</li>
+    <li>Designed and fabricated custom mechanical components, retrofitting outdated hardware when commercial solutions were unavailable</li>
     <li>Performed high-precision optical alignments and developed FF-OCT procedures; co-authored a conference paper</li>
   </ul>
 
-  <h2>Engineering Project Experience</h2>
-  <div class="row org"><span>Drill-Powered Vehicle</span><span class="r">Boulder, CO</span></div>
-  <div class="row role"><span>Project Manager</span><span class="r">August – December 2026</span></div>
+  <h2><span class="c">E</span>ngineering <span class="c">P</span>roject <span class="c">E</span>xperience</h2>
+  <div class="entry">
+    <div class="row"><span class="org">Drill-Powered Vehicle</span><span class="r">Boulder, CO</span></div>
+    <div class="row"><span class="role">Project Manager</span><span class="r">August 2026-December 2026</span></div>
+  </div>
   <ul>
-    <li>Led a six-person team to design, machine, and weld a drill-powered vehicle for the Run Off endurance race</li>
-    <li>Ran the schedule and all purchasing: 13 of 13 deliverables on time, $172 of a $200 budget</li>
+    <li>Led a six-person team to design, machine, and weld a drill-powered vehicle for an endurance race</li>
+    <li>Ran the schedule and purchasing: 13 of 13 deliverables on time, $172 of a $200 budget</li>
   </ul>
-  <div class="row org"><span>Gear Loop Backpack Accessory</span><span class="r">Boulder, CO</span></div>
-  <div class="row role"><span>CFO</span><span class="r">August – December 2026</span></div>
+  <div class="entry">
+    <div class="row"><span class="org">Gear Loop Backpack Accessory</span><span class="r">Boulder, CO</span></div>
+    <div class="row"><span class="role">CFO</span><span class="r">August 2026-December 2026</span></div>
+  </div>
   <ul>
-    <li>Led customer discovery: 22 interviews, a survey (65% had storage problems), and 5+ rounds of user testing</li>
+    <li>Led customer discovery: 22 interviews, a market survey, and 5+ rounds of user testing</li>
     <li>Built the unit economics and financial plan (58% margin); judges scored the pitch 48.2/50</li>
   </ul>
-  <div class="row org"><span>Adaptive Racket Gauntlet</span><span class="r">Boulder, CO</span></div>
-  <div class="row role"><span>Project Manager / Lead Designer</span><span class="r">January – April 2026</span></div>
+  <div class="entry">
+    <div class="row"><span class="org">Adaptive Racket Gauntlet</span><span class="r">Boulder, CO</span></div>
+    <div class="row"><span class="role">Project Manager/Lead Designer</span><span class="r">January 2026-April 2026</span></div>
+  </div>
   <ul>
-    <li>Led a multi-disciplinary team of six engineers, managing conflict and delegating responsibilities</li>
-    <li>Worked directly with the client to define requirements and develop a tailored product</li>
+    <li>Led a team of six engineers and worked directly with the client to develop a tailored product</li>
   </ul>
 
-  <h2>Skills</h2>
-  <div class="skills">
-    <p><b>Digital Tools:</b> SolidWorks (CSWA), Fusion, Onshape, AutoCAD, Excel</p>
-    <p><b>Fabrication:</b> Lathe, Milling, Welding (MIG, TIG), Soldering, 3D Printing, Laser Cutting, Vacuum Infusion</p>
-    <p><b>Programming &amp; Analysis:</b> C++, MATLAB, Python, Arduino, EES, Structural Analysis, ASTM Flexural Testing</p>
-    <p><b>Business:</b> Project Management, Budgeting, Customer Discovery, Financial Modeling, Public Speaking</p>
+  <h2><span class="c">S</span>kills</h2>
+  <div class="block">
+    <p><b>Digital Tools:</b> SolidWorks (CSWA), Fusion, Onshape, AutoCAD, Excel, MATLAB, Python, C++</p>
+    <p><b>Fabrication:</b> Lathe, Milling, Welding, Soldering, 3D Printing, Laser Cutting, Vacuum Infusion</p>
+    <p><b>Other Skills:</b> Project Management, Budgeting, Customer Discovery, Public Speaking, German</p>
   </div>
 
-  <h2>Student Affiliations</h2>
-  <div class="aff">
-    <div class="row"><span>Engineering Honors Program, Boulder, CO</span><span class="r">August 2024 – Present</span></div>
-    <div class="row"><span>Undergraduate Enrichment Program Social Committee, Boulder, CO</span><span class="r">September 2024 – Present</span></div>
-    <div class="row"><span>Theta Tau Professional Engineering Fraternity, Boulder, CO</span><span class="r">January 2025 – Present</span></div>
-    <div class="row"><span>Integrated Design Engineering Student Advisory Board, Boulder, CO</span><span class="r">April 2025 – Present</span></div>
-    <div class="row"><span>National Society of Interdisciplinary Engineers — National Board</span><span class="r">June – November 2026</span></div>
+  <h2><span class="c">S</span>tudent <span class="c">A</span>ffiliations</h2>
+  <div class="block">
+    <div class="row"><span>Engineering Honors Program, Boulder, CO</span><span class="r">August 2024-Present</span></div>
+    <div class="row"><span>Theta Tau Professional Engineering Fraternity, Boulder, CO</span><span class="r">January 2025-Present</span></div>
+    <div class="row"><span>Integrated Design Engineering Student Advisory Board, Boulder, CO</span><span class="r">April 2025-Present</span></div>
+    <div class="row"><span>National Society of Interdisciplinary Engineers, National Board</span><span class="r">June 2026-November 2026</span></div>
   </div>
 </body>
 </html>
