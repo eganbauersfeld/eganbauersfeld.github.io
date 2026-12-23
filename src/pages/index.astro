@@ -107,21 +107,22 @@ const projects = (await getCollection('projects', (p) => p.data.homeDescription 
       padding: 36px 48px 28px;
     }
     .home__name {
-      grid-column: 1 / -1;
+      grid-area: 1 / 1;
       font-size: 44px;
     }
     .home__intro {
+      grid-column: 1 / -1;
       margin-top: 8px;
       font-size: 16px;
     }
     .home__all {
-      grid-column: 1 / -1;
-      justify-self: start;
-      margin-top: 20px;
+      grid-area: 1 / 2;
+      align-self: center;
+      margin-top: 0;
       padding: 9px 22px;
     }
     .home__grid {
-      --card-img-height: clamp(100px, calc((100svh - 560px) / 2), 209px);
+      --card-img-height: clamp(110px, calc((100svh - 496px) / 2), 209px);
       --card-padding: 13px 18px 15px;
       --card-name-size: 20px;
       --card-desc-size: 14px;
@@ -143,7 +144,7 @@ const projects = (await getCollection('projects', (p) => p.data.homeDescription 
       margin-top: 4px;
     }
     .home__grid {
-      --card-img-height: clamp(72px, calc((100svh - 500px) / 2), 209px);
+      --card-img-height: clamp(90px, calc((100svh - 446px) / 2), 209px);
       gap: 14px;
       margin-top: 16px;
     }
