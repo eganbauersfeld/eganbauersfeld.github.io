@@ -12,12 +12,18 @@
   --accent-brick: #8f5738;
   --accent-warm-gray: #5c584c;
   --accent-mauve-brown: #8a7568;
+  --accent-rust: #b0522f;
+  --accent-green: #4f6b5a;
 
   /* Text */
   --color-ink: #2e2a20;
   --color-body: #3a3628;
   --color-body-soft: #4a4536;
   --color-muted: #5c584c;
+
+  /* Enlarged photo backdrop, dark in both modes */
+  --color-overlay: #2e2a20;
+  --color-overlay-text: #f0ead8;
 
   /* Fonts */
   --font-display: 'Playfair Display', serif;
@@ -28,6 +34,30 @@
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --duration-fast: 150ms;
   --duration-standard: 300ms;
+}
+
+/* Dark mode: only when the visitor turns it on with the button in the menu */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #1e1a14;
+  --color-surface: #2a251c;
+
+  --accent-sage: #a3b097;
+  --accent-slate: #9fadbb;
+  --accent-ochre: #c9b384;
+  --accent-brick: #d9936c;
+  --accent-warm-gray: #a79d88;
+  --accent-mauve-brown: #b89f90;
+  --accent-rust: #d8754d;
+  --accent-green: #86a593;
+
+  --color-ink: #f0e8d5;
+  --color-body: #d9cfba;
+  --color-body-soft: #c9bfa9;
+  --color-muted: #a79d88;
+
+  --color-overlay: #0f0d0a;
 }
 
 * {

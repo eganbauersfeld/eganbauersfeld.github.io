@@ -5,7 +5,11 @@ const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
 const isHome = Astro.url.pathname === '/';
 ---
 
-<nav class="nav">
+<nav class:list={['nav', { 'nav--home': isHome }]}>
+  <button type="button" class="nav__theme" aria-label="Dark mode" aria-pressed="false" title="Switch light or dark">
+    <svg class="nav__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+    <svg class="nav__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+  </button>
   {!isHome && <a href="/" class="nav__name">Egan Bauersfeld</a>}
   <div class="nav__links">
     <a href="/projects/" class="nav__link">Projects</a>
@@ -16,6 +20,22 @@ const isHome = Astro.url.pathname === '/';
   </div>
 </nav>
 
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector('.nav__theme') as HTMLButtonElement;
+  const isDark = () => root.dataset.theme === 'dark';
+  const sync = () => button.setAttribute('aria-pressed', String(isDark()));
+  sync();
+  button.addEventListener('click', () => {
+    if (isDark()) delete root.dataset.theme;
+    else root.dataset.theme = 'dark';
+    try {
+      localStorage.setItem('theme', isDark() ? 'dark' : 'light');
+    } catch {}
+    sync();
+  });
+</script>
+
 <style>
   .nav {
     position: sticky;
@@ -23,7 +43,7 @@ const isHome = Astro.url.pathname === '/';
     z-index: 50;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     padding: 20px 48px;
     background: color-mix(in srgb, var(--color-bg) 93%, transparent);
     backdrop-filter: blur(6px);
@@ -61,12 +81,53 @@ const isHome = Astro.url.pathname === '/';
     color: var(--accent-brick) !important;
   }
 
+  .nav__theme {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: -8px 8px -8px -8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-body);
+    cursor: pointer;
+  }
+
+  .nav__theme:hover {
+    color: var(--accent-brick);
+  }
+
+  .nav__theme svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .nav__sun,
+  :global([data-theme='dark']) .nav__moon {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .nav__sun {
+    display: block;
+  }
+
   @media (max-width: 640px) {
     /* Name on its own line, links below, so the row never runs off screen */
     .nav {
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 8px 0;
       padding: 14px 20px 12px;
+    }
+    /* No name on the home page, so the button shares the line with the links */
+    .nav--home {
+      flex-wrap: nowrap;
     }
     .nav__name {
       white-space: nowrap;
