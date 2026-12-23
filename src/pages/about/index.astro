@@ -7,6 +7,15 @@ const RESUME_HREF = '/docs/Egan-Bauersfeld-Resume.pdf';
 const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
 const EMAIL_HREF = 'mailto:eganbauersfeld@gmail.com';
 
+const topics = [
+  { title: 'Designing for one person.', text: 'StrikeToo started with a single client who couldn\'t grip a racket. Designing around that one user made a better product than designing for everyone would have.' },
+  { title: 'When a product becomes a business.', text: "I'm teaching myself the business side, like finding first customers and pricing, so I understand what has to happen after the prototype works." },
+  { title: 'What studying abroad does for engineers.', text: "I'm researching which skills time abroad actually builds, with CU's Engineering Leadership Program." },
+  { title: 'Turning waste into material.', text: 'My research in Ireland tested whether wool that farmers can\'t sell could become something useful.' },
+  { title: 'Energy for people who don\'t have it.', text: "In January I'm in Trujillo, Peru with WindAid, building small wind turbines for families." },
+  { title: 'How teams do their best work.', text: 'Getting a group of people working well together feels like an engineering problem to me, and it\'s the part of projects I think about most.' },
+];
+
 const media = [
   { name: 'Wool Research Booklet', type: 'Booklet', href: 'https://drive.google.com/file/d/1MtddAQwfAI3dwzuSSjSVHqAC6u5Vz3RX/view?usp=sharing' },
   { name: 'FF-OCT Conference Paper', type: 'Paper', href: 'https://drive.google.com/file/d/1E5pl14coQN70MRBbji3_6KjznPQ8y8e3/view?usp=sharing' },
@@ -24,7 +33,7 @@ const media = [
       </div>
       <div class="about__intro-text">
         <h1 class="about__heading">About</h1>
-        <p class="about__bio">I'm an Integrated Design Engineering student at CU Boulder with a mechanical engineering emphasis and an engineering management concentration. Most of my projects involve designing, building and testing something with a team, often as the project manager. I've also done research on optical imaging at Colorado State University and on waste wool at the University of Limerick in Ireland.</p>
+        <p class="about__bio">I'm a mechanical engineering student at CU Boulder in Integrated Design Engineering, with a concentration in engineering management. I like designing and building physical things with a team, and I want to lead engineering teams one day.</p>
         <div class="about__links">
           <a href={RESUME_HREF} target="_blank" rel="noopener">Resume</a>
           <a href={LINKEDIN_HREF} target="_blank" rel="noopener">LinkedIn</a>
@@ -32,6 +41,16 @@ const media = [
         </div>
       </div>
     </div>
+
+    <section class="about__thinking">
+      <h2 class="about__subheading">Things I'm thinking about</h2>
+      <ul class="about__topics">
+        {topics.map((t) => (
+          <li><strong>{t.title}</strong> {t.text}</li>
+        ))}
+      </ul>
+      <p class="about__personal">This spring I'm studying at Munich University of Applied Sciences. Outside of school I climb, ski and play trumpet.</p>
+    </section>
 
     <div class="about__education">
       <div class="about__school">University of Colorado Boulder</div>
@@ -142,6 +161,38 @@ const media = [
   .about__links a {
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+
+  .about__thinking {
+    margin-top: 56px;
+  }
+
+  .about__topics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+  }
+
+  .about__topics li {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-body);
+  }
+
+  .about__topics strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .about__personal {
+    margin: 28px 0 0;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-body);
   }
 
   .about__media {
