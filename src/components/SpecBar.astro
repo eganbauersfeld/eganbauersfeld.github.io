@@ -6,49 +6,49 @@ interface Spec {
 
 interface Props {
   specs: Spec[];
-  accentColor: string;
 }
 
-const { specs, accentColor } = Astro.props;
+const { specs } = Astro.props;
 ---
 
-<div class="spec-bar" style={`--spec-accent:${accentColor}`}>
+<dl class="spec-list">
   {specs.map((spec) => (
-    <div class="spec-bar__item">
-      <div class="spec-bar__label">{spec.label}</div>
-      <div class="spec-bar__value">{spec.value}</div>
+    <div class="spec-list__row">
+      <dt class="spec-list__label">{spec.label}</dt>
+      <dd class="spec-list__value">{spec.value}</dd>
     </div>
   ))}
-</div>
+</dl>
 
 <style>
-  .spec-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 36px;
+  .spec-list {
+    margin: 32px 0 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
   }
 
-  .spec-bar__item {
-    background: var(--color-surface);
-    border-left: 4px solid var(--spec-accent, var(--accent-brick));
-    padding: 14px 20px;
-    min-width: 170px;
-    flex: 1;
+  .spec-list__row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 20px;
+    padding: 5px 0;
   }
 
-  .spec-bar__label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  .spec-list__label {
     color: var(--color-muted);
   }
 
-  .spec-bar__value {
-    font-family: var(--font-body);
-    font-size: 15px;
+  .spec-list__value {
+    margin: 0;
     color: var(--color-ink);
-    margin-top: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .spec-list__row {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 6px 0;
+    }
   }
 </style>

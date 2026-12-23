@@ -2,17 +2,15 @@
 type: build
 title: Claude projects
 indexTitle: Claude projects
-homeTileTitle: Claude projects
-index: '09'
+order: 9
+homeTitle: "Claude projects"
+homeDescription: "Apps, small tools and a game I've made with Claude."
 accentColor: '#a15c3e'
 typeLabel: Build / Software
-homeSubtitle: 'Build · Software'
-heroTile:
-  size: small
 wide: true
 ---
 
-import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 import outfitImg from '../../assets/images/outfit/closet.jpg';
 import commandCenterImg from '../../assets/images/claude/command-center.jpg';
 import tinyMeImg from '../../assets/images/claude/tinyme-room.jpg';
@@ -25,7 +23,7 @@ import progressImg from '../../assets/images/claude/task-progress.jpg';
 <p class="cp-intro">Software I've made with Claude.</p>
 
 <div class="cp-grid">
-<ClaudeProjectCard
+<ProjectCard
   name="Outfit"
   description="A wardrobe app for my phone that suggests outfits based on the weather and what I've worn."
   image={outfitImg}
@@ -33,7 +31,7 @@ import progressImg from '../../assets/images/claude/task-progress.jpg';
   imagePosition="50% 50%"
   href="/projects/outfit/"
 />
-<ClaudeProjectCard
+<ProjectCard
   name="Command Center"
   description="A desktop window that shows my calendar, email, Canvas assignments and to-dos in one place."
   image={commandCenterImg}
@@ -41,7 +39,7 @@ import progressImg from '../../assets/images/claude/task-progress.jpg';
   imagePosition="0% 0%"
   href="/projects/command-center/"
 />
-<ClaudeProjectCard
+<ProjectCard
   name="Tiny-Me"
   description="A browser game set in a 3D model of my living room, where you play as a 15 cm wooden figure."
   image={tinyMeImg}
@@ -55,7 +53,7 @@ import progressImg from '../../assets/images/claude/task-progress.jpg';
 <p class="cp-intro cp-intro--section">Small things I built because I wanted to use them. You can try them, or take the source and build your own.</p>
 
 <div class="cp-grid">
-<ClaudeProjectCard
+<ProjectCard
   name="AirPods Handoff"
   description="A Windows tray app that connects AirPods to a PC, or releases them, with a keyboard shortcut."
   image={airpodsImg}
@@ -65,7 +63,7 @@ import progressImg from '../../assets/images/claude/task-progress.jpg';
     { label: 'Source', href: 'https://github.com/eganbauersfeld/airpods-handoff' },
   ]}
 />
-<ClaudeProjectCard
+<ProjectCard
   name="Glance"
   description="A Windows app for viewing, marking up, signing and converting PDFs and photos, similar to Preview on a Mac."
   image={glanceImg}
@@ -76,14 +74,14 @@ import progressImg from '../../assets/images/claude/task-progress.jpg';
     { label: 'Source', href: 'https://github.com/eganbauersfeld/glance' },
   ]}
 />
-<ClaudeProjectCard
+<ProjectCard
   name="Pickup Tracker"
   description="A desktop widget that follows a friend's flight and the AB1 bus to Boulder and shows when to leave to pick them up."
   image={pickupImg}
   alt="Pickup Tracker with a sample flight from San Francisco to Denver"
   imagePosition="50% 0%"
 />
-<ClaudeProjectCard
+<ProjectCard
   name="Feed"
   description="A web app that picks a few YouTube videos each day and limits how long I can watch."
   image={feedImg}
@@ -93,7 +91,7 @@ import progressImg from '../../assets/images/claude/task-progress.jpg';
     { label: 'Source', href: 'https://github.com/eganbauersfeld/video-feed' },
   ]}
 />
-<ClaudeProjectCard
+<ProjectCard
   name="Task Progress"
   description="A Claude Code plugin that shows a progress bar and the estimated time left on a task."
   image={progressImg}

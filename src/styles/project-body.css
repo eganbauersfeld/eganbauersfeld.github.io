@@ -6,7 +6,7 @@
   font-size: 24px;
   color: var(--color-ink);
   margin: 0 0 14px;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .project-body p {
@@ -101,10 +101,12 @@
 
 .project-body .data-table-wrap {
   margin-top: 16px;
+  overflow-x: auto;
 }
 
 .project-body .data-table-heading {
   font-family: var(--font-display);
+  font-weight: 500;
   font-style: italic;
   font-size: 22px;
   color: var(--color-ink);
@@ -167,15 +169,8 @@
   max-width: 460px;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-}
-
-.project-body .wool-booklet__poster-index {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--color-muted);
-  margin-top: 6px;
 }
 
 .project-body .credits {
@@ -205,7 +200,7 @@
 .project-body .outfit-split--reverse { flex-direction: row-reverse; }
 .project-body .outfit-split figure { margin: 0; flex: 0 0 240px; }
 .project-body .outfit-split > div { flex: 1; min-width: 260px; }
-.project-body .outfit-split h3 { font-family: var(--font-display); font-style: italic; font-size: 24px; color: var(--color-ink); margin: 0 0 14px; font-weight: 400; }
+.project-body .outfit-split h3 { font-family: var(--font-display); font-style: italic; font-size: 24px; color: var(--color-ink); margin: 0 0 14px; font-weight: 500; }
 .project-body .outfit-split p { font-family: var(--font-body); font-size: 16px; line-height: 1.7; color: var(--color-body); margin: 0; }
 .project-body .outfit-split img,
 .project-body .outfit-phones img { width: 100%; height: auto; display: block; border-radius: 14px; }
@@ -244,7 +239,7 @@
 .project-body .gl-market { display: flex; align-items: flex-end; justify-content: center; }
 .project-body .gl-market__ring { border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; }
 .project-body .gl-market__ring > span { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink); padding: 0 8px; line-height: 1.35; }
-.project-body .gl-market__ring > span b { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.project-body .gl-market__ring > span b { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .project-body .gl-market__tam { width: 100%; max-width: 340px; aspect-ratio: 1; background: color-mix(in srgb, #4f6b5a 14%, transparent); justify-content: flex-start; padding-top: 22px; gap: 10px; }
 .project-body .gl-market__sam { width: 66%; aspect-ratio: 1; background: color-mix(in srgb, #4f6b5a 30%, transparent); margin-top: auto; justify-content: flex-start; padding-top: 18px; gap: 8px; }
 .project-body .gl-market__som { width: 56%; aspect-ratio: 1; background: #4f6b5a; margin-top: auto; justify-content: center; }
@@ -255,7 +250,7 @@
 
 /* Claude projects page: a grid of cards, then the Workshop section */
 .project-body .cp-intro { margin-top: 24px; max-width: 680px; }
-.project-body .cp-heading { font-family: var(--font-display); font-style: italic; font-size: 32px; font-weight: 400; color: var(--color-ink); margin: 72px 0 0; scroll-margin-top: 100px; }
+.project-body .cp-heading { font-family: var(--font-display); font-style: italic; font-size: 32px; font-weight: 500; color: var(--color-ink); margin: 72px 0 0; scroll-margin-top: 100px; }
 .project-body .cp-intro--section { margin-top: 10px; }
 .project-body .cp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
 @media (max-width: 900px) { .project-body .cp-grid { grid-template-columns: 1fr 1fr; } }

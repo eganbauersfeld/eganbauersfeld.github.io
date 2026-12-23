@@ -2,17 +2,15 @@
 type: build
 title: Fire Drill
 indexTitle: 'Fire Drill, a drill-powered vehicle'
-homeTileTitle: Drill-powered vehicle
-index: '01'
+order: 1
+homeTitle: "Drill-powered vehicle"
+homeDescription: "A three-wheeled vehicle powered by a cordless drill."
 accentColor: '#b0522f'
 typeLabel: Build / Project management
-homeSubtitle: 'Build · Project manager, drill-powered vehicle'
 byline: 'Project Manager · 6-person team · MCEN 3025 Component Design · Fall 2026'
-heroTile:
-  size: large
 specBar:
   - label: My role
-    value: Project manager. Schedule, shop coordination, purchasing, drivetrain parts
+    value: Project manager. Team management, schedule, shop coordination, purchasing, drivetrain parts
   - label: Team
     value: 2 CAD, 2 manufacturing, 1 testing and systems, 1 PM
   - label: Record
@@ -34,23 +32,23 @@ import drillPlateFit from '../../assets/images/firedrill/drill-plate-fit.jpg';
 
 <AlternatingBlock image={teamBus} alt="The Fire Drill team: six faces in the windows of a cartoon school bus" side="left" aspectRatio="16/9">
 <h3>The project</h3>
-<p>Six of us had one semester to design, machine and weld a vehicle powered only by a cordless drill, then race it in the Run Off endurance event. The rules: under $200, under 50 lb, under 7 ft, at least three wheels, and at least three custom-machined parts including the frame. I was the project manager. This page is less about the trike and more about how we got it built: how the team came together, how we worked, and what I'd change.</p>
+<p>Six of us had one semester to design, machine and weld a vehicle powered only by a cordless drill, then race it in the Run Off endurance event. The rules: under $200, under 50 lb, under 7 ft, at least three wheels, and at least three custom-machined parts including the frame. I was the project manager. This page covers how the team worked as well as the vehicle itself.</p>
 </AlternatingBlock>
 
 <div class="single-col wide">
 <h3>Recruiting the team</h3>
-<p>We didn't wait to get assigned a team. Our lead CAD engineer and I sat down and recruited one, looking for a mix of strengths instead of just friends. I'd worked with one of our manufacturing engineers before and knew she was a strong designer. We also found a student who had spent two summers as a test engineer, so we knew we had our testing lead before day one. Because we recruited each person for a specific job, roles were settled by the first class. I took project manager, a role I felt passionate about.</p>
+<p>Our lead CAD engineer and I recruited the team ourselves and looked for a mix of strengths. I'd worked with one of our manufacturing engineers before and knew she was a strong designer. We also found a student who had spent two summers as a test engineer, and she became our testing lead. Because we recruited each person for a specific job, roles were settled by the first class. I chose to be project manager.</p>
 </div>
 
 <div class="single-col wide">
 <h3>How we worked</h3>
 <p>We ran a hybrid plan. The course deliverables were fixed milestones, laid out for the whole semester in our planning document in week three. The work to hit each one ran as a short sprint: one person owned it and drove it, and everyone else supported in a structured way. Every CAD part had a named owner, so when our lead CAD engineer was deep in the frame assembly and texted the group "I need the sprocket adapter in two hours," I knew it was mine and had it done right after class.</p>
-<p style="margin-top:14px">We also set a team deadline 48 hours before every real one. I was learning about scheduling and buffers in my project management class at the same time, so I could take something from Monday's lecture and use it with the team on Tuesday.</p>
+<p style="margin-top:14px">We also set a team deadline 48 hours before every real one. I was taking a project management class at the same time and used what I learned about scheduling and buffers with the team.</p>
 </div>
 
 <div class="single-col wide">
 <h3>Deliverables</h3>
-<p>Each bar runs from when we turned something in to when it was due. Early on we were submitting the same day. The Motors and Drills deliverable, a gear-ratio calculation, came down to the last morning and was stressful. After that the team agreed to really hold the 48-hour line, and from then on everything went in days early, including the manufacturing review revisions, which went in 13 days early.</p>
+<p>Each bar runs from when we turned something in to when it was due. Early on we were submitting the same day. The Motors and Drills deliverable, a gear-ratio calculation, came down to the last morning. After that the team agreed to keep to the 48-hour deadline, and from then on everything went in days early, including the manufacturing review revisions, which went in 13 days early.</p>
 </div>
 
 <DeliverableTimeline
@@ -70,8 +68,8 @@ import drillPlateFit from '../../assets/images/firedrill/drill-plate-fit.jpg';
     { name: 'Frame Analysis', due: '2026-09-15', submitted: '2026-09-11T15:37', score: '15 / 15', note: 'Hand calcs on the frame under rider and drive loads.' },
     { name: 'Initial Frame CAD', due: '2026-09-15', submitted: '2026-09-15T22:05', score: '15 / 15', note: 'First frame model with assembly features, led by our lead CAD engineer.' },
     { name: 'Requirements', due: '2026-09-16', submitted: '2026-09-16T11:19', score: '8 / 10', note: 'Turning the race rules and our goals into requirements we could test against.' },
-    { name: 'BOM + Sketches + CAD', due: '2026-09-22', submitted: '2026-09-22T23:25', score: '19 / 20', note: 'Bill of materials, concept sketches and the first full assembly. Closest call of the semester.' },
-    { name: 'Motors and Drills', due: '2026-09-23', submitted: '2026-09-23T11:27', score: '9 / 10', note: 'Gear ratio math for the drill drive. A stressful one, and the reason we recommitted to the 48-hour buffer.' },
+    { name: 'BOM + Sketches + CAD', due: '2026-09-22', submitted: '2026-09-22T23:25', score: '19 / 20', note: 'Bill of materials, concept sketches and the first full assembly.' },
+    { name: 'Motors and Drills', due: '2026-09-23', submitted: '2026-09-23T11:27', score: '9 / 10', note: 'Gear ratio math for the drill drive. After this one we recommitted to the 48-hour buffer.' },
     { name: 'Drill Characterization', due: '2026-09-29', submitted: '2026-09-25T12:54', score: '20 / 20', note: 'Measured drill speed vs. torque to size the 10T to 60T chain drive.' },
     { name: 'Tolerancing', due: '2026-10-06', submitted: '2026-09-30T13:07', score: '9 / 10', note: 'Fits and tolerances for the machined parts.' },
     { name: 'Mfg Review Revisions', due: '2026-10-25', submitted: '2026-10-12T23:56', score: '30 / 30', note: 'Fixed every redline from the manufacturing review and got parts cleared for the shop.' },
@@ -84,11 +82,11 @@ import drillPlateFit from '../../assets/images/firedrill/drill-plate-fit.jpg';
 
 <AlternatingBlock image={welding} alt="A teammate MIG welding the rear dropouts onto the frame" side="right" aspectRatio="4/3">
 <h3>Roles</h3>
-<p>One of our CAD engineers was clearly the strongest at it, so I made him lead CAD and gave him real ownership of the model. He directed the frame work with our second CAD engineer and checked in with me when he needed to, instead of me managing every part. Our testing engineer and one manufacturing engineer teamed up on the drill plate, and the other manufacturing engineer took the pillow blocks and a few other parts. I took the sprockets, the hex drill axle, the sprocket adapter and all of the purchasing.</p>
+<p>One of our CAD engineers was clearly the strongest at it, so I made him lead CAD. He directed the frame work with our second CAD engineer and checked in with me when he needed to, instead of me managing every part. Our testing engineer and one manufacturing engineer teamed up on the drill plate, and the other manufacturing engineer took the pillow blocks and a few other parts. I took the sprockets, the hex drill axle, the sprocket adapter and all of the purchasing.</p>
 </AlternatingBlock>
 
 <div class="single-col wide">
-<p>I also shared leadership. When our testing engineer started taking charge of assignments, I backed her and let her own them: when a document came up, she'd split it into sections and set the internal due date. That freed me up for the schedule, the shop and purchasing, and the team was better for having more than one person who could run things.</p>
+<p>When our testing engineer started taking charge of assignments, I backed her and let her own them: when a document came up, she'd split it into sections and set the internal due date. That gave me more time for the schedule, the shop and purchasing.</p>
 </div>
 
 <div class="fd-gallery">
@@ -99,8 +97,8 @@ import drillPlateFit from '../../assets/images/firedrill/drill-plate-fit.jpg';
 
 <div class="single-col wide">
 <h3>Fixing the head tube</h3>
-<p>The day we went to put the head tube together, I had a feeling it wouldn't fit our fork. I tried it upstairs, and it didn't. My first instinct was to figure out whose part it was. I didn't send that text, because it wouldn't have helped anyone.</p>
-<p style="margin-top:14px">Instead I took it to the shop. The first person I asked said we'd have to redesign the part, which would have cost days. I kept asking and found someone willing to cut it and try a faster fix. While I waited for him, I texted the team the new gusset length we'd need. Our lead CAD engineer had it designed by the time he got to the shop, we welded it in, and the problem was solved that same afternoon.</p>
+<p>The day we went to put the head tube together, I had a feeling it wouldn't fit our fork. I tried it, and it didn't.</p>
+<p style="margin-top:14px">I took it to the shop. The first person I asked said we'd have to redesign the part, which would have cost days. I kept asking and found someone willing to cut it and try a faster fix. While I waited for him, I texted the team the new gusset length we'd need. Our lead CAD engineer had it designed by the time he got to the shop, we welded it in, and the problem was solved that same afternoon.</p>
 </div>
 
 <AlternatingBlock image={cadIso} alt="CAD render of the finished drill-powered trike" side="left" aspectRatio="4/3" fit="contain">

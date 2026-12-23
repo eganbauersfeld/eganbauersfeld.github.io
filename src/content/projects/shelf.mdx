@@ -2,14 +2,10 @@
 type: build
 title: Web-Connected Smart Shelf Insert
 indexTitle: Smart accessible pantry shelf
-homeTileTitle: Smart pantry shelf
-index: '06'
+order: 6
 accentColor: '#7d8874'
 typeLabel: Build / Product
-homeSubtitle: 'Build · Product'
 byline: 'Project Manager + Mechanical Design Engineer · 5-person team'
-heroTile:
-  size: small
 specBar:
   - label: Fab Method
     value: CAD modeling + iterative prototyping
@@ -22,7 +18,6 @@ specBar:
 ---
 
 import AlternatingBlock from '../../components/AlternatingBlock.astro';
-import ConstraintsGrid from '../../components/ConstraintsGrid.astro';
 import assembled from '../../assets/images/shelf/assembled.jpg';
 import cad from '../../assets/images/shelf/cad.jpg';
 
@@ -33,11 +28,6 @@ import cad from '../../assets/images/shelf/cad.jpg';
 
 <AlternatingBlock image={cad} alt="CAD: shelf insert model" side="right">
 <h3>My role</h3>
-<p>I led the mechanical design using CAD modeling and prototyping to develop the physical system. I collaborated with the five-person team to integrate mechanical, electrical, and digital design goals, conducting testing and iteration to improve durability, compatibility, and assembly efficiency.</p>
+<p>I led the mechanical design using CAD modeling and prototyping to develop the physical system. I worked with the team to fit the mechanical, electrical and digital parts together, and tested and revised the design to make it more durable and easier to assemble.</p>
 </AlternatingBlock>
-
-<ConstraintsGrid columns={2} items={[
-  { label: 'Technical features', body: 'CAD modeling and iterative prototyping<br />Integration of mechanical, electrical, and digital systems', accentColor: '#7d8874' },
-  { label: '', body: 'Testing and iteration for improved durability and compatibility<br />Optimized for assembly efficiency and real-world deployment', accentColor: '#7d8874' },
-]} />
 
