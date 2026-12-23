@@ -15,14 +15,6 @@ const topics = [
   { title: 'Energy for people who don\'t have it.', text: "In January I'm in Trujillo, Peru with WindAid, building small wind turbines for families." },
   { title: 'How teams do their best work.', text: 'Getting a group of people working well together feels like an engineering problem to me, and it\'s the part of projects I think about most.' },
 ];
-
-const media = [
-  { name: 'Wool Research Booklet', type: 'Booklet', href: 'https://drive.google.com/file/d/1MtddAQwfAI3dwzuSSjSVHqAC6u5Vz3RX/view?usp=sharing' },
-  { name: 'FF-OCT Conference Paper', type: 'Paper', href: 'https://drive.google.com/file/d/1E5pl14coQN70MRBbji3_6KjznPQ8y8e3/view?usp=sharing' },
-  { name: 'ENLP Global Intensive: East Africa Reflection Report', type: 'Report', href: 'https://drive.google.com/file/d/1Mm3gpe_9LOotXZ9a7IHZdoauFPDf0SFE/view?usp=sharing' },
-  { name: 'The Venn Diagram Podcast', type: 'Podcast', href: 'https://www.youtube.com/@thevenndiagrampodcast1344' },
-  { name: 'Video Production', type: 'Video', href: 'https://youtu.be/gHiFUJXJCX8' },
-];
 ---
 
 <BaseLayout title="About — Egan Bauersfeld">
@@ -56,20 +48,6 @@ const media = [
       <div class="about__school">University of Colorado Boulder</div>
       <div class="about__degree">Integrated Design Engineering, Mechanical Emphasis · Class of 2028</div>
     </div>
-
-    <section id="media" class="about__media">
-      <h2 class="about__subheading">Media</h2>
-      <ul class="about__list">
-        {media.map((item) => (
-          <li>
-            <a href={item.href} target="_blank" rel="noopener" class="about__row">
-              <span class="about__item">{item.name}</span>
-              <span class="about__type">{item.type}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
   </main>
 </BaseLayout>
 
@@ -193,58 +171,6 @@ const media = [
     font-size: 17px;
     line-height: 1.7;
     color: var(--color-body);
-  }
-
-  .about__media {
-    margin-top: 64px;
-    scroll-margin-top: 100px;
-  }
-
-  .about__subheading {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 500;
-    font-size: 28px;
-    color: var(--color-ink);
-    margin: 0 0 20px;
-  }
-
-  .about__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 13%, transparent);
-  }
-
-  .about__row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 16px 0;
-    border-top: 1px solid color-mix(in srgb, var(--color-ink) 13%, transparent);
-    color: inherit !important;
-  }
-
-  .about__item {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-style: italic;
-    font-size: 19px;
-    line-height: 1.3;
-    color: var(--color-ink);
-  }
-
-  .about__row:hover .about__item {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .about__type {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: var(--color-muted);
   }
 
   @media (max-width: 640px) {

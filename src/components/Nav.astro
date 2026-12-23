@@ -8,7 +8,7 @@ const isHome = Astro.url.pathname === '/';
   {!isHome && <a href="/" class="nav__name">Egan Bauersfeld</a>}
   <div class="nav__links">
     <a href="/projects/" class="nav__link">Projects</a>
-    <a href="/about/#media" class="nav__link">Media</a>
+    <a href="/media/" class="nav__link">Media</a>
     <a href="/about/" class="nav__link">About</a>
     <a href={RESUME_HREF} target="_blank" rel="noopener" class="nav__link">Resume</a>
     <button type="button" class="nav__theme" aria-label="Dark mode" aria-pressed="false" title="Switch light or dark">
