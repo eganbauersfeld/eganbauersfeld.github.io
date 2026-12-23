@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <title>Egan Bauersfeld Resume</title>
 <!-- Source for public/docs/Egan-Bauersfeld-Resume.pdf. Rebuild with: node resume/build.cjs
-     Matches Egan's own Google Docs resume: 11pt, 1.15 spacing, small-caps ruled headings. -->
+     Font: PT Serif (SIL Open Font License), in resume/fonts. Layout matches Egan's own Google Docs resume: 11pt, 1.15 spacing, small-caps ruled headings. -->
 <style>
+  @font-face { font-family: 'PT Serif'; src: url('fonts/pt-serif-latin-400-normal.woff2'); font-weight: 400; font-style: normal; }
+  @font-face { font-family: 'PT Serif'; src: url('fonts/pt-serif-latin-400-italic.woff2'); font-weight: 400; font-style: italic; }
+  @font-face { font-family: 'PT Serif'; src: url('fonts/pt-serif-latin-700-normal.woff2'); font-weight: 700; font-style: normal; }
+  @font-face { font-family: 'PT Serif'; src: url('fonts/pt-serif-latin-700-italic.woff2'); font-weight: 700; font-style: italic; }
   @page { size: letter; margin: 0.5in 0.5in 0.45in; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Caladea', serif; font-size: 10.5pt; line-height: 1.26; color: #000; }
+  body { font-family: 'PT Serif', serif; font-size: 10.25pt; line-height: 1.26; color: #000; }
   h1 { font-size: 19pt; text-align: center; font-weight: bold; line-height: 1.15; }
   .contact { text-align: center; padding-bottom: 3pt; border-bottom: 1pt solid #000; margin-bottom: 1pt; }
   h2 { font-size: 8.8pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.01em; border-bottom: 1pt solid #000; padding-top: 1pt; margin-top: 3pt; }
@@ -21,7 +25,7 @@
   li { padding-left: 0.27in; text-indent: -0.27in; }
   li::before { content: '•'; display: inline-block; width: 0.27in; text-indent: 0; font-weight: bold; }
   .block { padding-left: 0.3in; }
-  h2 .c { font-size: 10.5pt; }
+  h2 .c { font-size: 10.25pt; }
 </style>
 </head>
 <body>
@@ -61,14 +65,14 @@
   </div>
   <ul>
     <li>Research how study abroad builds competencies students don't learn in the classroom</li>
-    <li>Panel speaker at the CIEE 79th Annual Study Abroad Conference in Cape Town, South Africa (November 2026)</li>
+    <li>Panel speaker at the CIEE Study Abroad Conference in Cape Town, South Africa (November 2026)</li>
   </ul>
   <div class="entry">
     <div class="row"><span class="org">University of Limerick – School of Product Design and Architecture</span><span class="r">Limerick, Ireland</span></div>
     <div class="row"><span class="role">Sustainable Materials Researcher</span><span class="r">May 2026-July 2026</span></div>
   </div>
   <ul>
-    <li>Created and tested waste wool and bio-resin composites, designing testing protocols to international standards</li>
+    <li>Created and tested waste wool and bio-resin composites to international testing standards</li>
     <li>Authored a technical report detailing material formulation, testing methodology, and performance results</li>
   </ul>
   <div class="entry">
@@ -77,7 +81,7 @@
   </div>
   <ul>
     <li>Designed and fabricated custom mechanical components, retrofitting outdated hardware when commercial solutions were unavailable</li>
-    <li>Performed high-precision optical alignments and developed FF-OCT procedures; co-authored a conference paper</li>
+    <li>Performed precision optical alignments, developed FF-OCT procedures, and co-authored a paper</li>
   </ul>
 
   <h2><span class="c">E</span>ngineering <span class="c">P</span>roject <span class="c">E</span>xperience</h2>
