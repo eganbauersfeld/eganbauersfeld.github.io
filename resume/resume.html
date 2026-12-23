@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Egan Bauersfeld Resume</title>
+<!-- Source for public/docs/Egan-Bauersfeld-Resume.pdf. Rebuild with: node resume/build.cjs
+     Layout and wording follow Egan's own one-page resume (PNG); newer entries use his August 2026 wording. -->
+<style>
+  @page { size: letter; margin: 0.4in 0.48in 0.38in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Caladea', 'Liberation Serif', serif; font-size: 10pt; line-height: 1.14; color: #000; }
+  h1 { font-size: 19pt; text-align: center; font-weight: bold; line-height: 1.1; }
+  .contact { text-align: center; font-size: 10pt; margin-top: 1pt; padding-bottom: 2pt; border-bottom: 0.9pt solid #000; }
+  h2 { font-size: 10.5pt; font-weight: bold; font-variant: small-caps; letter-spacing: 0.02em; border-bottom: 0.9pt solid #000; padding: 2pt 0 0.5pt; margin-bottom: 1.5pt; }
+  .entry { padding-left: 0.4in; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .row .r { text-align: right; white-space: nowrap; }
+  .org { font-weight: bold; }
+  .role { font-style: italic; }
+  ul { margin-left: 0.24in; list-style: none; }
+  li { position: relative; padding-left: 0.18in; }
+  li::before { content: '•'; position: absolute; left: 0; font-weight: bold; }
+  li .row { gap: 8pt; }
+  .skills { padding-left: 0.4in; }
+  .aff { padding-left: 0.4in; }
+</style>
+</head>
+<body>
+  <h1>Egan Bauersfeld</h1>
+  <p class="contact">eganbauersfeld@gmail.com | (970) 461-0033 | eganbauersfeld.com</p>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="row"><span class="org">University of Colorado Boulder</span><span class="r">Expected Graduation Date: May 2028</span></div>
+  </div>
+  <ul>
+    <li><div class="row"><span>Bachelor of Science in Integrated Design Engineering</span><span class="r">GPA: 3.2</span></div></li>
+    <li>Mechanical Engineering Emphasis</li>
+    <li>2024 Boettcher Scholar | Gold Medal Congressional Award</li>
+  </ul>
+
+  <h2>Professional Experience</h2>
+  <div class="entry">
+    <div class="row org"><span>CU Boulder – Engineering Leadership Program</span><span class="r" style="font-weight:normal">Boulder, CO</span></div>
+    <div class="row"><span class="role">Undergraduate Researcher</span><span class="r">2026-Present</span></div>
+  </div>
+  <ul>
+    <li>Research how study abroad builds competencies students don't learn in the classroom</li>
+    <li>Presented as a panel speaker at the CIEE 79th Annual Study Abroad Conference in Cape Town, South Africa (November 2026)</li>
+  </ul>
+  <div class="entry">
+    <div class="row org"><span>University of Limerick – School of Product Design and Architecture</span><span class="r" style="font-weight:normal">Limerick, Ireland</span></div>
+    <div class="row"><span class="role">Sustainable Materials Researcher</span><span class="r">May 2026-July 2026</span></div>
+  </div>
+  <ul>
+    <li>Created and tested sustainable material formulations from waste wool and bio-resin, designing testing protocols to international standards</li>
+    <li>Authored a technical report detailing material formulation, testing methodology, and performance results</li>
+  </ul>
+  <div class="entry">
+    <div class="row org"><span>Colorado State University – Wilson Laboratory</span><span class="r" style="font-weight:normal">Fort Collins, CO</span></div>
+    <div class="row"><span class="role">Undergraduate Optics Researcher</span><span class="r">May 2025-August 2025</span></div>
+  </div>
+  <ul>
+    <li>Designed and fabricated custom mechanical components to enable optical system functionality, including retrofitting outdated/incompatible technology when commercial solutions were unavailable</li>
+    <li>Performed high-precision optical alignments and developed FF-OCT procedures including alignment sequences, calibration routines, and z-stack acquisition plans</li>
+    <li>Collaborated with lab members to standardize procedures, and co-author a conference paper</li>
+  </ul>
+
+  <h2>Engineering Project Experience</h2>
+  <div class="entry">
+    <div class="row org"><span>Adaptive Racket Gauntlet</span><span class="r" style="font-weight:normal">Boulder, CO</span></div>
+    <div class="row"><span class="role">Project Manager/Lead Designer</span><span class="r">January 2026-April 2026</span></div>
+  </div>
+  <ul>
+    <li>Led a multi-disciplinary team of six engineers, managing conflict, delegating responsibilities, and keeping the project on schedule</li>
+    <li>Worked directly with the client to define requirements and develop a tailored product</li>
+  </ul>
+  <div class="entry">
+    <div class="row org"><span>Statics Truss Project</span><span class="r" style="font-weight:normal">Boulder, CO</span></div>
+    <div class="row"><span class="role">CAD Engineer</span><span class="r">August 2025-December 2025</span></div>
+  </div>
+  <ul>
+    <li>Produced complete CAD models and engineering drawings for design and fabrication review with a professional engineer, evaluating truss geometry, member sizing, and gusset design</li>
+    <li>Performed structural analysis in MATLAB/Excel, integrating material test data to drive design decisions</li>
+    <li>Led hands-on manufacturing and assembly, producing a truss that sustained 1.5× the required load capacity</li>
+    <li>Prepared multiple technical engineering reports detailing material testing, structural analysis, safety factor calculations, and predicted failure modes</li>
+  </ul>
+  <div class="entry">
+    <div class="row org"><span>Thermodynamics Steady-Flow Device</span><span class="r" style="font-weight:normal">Boulder, CO</span></div>
+    <div class="row"><span class="role">Electronics Engineer</span><span class="r">August 2025-December 2025</span></div>
+  </div>
+  <ul>
+    <li>Modeled fan blades and airflow components in SolidWorks and assembled the compressed-air test rig</li>
+    <li>Implemented an Arduino-based data acquisition setup to read, convert, and record flow measurements</li>
+    <li>Conducted EES-based analysis to compare measured flow behavior with thermodynamic predictions</li>
+  </ul>
+  <div class="entry">
+    <div class="row org"><span>Web-Connected Smart Shelf Insert</span><span class="r" style="font-weight:normal">Boulder, CO</span></div>
+    <div class="row"><span class="role">Project Manager/Mechanical Design Engineer</span><span class="r">August 2024-December 2024</span></div>
+  </div>
+  <ul>
+    <li>Led the mechanical design using CAD modeling and prototyping to develop the physical system intended for a web-connected smart shelf that improves accessibility in community pantries</li>
+    <li>Awarded <b>Best in Section</b> at the CU Engineering Fall Design Expo for excellence in product development, analysis, and presentation</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <p><b>Digital Tools:</b> SolidWorks (CSWA), Fusion, Onshape, AutoCAD, Visual Studio, Windows, MacOS</p>
+    <p><b>Optical and Imaging Systems:</b> Interferometry, FF-OCT, Linnik configuration, Optical Alignment, Microscopy</p>
+    <p><b>Programming Languages:</b> C++, MATLAB, Python, EES, Arduino</p>
+    <p><b>Mechanical Design/Fabrication:</b> Lathe, Milling, Soldering, 3D Printing, Laser Cutting, Woodshop, Welding</p>
+    <p><b>Other Skills:</b> Leadership, Project Management, Technical Writing, Communication, Process Documentation</p>
+    <p><b>Language:</b> Proficient in English (native) and German</p>
+  </div>
+
+  <h2>Student Affiliations</h2>
+  <div class="aff">
+    <div class="row"><span>Engineering Honors Program, Boulder, CO</span><span class="r">August 2024-Present</span></div>
+    <div class="row"><span>Undergraduate Enrichment Program Social Committee</span><span class="r">September 2024-Present</span></div>
+    <div class="row"><span>Theta Tau Professional Engineering Fraternity, Boulder, CO</span><span class="r">January 2025-Present</span></div>
+    <div class="row"><span>Integrated Design Engineering Student Advisory Board, Boulder, CO</span><span class="r">April 2025-Present</span></div>
+  </div>
+</body>
+</html>

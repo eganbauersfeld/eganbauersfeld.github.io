@@ -111,7 +111,7 @@ export function navGraph(TM) {
     }
     return best;
   }
-  // a patch of nodes on the surface under p (for cord tops / zip posts above the surfaces() scan, e.g. room1's high shelf)
+  // a patch of nodes on the surface under p (for cord tops / zip posts above the surfaces() scan, e.g. a high shelf)
   function patch(p, r = 0.32) {
     const h = hit([p[0], p[1] + 0.05, p[2]], [p[0], p[1] - 0.3, p[2]], G.WORLD | G.RIG); if (!h || RR.hitNormalWorld.y < 0.75) return -1;
     const y0 = RR.hitPointWorld.y, made = new Map(), st2 = 0.08;

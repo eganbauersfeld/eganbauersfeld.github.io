@@ -16,7 +16,7 @@ import campaign from './campaign.js';
 import { players, inMatch } from './lib.js';
 import { makeArena } from './ai.js';
 
-export const ROOMS = ['apartment', 'room1'];   // rooms the menu offers (template stays hidden)
+export const ROOMS = ['apartment'];   // rooms the menu offers (template stays hidden)
 
 export async function init(TM) {
   // built-ins: menu info
