@@ -17,6 +17,12 @@ const { title, description = 'Egan Bauersfeld — Integrated Design Engineer, CU
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    {/* Runs before the page draws, so a saved dark choice never flashes light */}
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
     <meta name="description" content={description} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +48,7 @@ const { title, description = 'Egan Bauersfeld — Integrated Design Engineer, CU
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: color-mix(in srgb, var(--color-ink) 90%, transparent);
+    background: color-mix(in srgb, var(--color-overlay) 90%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -65,7 +71,7 @@ const { title, description = 'Egan Bauersfeld — Integrated Design Engineer, CU
     right: 24px;
     background: none;
     border: 0;
-    color: var(--color-surface);
+    color: var(--color-overlay-text);
     font-family: var(--font-mono);
     font-size: 13px;
     letter-spacing: 0.04em;
