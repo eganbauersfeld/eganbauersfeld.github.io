@@ -8,12 +8,11 @@ const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
 const EMAIL_HREF = 'mailto:eganbauersfeld@gmail.com';
 
 const topics = [
-  { title: 'Designing for one person.', text: 'StrikeToo started with a single client who couldn\'t grip a racket. Designing around that one user made a better product than designing for everyone would have.' },
-  { title: 'When a product becomes a business.', text: "I'm teaching myself the business side, like finding first customers and pricing, so I understand what has to happen after the prototype works." },
-  { title: 'What studying abroad does for engineers.', text: "I'm researching which skills time abroad actually builds, with CU's Engineering Leadership Program." },
-  { title: 'Turning waste into material.', text: 'My research in Ireland tested whether wool that farmers can\'t sell could become something useful.' },
-  { title: 'Energy for people who don\'t have it.', text: "In January I'm in Trujillo, Peru with WindAid, building small wind turbines for families." },
-  { title: 'How teams do their best work.', text: 'Getting a group of people working well together feels like an engineering problem to me, and it\'s the part of projects I think about most.' },
+  'Sustainable, human-centered engineering',
+  "Designing for one person's real problem",
+  'The business side of engineering',
+  'What going abroad does for engineers',
+  'Getting the most out of a team',
 ];
 
 const media = [
@@ -33,7 +32,8 @@ const media = [
       </div>
       <div class="about__intro-text">
         <h1 class="about__heading">About</h1>
-        <p class="about__bio">I'm a mechanical engineering student at CU Boulder in Integrated Design Engineering, with a concentration in engineering management. I like designing and building physical things with a team, and I want to lead engineering teams one day.</p>
+        <p class="about__lede">I'm a mechanical engineering student at CU Boulder who likes building things for real people, and figuring out how teams do their best work.</p>
+        <p class="about__bio">I got into engineering because it's the best way I've found to turn what I'm good at into something useful for other people. I like starting with one person's real problem and working out from there. I'm just as curious about the people side: how a team gets the most out of each other, and how engineers learn the business behind what they build. Outside of school I'm usually building something, playing trumpet or planning the next trip.</p>
         <div class="about__links">
           <a href={RESUME_HREF} target="_blank" rel="noopener">Resume</a>
           <a href={LINKEDIN_HREF} target="_blank" rel="noopener">LinkedIn</a>
@@ -46,10 +46,9 @@ const media = [
       <h2 class="about__subheading">Things I'm thinking about</h2>
       <ul class="about__topics">
         {topics.map((t) => (
-          <li><strong>{t.title}</strong> {t.text}</li>
+          <li>{t}</li>
         ))}
       </ul>
-      <p class="about__personal">This spring I'm studying at Munich University of Applied Sciences. Outside of school I climb, ski and play trumpet.</p>
     </section>
 
     <div class="about__education">
@@ -115,6 +114,15 @@ const media = [
     font-weight: 500;
   }
 
+  .about__lede {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--color-ink);
+    margin: 0 0 18px;
+  }
+
   .about__bio {
     font-family: var(--font-body);
     font-size: 17px;
@@ -168,11 +176,10 @@ const media = [
   }
 
   .about__topics {
-    list-style: none;
     margin: 0;
-    padding: 0;
+    padding-left: 1.2em;
     display: grid;
-    gap: 18px;
+    gap: 10px;
   }
 
   .about__topics li {
