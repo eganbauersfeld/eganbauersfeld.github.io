@@ -47,9 +47,9 @@ const thinking = [
 
 <style>
   .about {
-    max-width: 1100px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 56px 48px 64px;
+    padding: 64px 48px 64px;
   }
 
   .about__heading {
@@ -150,28 +150,13 @@ const thinking = [
     color: var(--color-bg, #fff) !important;
   }
 
-  /* Desktop: fill the screen under the nav and center, so there is no blank band at the bottom */
-  @media (min-width: 761px) {
-    .about {
-      box-sizing: border-box;
-      min-height: calc(100svh - 67px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .about__media-button {
-      align-self: flex-start;
-    }
-  }
-
   /* Short desktop screens: tighten so it still fits without scrolling */
   @media (min-width: 761px) and (max-height: 760px) {
-    .about { padding-top: 36px; }
-    .about__heading { margin-bottom: 20px; font-size: 38px; }
     .about__photo { width: 160px; height: 160px; }
     .about__oneliner { margin-top: 20px; }
     .about__thinking li { padding: 12px 0; }
-    .about__media-button { margin-top: 32px; }
+    .about__media-button { margin-top: 24px; }
+    .about { padding-bottom: 32px; }
   }
 
   @media (max-width: 760px) {

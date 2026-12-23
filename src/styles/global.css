@@ -108,3 +108,9 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep the same space for the scrollbar on every page, so the layout doesn't
+   shift sideways between pages that scroll (Projects, Media) and ones that fit (About) */
+html {
+  scrollbar-gutter: stable;
+}
