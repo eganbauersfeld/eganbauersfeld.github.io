@@ -2,13 +2,12 @@
 type: build
 title: Adaptive Racket Gauntlet
 indexTitle: Adaptive racket gauntlet
-index: '03'
+order: 3
+homeTitle: "Adaptive racket gauntlet"
+homeDescription: "A 3D-printed forearm shell that holds a racket for students with limited hand function."
 accentColor: '#8f5738'
 typeLabel: Build / Adaptive PE
-homeSubtitle: 'Build · Client-focused product, Adaptive physical education'
 byline: 'Team BEARGE, CU Boulder GEEN 2400 · Client: Sarah Brockberg, D49 Adapted PE · Spring–Fall 2026'
-heroTile:
-  size: medium
 specBar:
   - label: Fab Method
     value: FDM 3D printing, assembly
@@ -31,17 +30,17 @@ import reshapedV2 from '../../assets/images/gauntlet/reshaped-v2.webp';
 
 <AlternatingBlock image={adaptivePe} alt="photo: adaptive PE class, striking-sport participation" side="left">
 <h3>Background</h3>
-<p>Our client works with low-mobility students in adaptive physical education who often struggle to simultaneously grasp an object, control its movement, and accurately aim it toward a target. These combined motor demands create real barriers to participation in racket-based sports — and to the coordination, endurance, and social development that come with them.</p>
+<p>Our client works with low-mobility students in adaptive physical education who often struggle to simultaneously grasp an object, control its movement, and accurately aim it toward a target. This makes it hard for them to take part in racket sports.</p>
 </AlternatingBlock>
 
 <AlternatingBlock image={outreachNotes} alt="photo: outreach emails / client intake notes" side="right">
 <h3>Finding the client</h3>
-<p>Our course required each team to identify and secure its own client rather than pick from an assigned list. I led that outreach: cold-emailing adaptive PE and special-education programs across the district, following up with phone calls, and pitching the team's design capabilities before a problem was even defined. Sarah Brockberg at D49 Adapted PE responded, and I ran the intake conversations that turned her day-to-day classroom frustration into a scoped engineering problem.</p>
+<p>Our course required each team to identify and secure its own client rather than pick from an assigned list. I led that outreach: cold-emailing adaptive PE and special-education programs across the district, following up with phone calls and explaining what the team could design. Sarah Brockberg at D49 Adapted PE responded, and I ran the first conversations with her to define the project.</p>
 </AlternatingBlock>
 
 <AlternatingBlock image={cadV1} alt="CAD: forearm gauntlet v1 / v1.2" side="right">
 <h3>Prototype v1 — forearm gauntlet</h3>
-<p>Modeled after AFO (ankle-foot orthosis) bracing principles, the gauntlet is a rigid forearm shell that mounts the racket to the limb instead of the hand, removing grip from the equation entirely. Sarah, our APE-teacher client, confirmed this eliminated the single biggest barrier for her students: many have limited or no active hand function.</p>
+<p>Modeled after AFO (ankle-foot orthosis) bracing principles, the gauntlet is a rigid forearm shell that mounts the racket to the limb instead of the hand, so the student doesn't need to grip it. Sarah, our APE-teacher client, confirmed this solved the main difficulty for her students, many of whom have limited or no active hand function.</p>
 </AlternatingBlock>
 
 <AlternatingBlock image={mvpFieldTest} alt="photo: MVP field test, CU Rec Center courts" side="left">
@@ -51,7 +50,7 @@ import reshapedV2 from '../../assets/images/gauntlet/reshaped-v2.webp';
 
 <AlternatingBlock image={reshapedV2} alt="photo: reshaped v2 wrist/elbow clearance" side="right">
 <h3>Iteration 2.0</h3>
-<p>Testing surfaced a second pain point beyond grip: comfort. Rigid PLA geometry pinched at the wrist and elbow, and dense internal print supports created a 30-minute post-processing bottleneck per unit. The next iteration targets manufacturing optimization, joint clearance, and a universal ergonomic pass across both the mitten and plate variants.</p>
+<p>Testing also showed a comfort problem. Rigid PLA geometry pinched at the wrist and elbow, and dense internal print supports took about 30 minutes to remove from each unit. The next iteration focused on easier manufacturing, more clearance at the joints, and a better fit.</p>
 </AlternatingBlock>
 
 <AlternatingBlock image={flexMesh} alt="photo: one-way flexible PLA mesh prototype" side="left" aspectRatio="3/4" rotate={270}>

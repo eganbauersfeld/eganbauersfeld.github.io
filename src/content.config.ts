@@ -7,15 +7,14 @@ const projects = defineCollection({
     type: z.enum(['build', 'research', 'field']),
     title: z.string(),
     indexTitle: z.string(),
-    homeTileTitle: z.string().optional(),
-    index: z.string(),
+    // Projects with a homeDescription get a card on the home page.
+    homeTitle: z.string().optional(),
+    homeDescription: z.string().optional(),
+    // Sort position in the lists. Not shown on the site.
+    order: z.number(),
     accentColor: z.string(),
     typeLabel: z.string(),
-    homeSubtitle: z.string(),
     byline: z.string().optional(),
-    heroTile: z.object({
-      size: z.enum(['large', 'medium', 'small']),
-    }),
     specBar: z
       .array(
         z.object({
@@ -24,7 +23,7 @@ const projects = defineCollection({
         }),
       )
       .default([]),
-    // false keeps the project page live but leaves it off the home tiles and the Projects list.
+    // false keeps the project page live but leaves it off the Projects list.
     listed: z.boolean().default(true),
     // true widens the page to the home page's width (for tile grids)
     wide: z.boolean().default(false),

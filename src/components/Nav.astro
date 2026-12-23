@@ -1,10 +1,12 @@
 ---
 const RESUME_HREF = '/docs/Egan-Bauersfeld-Resume.pdf';
 const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
+// The home page already shows the name as its heading.
+const isHome = Astro.url.pathname === '/';
 ---
 
 <nav class="nav">
-  <a href="/" class="nav__name">Egan Bauersfeld</a>
+  {!isHome && <a href="/" class="nav__name">Egan Bauersfeld</a>}
   <div class="nav__links">
     <a href="/projects/" class="nav__link">Projects</a>
     <a href="/media/" class="nav__link">Media</a>
@@ -30,6 +32,7 @@ const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
 
   .nav__name {
     font-family: var(--font-display);
+    font-weight: 500;
     font-style: italic;
     font-size: 19px;
     color: var(--color-ink) !important;
@@ -41,6 +44,7 @@ const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
 
   .nav__links {
     display: flex;
+    margin-left: auto;
     gap: 32px;
     align-items: center;
   }

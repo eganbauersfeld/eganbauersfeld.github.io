@@ -1,20 +1,15 @@
 ---
 interface Props {
   href: string;
-  index: string;
   name: string;
   typeLabel: string;
-  accentColor: string;
 }
 
-const { href, index, name, typeLabel, accentColor } = Astro.props;
+const { href, name, typeLabel } = Astro.props;
 ---
 
 <a href={href} class="project-row">
-  <div class="project-row__left">
-    <div class="project-row__index" style={`color:${accentColor}`}>{index}</div>
-    <div class="project-row__name">{name}</div>
-  </div>
+  <div class="project-row__name">{name}</div>
   <div class="project-row__type">{typeLabel}</div>
 </a>
 
@@ -41,20 +36,9 @@ const { href, index, name, typeLabel, accentColor } = Astro.props;
     }
   }
 
-  .project-row__left {
-    display: flex;
-    align-items: baseline;
-    gap: 24px;
-  }
-
-  .project-row__index {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    min-width: 24px;
-  }
-
   .project-row__name {
     font-family: var(--font-display);
+    font-weight: 500;
     font-style: italic;
     font-size: 30px;
     color: var(--color-ink);
@@ -74,14 +58,8 @@ const { href, index, name, typeLabel, accentColor } = Astro.props;
       align-items: flex-start;
       gap: 6px;
     }
-    .project-row__left {
-      gap: 14px;
-    }
     .project-row__name {
       font-size: 24px;
-    }
-    .project-row__type {
-      margin-left: 38px;
     }
   }
 </style>
