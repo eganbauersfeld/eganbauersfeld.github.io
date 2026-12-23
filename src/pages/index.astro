@@ -27,7 +27,7 @@ const projects = (await getCollection('projects', (p) => p.data.homeDescription 
 <BaseLayout title="Egan Bauersfeld — Integrated Design Engineer">
   <main class="home">
     <h1 class="home__name">Egan Bauersfeld</h1>
-    <p class="home__intro">Integrated Design Engineering student at CU Boulder, mechanical emphasis, class of 2028.</p>
+    <p class="home__intro">Integrated Design Engineering · Mechanical Emphasis · Engineering Management Concentration<br />CU Boulder · Class of 2028</p>
 
     <div class="home__grid">
       {projects.map((project) => (
@@ -115,13 +115,13 @@ const projects = (await getCollection('projects', (p) => p.data.homeDescription 
       font-size: 16px;
     }
     .home__all {
-      grid-area: 2 / 2;
-      align-self: center;
-      margin-top: 0;
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin-top: 20px;
       padding: 9px 22px;
     }
     .home__grid {
-      --card-img-height: clamp(110px, calc((100svh - 470px) / 2), 209px);
+      --card-img-height: clamp(100px, calc((100svh - 560px) / 2), 209px);
       --card-padding: 13px 18px 15px;
       --card-name-size: 20px;
       --card-desc-size: 14px;
@@ -143,7 +143,7 @@ const projects = (await getCollection('projects', (p) => p.data.homeDescription 
       margin-top: 4px;
     }
     .home__grid {
-      --card-img-height: clamp(108px, calc((100svh - 420px) / 2), 209px);
+      --card-img-height: clamp(72px, calc((100svh - 500px) / 2), 209px);
       gap: 14px;
       margin-top: 16px;
     }
