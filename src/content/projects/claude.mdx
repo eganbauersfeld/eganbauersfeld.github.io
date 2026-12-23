@@ -5,111 +5,99 @@ indexTitle: Claude projects
 homeTileTitle: Claude projects
 index: '09'
 accentColor: '#a15c3e'
-typeLabel: AI · Built with Claude
-homeSubtitle: AI · Built with Claude
+typeLabel: Build / Software
+homeSubtitle: 'Build · Software'
 heroTile:
   size: small
 wide: true
 ---
 
 import ClaudeProjectCard from '../../components/ClaudeProjectCard.astro';
-import tinyMeImg from '../../assets/images/claude/tinyme-apartment.jpg';
+import outfitImg from '../../assets/images/outfit/closet.jpg';
+import commandCenterImg from '../../assets/images/claude/command-center.jpg';
+import tinyMeImg from '../../assets/images/claude/tinyme-room.jpg';
+import airpodsImg from '../../assets/images/claude/airpods-handoff.jpg';
+import glanceImg from '../../assets/images/claude/glance.jpg';
+import pickupImg from '../../assets/images/claude/pickup-tracker.jpg';
+import feedImg from '../../assets/images/claude/feed.jpg';
+import progressImg from '../../assets/images/claude/task-progress.jpg';
 
-<div class="single-col wide" style="margin-top:32px">
-<p>I use Claude to build the tools I want and can't find. These are the ones worth showing, from desktop apps to a 3D game of my apartment.</p>
-</div>
+<p class="cp-intro">Software I've made with Claude.</p>
 
-<div class="cp-clusters">
-<section class="cp-cluster">
-<h2 class="cp-cluster__title">Apps I've built</h2>
-<div class="cp-cluster__grid">
-
+<div class="cp-grid">
 <ClaudeProjectCard
-  index="01"
-  accentColor="#a15c3e"
   name="Outfit"
-  rundown="A wardrobe app on my iPhone that suggests outfits from the forecast and tracks what I wear."
-  skills="Spec-driven development with Claude Code · On-device ML (ONNX, WebAssembly) · Rules engine design · Automated scenario testing · Rapid iteration from daily use"
-  bullets={[
-    'I wrote the spec and made the design calls; Claude Code built it over three days and 19 versions',
-    'On-device background removal puts every clothing photo on the same backdrop',
-    'Swapped a Claude API outfit picker for a free rules engine that works offline',
-    '29 automated scenario tests, no accounts or server, all data stays on the phone',
-  ]}
-  tryHref="https://eganbauersfeld.github.io/outfit-app/"
-  writeupHref="/projects/outfit/"
-/>
-
-<ClaudeProjectCard
-  index="02"
-  accentColor="#4b4a3d"
-  name="Command Center"
-  rundown="A desktop dashboard that pulls my calendar, email, Canvas and to-dos into one view."
-  skills="Connector and API integrations · Scheduled background sync · Data modeling · UI and layout design · Automated QA with a subagent"
-  bullets={[
-    'Connects Google Calendar, Gmail and Canvas, and syncs them on a schedule or on demand',
-    'One data model behind five tabs: Today, Finals, Weekly review, Trips and Projects',
-    'Spots deadlines missing from my calendar and adds them in one click',
-    'Installs as a desktop app with a tray icon and a keyboard shortcut',
-    'A separate subagent checks every update for bugs before it ships',
-  ]}
-  imageSlot="Command Center screenshot"
-/>
-
-<ClaudeProjectCard
-  index="03"
-  accentColor="#7d8fa6"
-  name="Pickup Tracker"
-  rundown="A corner widget that follows a friend from takeoff to the AB1 bus into Boulder and tells me when to leave to pick them up."
-  skills="Design-first prototyping · Real-time data (flight tracking, RTD transit) · Desktop notifications · Reusable Claude skill"
-  bullets={[
-    'Started as a visual mockup from a design subagent, then built and tested from it',
-    'Combines live flight position and landing estimates with RTD bus data and schedules',
-    'Tracks several friends at once and focuses on whoever needs me next',
-    'I packaged the process into a corner widget skill so new widgets take minutes',
-  ]}
-  tryHref="https://claude.ai/artifact/NDFxqrS57yip1ZGkNnBYoz"
-/>
-
-<ClaudeProjectCard
-  index="04"
-  accentColor="#93807a"
-  name="Glance"
-  rundown="The Windows version of Mac Preview: open, mark up, sign and convert PDFs and photos."
-  skills="Full app from a plain-language spec · PDF engine (pdf.js, pdf-lib) · Image processing · Desktop app packaging"
-  bullets={[
-    'Edits text already on a PDF, matching its font and color',
-    'Saved signatures, highlights, shapes, crop and color adjust',
-    'Exports to PDF, PNG, JPEG or WebP, and batch converts photos',
-  ]}
-  tryHref="https://claude.ai/artifact/J4VSi3TvR87P8dAdqAxJrr"
-/>
-</div>
-</section>
-
-<section class="cp-cluster">
-<h2 class="cp-cluster__title">3D and games</h2>
-<div class="cp-cluster__grid cp-cluster__grid--single">
-
-<ClaudeProjectCard
-  index="05"
-  accentColor="#8a9678"
-  image={tinyMeImg}
+  description="A wardrobe app for my phone that suggests outfits based on the weather and what I've worn."
+  image={outfitImg}
+  alt="Outfit closet screen showing clothing photos"
   imagePosition="50% 50%"
-  large
+  href="/projects/outfit/"
+/>
+<ClaudeProjectCard
+  name="Command Center"
+  description="A desktop window that shows my calendar, email, Canvas assignments and to-dos in one place."
+  image={commandCenterImg}
+  alt="Command Center showing upcoming dates and a to-do list"
+  imagePosition="0% 0%"
+  href="/projects/command-center/"
+/>
+<ClaudeProjectCard
   name="Tiny-Me"
-  rundown="A 3D browser game where you're a 15 cm wooden figure defending my apartment from waves of ants."
-  skills="Multi-agent build with subagents · Packaging learnings into reusable skills · Real space to 3D · Physics simulation (three.js, cannon-es) · PBR materials"
-  bullets={[
-    'Built one room first, had Claude package what worked into skills, then used them to build the next room',
-    'Rooms rebuilt from my real apartment, with textures from photos',
-    'Twelve game modes and a 12-level campaign, seven characters with their own weapons and abilities, climbing, ziplines, first and third person',
-    'Modes include ant waves, capture the flag with beer cans, hide and seek with disguises, a stealth heist, floor is lava and a sniper nest',
-    'Level up to unlock characters, play online with friends using a room code, or play solo against bots',
-    'A Unity version is in progress',
-  ]}
-  tryHref="/tiny-me/"
+  description="A browser game set in a 3D model of my apartment, where you play as a 15 cm wooden figure."
+  image={tinyMeImg}
+  alt="3D model of the living room from above"
+  imagePosition="50% 28%"
+  href="/projects/tiny-me/"
 />
 </div>
-</section>
+
+<h2 id="workshop" class="cp-heading">Workshop</h2>
+<p class="cp-intro cp-intro--section">Small things I built because I wanted to use them. You can try them, or take the source and build your own.</p>
+
+<div class="cp-grid">
+<ClaudeProjectCard
+  name="AirPods Handoff"
+  description="A Windows tray app that connects AirPods to a PC, or releases them, with a keyboard shortcut."
+  image={airpodsImg}
+  alt="AirPods Handoff popups for connected and released"
+  links={[
+    { label: 'Download', href: 'https://github.com/eganbauersfeld/airpods-handoff/releases/latest/download/AirPodsHandoff.exe' },
+    { label: 'Source', href: 'https://github.com/eganbauersfeld/airpods-handoff' },
+  ]}
+/>
+<ClaudeProjectCard
+  name="Glance"
+  description="A Windows app for viewing, marking up, signing and converting PDFs and photos, similar to Preview on a Mac."
+  image={glanceImg}
+  alt="Glance with a sample PDF open"
+  imagePosition="0% 0%"
+  links={[
+    { label: 'Download', href: 'https://github.com/eganbauersfeld/glance/releases/latest/download/Glance-Setup.exe' },
+    { label: 'Source', href: 'https://github.com/eganbauersfeld/glance' },
+  ]}
+/>
+<ClaudeProjectCard
+  name="Pickup Tracker"
+  description="A desktop widget that follows a friend's flight and the AB1 bus to Boulder and shows when to leave to pick them up."
+  image={pickupImg}
+  alt="Pickup Tracker with a sample flight from San Francisco to Denver"
+  imagePosition="50% 0%"
+/>
+<ClaudeProjectCard
+  name="Feed"
+  description="A web app that picks a few YouTube videos each day and limits how long I can watch."
+  image={feedImg}
+  alt="Feed asking how many minutes to watch today"
+  links={[
+    { label: 'Open', href: 'https://eganbauersfeld.github.io/video-feed/' },
+    { label: 'Source', href: 'https://github.com/eganbauersfeld/video-feed' },
+  ]}
+/>
+<ClaudeProjectCard
+  name="Task Progress"
+  description="A Claude Code plugin that shows a progress bar and the estimated time left on a task."
+  image={progressImg}
+  alt="Progress bar above a command prompt"
+  links={[{ label: 'Install and source', href: 'https://github.com/eganbauersfeld/task-progress' }]}
+/>
 </div>

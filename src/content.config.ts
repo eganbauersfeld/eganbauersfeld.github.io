@@ -28,7 +28,6 @@ const projects = defineCollection({
     listed: z.boolean().default(true),
     // true widens the page to the home page's width (for tile grids)
     wide: z.boolean().default(false),
-    footerLine: z.string().optional(),
     externalLink: z
       .object({
         label: z.string(),

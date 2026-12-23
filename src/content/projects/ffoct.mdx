@@ -16,11 +16,9 @@ specBar:
     value: Alignment, calibration, z-stack acquisition
   - label: Role
     value: Mechanical design + optical alignment
-footerLine: 'Status: co-authored conference paper · procedures in active lab use'
 ---
 
 import AlternatingBlock from '../../components/AlternatingBlock.astro';
-import PullQuote from '../../components/PullQuote.astro';
 import { Image } from 'astro:assets';
 import setupPhoto from '../../assets/images/ffoct/setup.jpg';
 import clipV1 from '../../assets/images/ffoct/clip-v1.png';
@@ -54,10 +52,6 @@ import graph from '../../assets/images/ffoct/graph.png';
     <li>Detailed lab documentation for reproducibility and collaboration</li>
   </ul>
 </div>
-
-<PullQuote accentColor="#6f7a86">
-Detailed lab documentation for reproducibility enabled continued research and collaboration within the Wilson Laboratory.
-</PullQuote>
 
 <AlternatingBlock image={graph} alt="graph: FF-OCT results, noise-corrected" side="left" aspectRatio="127/60">
 <h3>Outcome</h3>

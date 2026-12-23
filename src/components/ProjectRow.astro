@@ -67,4 +67,21 @@ const { href, index, name, typeLabel, accentColor } = Astro.props;
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
+
+  @media (max-width: 640px) {
+    .project-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .project-row__left {
+      gap: 14px;
+    }
+    .project-row__name {
+      font-size: 24px;
+    }
+    .project-row__type {
+      margin-left: 38px;
+    }
+  }
 </style>

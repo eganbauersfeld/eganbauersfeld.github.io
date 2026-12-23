@@ -34,8 +34,6 @@ const { Content } = await render(project);
     <div class="project-body">
       <Content />
     </div>
-
-    {data.footerLine && <div class="project-detail__footer">{data.footerLine}</div>}
   </main>
 </BaseLayout>
 
@@ -78,15 +76,6 @@ const { Content } = await render(project);
     margin-top: 56px;
     font-family: var(--font-mono);
     font-size: 15px;
-  }
-
-  .project-detail__footer {
-    margin-top: 64px;
-    padding-top: 24px;
-    border-top: 1px solid color-mix(in srgb, var(--color-ink) 13%, transparent);
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--color-muted);
   }
 
   @media (max-width: 900px) {

@@ -19,11 +19,9 @@ specBar:
     value: Professional engineer sign-off
   - label: Status
     value: Validated at 1.5× required load
-footerLine: 'Materials: structural members, gusset plates · Status: load-tested to 1.5× spec'
 ---
 
 import AlternatingBlock from '../../components/AlternatingBlock.astro';
-import PullQuote from '../../components/PullQuote.astro';
 import ConstraintsGrid from '../../components/ConstraintsGrid.astro';
 import render from '../../assets/images/truss/render.png';
 import loadTest from '../../assets/images/truss/load-test.jpg';
@@ -39,11 +37,7 @@ import loadTest from '../../assets/images/truss/load-test.jpg';
   { label: 'Manufacturing', body: 'Hands-on manufacturing and assembly, with technical reports detailing material testing and analysis.', accentColor: '#ab9668' },
 ]} />
 
-<PullQuote accentColor="#ab9668">
-The 22 by 7 inch truss performed with a safety factor of 1.5, withstanding just over 1400 kN.
-</PullQuote>
-
 <AlternatingBlock image={loadTest} alt="photo: 4-point load test" side="right" fit="contain">
 <h3>Outcome</h3>
-<p>This project demonstrated how engineering analysis and material testing translate to real-world performance through detailed documentation and hands-on fabrication.</p>
+<p>The 22 by 7 inch truss held 1.5 times its required load. This project demonstrated how engineering analysis and material testing translate to real-world performance through detailed documentation and hands-on fabrication.</p>
 </AlternatingBlock>

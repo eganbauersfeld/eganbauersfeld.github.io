@@ -1,0 +1,27 @@
+---
+type: build
+title: Command Center
+indexTitle: Command Center
+index: '09'
+accentColor: '#4b4a3d'
+typeLabel: Build / Software
+homeSubtitle: 'Build · Software'
+heroTile:
+  size: small
+listed: false
+---
+
+import { Image } from 'astro:assets';
+import screenshot from '../../assets/images/claude/command-center.jpg';
+
+<div class="single-col wide">
+<p>Command Center is a desktop window that shows my calendar, email, Canvas assignments and to-dos in one place. I made it because I was checking each of them separately every morning to see what was due.</p>
+</div>
+
+<div class="single-col wide">
+<Image src={screenshot} alt="Command Center showing upcoming dates, a quick capture box and a to-do list" style="width:100%;height:auto;display:block;border-radius:14px" />
+</div>
+
+<div class="single-col wide">
+<p>It syncs with Google Calendar, Gmail and Canvas, and opens from the system tray or with a keyboard shortcut. If Canvas has a deadline that isn't on my calendar, it points it out and I can add it with one click.</p>
+</div>

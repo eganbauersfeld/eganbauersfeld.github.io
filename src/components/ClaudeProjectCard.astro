@@ -1,306 +1,115 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import ImagePlaceholder from './ImagePlaceholder.astro';
 
 interface Props {
-  index: string;
   name: string;
-  rundown: string;
-  /** Skills separated by " · ", shown as pills */
-  skills: string;
-  bullets: string[];
-  /** Tile color, from the home page palette */
-  accentColor: string;
-  image?: ImageMetadata;
+  /** One plain sentence saying what it is */
+  description: string;
+  image: ImageMetadata;
+  alt: string;
   imagePosition?: string;
-  /** Width (% of the tile) for a right-side photo panel over a blurred fill, like the home tiles */
-  imagePanel?: number;
-  /** Tall tile, for a cluster with a single project */
-  large?: boolean;
-  tryHref?: string;
-  writeupHref?: string;
-  /** Label for a screenshot slot shown instead of buttons */
-  imageSlot?: string;
+  /** Project page. Makes the whole card a link. */
+  href?: string;
+  /** Download, open or source links, for cards without a project page */
+  links?: { label: string; href: string }[];
 }
 
-const {
-  index,
-  name,
-  rundown,
-  skills,
-  bullets,
-  accentColor,
-  image,
-  imagePosition = '50% 50%',
-  imagePanel,
-  large = false,
-  tryHref,
-  writeupHref,
-  imageSlot,
-} = Astro.props;
-const pills = skills.split('·').map((s) => s.trim()).filter(Boolean);
+const { name, description, image, alt, imagePosition = '50% 50%', href, links = [] } = Astro.props;
 ---
 
-<details class:list={['cp-card', large && 'cp-card--large']} style={`--cp-accent:${accentColor}`}>
-  <summary class:list={['cp-card__tile', image && 'cp-card__tile--photo']}>
-    {image && imagePanel && (
-      <Image src={image} alt="" class="cp-card__photo cp-card__photo--fill" widths={[200]} sizes="200px" />
-    )}
-    {image && (
-      <Image
-        src={image}
-        alt=""
-        class:list={['cp-card__photo', imagePanel && 'cp-card__photo--panel']}
-        style={`object-position:${imagePosition}` + (imagePanel ? `;--panel:${imagePanel}%` : '')}
-        widths={[600, 1200]}
-        sizes="(max-width: 900px) 100vw, 600px"
-      />
-    )}
-    <span class="cp-card__index">{index}</span>
-    <span class="cp-card__toggle" aria-hidden="true"></span>
-    <span class="cp-card__name">{name}</span>
-    <span class="cp-card__rundown">{rundown}</span>
-    <span class="cp-card__pills">
-      {pills.map((pill) => <span class="cp-card__pill">{pill}</span>)}
-    </span>
-  </summary>
-  <div class="cp-card__body">
-    <ul class="cp-card__bullets">
-      {bullets.map((b) => <li>{b}</li>)}
-    </ul>
-    {imageSlot && (
-      <div class="cp-card__image">
-        <slot name="image"><ImagePlaceholder label={imageSlot} aspectRatio="16/10" /></slot>
-      </div>
-    )}
-    {(tryHref || writeupHref) && (
-      <div class="cp-card__actions">
-        {tryHref && <a class="cp-card__btn" href={tryHref} target="_blank" rel="noopener">Try it ↗</a>}
-        {writeupHref && <a class="cp-card__btn cp-card__btn--ghost" href={writeupHref}>Full write-up</a>}
+<article class="cp-card">
+  <Image src={image} alt={alt} class="cp-card__img" style={`object-position:${imagePosition}`} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 400px" />
+  <div class="cp-card__text">
+    <h3 class="cp-card__name">{href ? <a href={href} class="cp-card__cover">{name}</a> : name}</h3>
+    <p class="cp-card__desc">{description}</p>
+    {links.length > 0 && (
+      <div class="cp-card__links">
+        {links.map((link) => <a href={link.href} target="_blank" rel="noopener">{link.label}<span class="sr-only"> {name}</span></a>)}
       </div>
     )}
   </div>
-</details>
+</article>
 
 <style>
-  /* Closed, a card is a home-page tile: color or photo, index top left, title at the bottom.
-     Open, a surface panel with the details drops down under it. */
   .cp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     border-radius: 14px;
     overflow: hidden;
     background: var(--color-surface);
   }
 
-  .cp-card__tile {
-    position: relative;
+  .cp-card__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+  }
+
+  .cp-card__text {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    min-height: 292px;
-    padding: 46px 20px 18px;
-    background: var(--cp-accent);
-    color: var(--color-surface);
-    cursor: pointer;
-    list-style: none;
-    overflow: hidden;
+    flex: 1;
+    padding: 18px 20px 20px;
   }
-  .cp-card--large .cp-card__tile {
-    min-height: 606px;
-    padding: 24px 26px 24px;
+
+  .cp-card .cp-card__name {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.15;
   }
-  .cp-card__tile::-webkit-details-marker {
-    display: none;
+
+  .cp-card .cp-card__desc {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
   }
-  .cp-card__tile:focus-visible {
+
+  /* The project link covers the whole card */
+  .cp-card__cover {
+    color: inherit !important;
+  }
+  .cp-card__cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+  }
+  .cp-card:hover .cp-card__cover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .cp-card__cover:focus-visible {
+    outline: none;
+  }
+  .cp-card__cover:focus-visible::after {
     outline: 2px solid var(--accent-slate);
     outline-offset: -2px;
   }
 
-  .cp-card__tile--photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(20 16 12 / 0.86) 0%, rgb(20 16 12 / 0.5) 50%, rgb(20 16 12 / 0.3) 100%);
-    pointer-events: none;
-  }
-
-  .cp-card__photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform var(--duration-standard) var(--ease-standard);
-  }
-  .cp-card__photo--panel {
-    left: auto;
-    width: var(--panel);
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
-    mask-image: linear-gradient(to right, transparent, #000 22%);
-  }
-  .cp-card__photo--fill {
-    filter: blur(16px) brightness(0.7) saturate(1.1);
-    transform: scale(1.2);
-  }
-  .cp-card__tile--photo:hover .cp-card__photo:not(.cp-card__photo--fill) {
-    transform: scale(1.04);
-  }
-
-  .cp-card__index,
-  .cp-card__toggle,
-  .cp-card__name,
-  .cp-card__rundown,
-  .cp-card__pills {
-    position: relative;
-    z-index: 1;
-  }
-
-  .cp-card__index {
-    position: absolute;
-    top: 16px;
-    left: 18px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-  }
-  .cp-card--large .cp-card__index {
-    top: 20px;
-    left: 24px;
-    font-size: 14px;
-  }
-
-  /* Plus that turns into a minus when open */
-  .cp-card__toggle {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 14px;
-    height: 14px;
-  }
-  .cp-card__toggle::before,
-  .cp-card__toggle::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 6px;
-    width: 14px;
-    height: 2px;
-    background: var(--color-surface);
-    transition: transform var(--duration-fast) var(--ease-standard);
-  }
-  .cp-card__toggle::after {
-    transform: rotate(90deg);
-  }
-  .cp-card[open] .cp-card__toggle::after {
-    transform: rotate(0deg);
-  }
-
-  .cp-card__name {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 24px;
-    line-height: 1.1;
-  }
-  .cp-card--large .cp-card__name {
-    font-size: 34px;
-  }
-
-  .cp-card__rundown {
-    margin-top: 6px;
-    font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.5;
-    color: color-mix(in srgb, var(--color-surface) 87%, transparent);
-  }
-  .cp-card--large .cp-card__rundown {
-    font-size: 14px;
-    max-width: 440px;
-  }
-
-  .cp-card__pills {
+  .cp-card__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 12px;
-  }
-
-  .cp-card__pill {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.02em;
-    color: var(--color-surface);
-    background: rgb(240 234 216 / 0.14);
-    border: 1px solid rgb(240 234 216 / 0.3);
-    border-radius: 10px;
-    padding: 2px 8px;
-    line-height: 1.4;
-  }
-
-  .cp-card__body {
-    padding: 4px 20px 20px;
-  }
-
-  .cp-card__bullets {
-    margin: 0;
-    padding: 14px 0 0 18px;
+    gap: 18px;
+    margin-top: auto;
+    padding-top: 14px;
     font-family: var(--font-body);
     font-size: 15px;
-    line-height: 1.6;
-    color: var(--color-body);
   }
-  .cp-card__bullets li + li {
-    margin-top: 6px;
-  }
-
-  .cp-card__image {
-    margin-top: 16px;
+  .cp-card__links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  .cp-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 16px;
-  }
-
-  .cp-card__btn {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 9px 16px;
-    border-radius: 999px;
-    background: var(--accent-brick);
-    color: var(--color-surface) !important;
-    border: 1px solid var(--accent-brick);
-    transition: opacity var(--duration-fast) var(--ease-standard);
-  }
-  .cp-card__btn:hover {
-    opacity: 0.85;
-  }
-  .cp-card__btn--ghost {
-    background: transparent;
-    color: var(--accent-brick) !important;
-  }
-
-  @media (max-width: 900px) {
-    .cp-card__tile {
-      min-height: 220px;
-    }
-    .cp-card--large .cp-card__tile {
-      min-height: 420px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cp-card__toggle::before,
-    .cp-card__toggle::after,
-    .cp-card__btn,
-    .cp-card__photo {
-      transition: none;
-    }
-    .cp-card__tile--photo:hover .cp-card__photo:not(.cp-card__photo--fill) {
-      transform: none;
-    }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 </style>

@@ -16,11 +16,9 @@ specBar:
     value: Vacuum infusion + ASTM D7264 flexural testing
   - label: Materials
     value: Bio-epoxy resin + washed/unwashed wool, 10–25 wt%
-footerLine: 'Method: vacuum infusion + ASTM D7264 flexural testing · 24 bars tested'
 ---
 
 import AlternatingBlock from '../../components/AlternatingBlock.astro';
-import PullQuote from '../../components/PullQuote.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import { Image } from 'astro:assets';
 import rawWool from '../../assets/images/wool/raw-wool.webp';
@@ -55,12 +53,8 @@ import poster4 from '../../assets/images/wool/poster-4.webp';
 <div class="single-col">
   <span class="alt-block__eyebrow" style="color:#8a7568">Part 3 · Findings</span>
   <h3>Washed vs. unwashed</h3>
-  <p>Unwashed wool performed comparably to washed wool across the loadings tested. Washing is a processing cost and a barrier to using waste wool at scale, so a result this close matters as it lowers the bar for putting the material to use.</p>
+  <p>Unwashed wool performed comparably to washed wool across the loadings tested. Washing is a processing cost and a barrier to using waste wool at scale, so a result this close matters as it lowers the bar for putting the material to use. Skipping the wash also saves energy and allows more of the processing to stay in Ireland.</p>
 </div>
-
-<PullQuote accentColor="#8a7568">
-Removing the washing process greatly reduces the energy required to process wool, and allows it to stay in Ireland
-</PullQuote>
 
 <div class="gallery-grid">
   <Lightbox src={chartStrength} alt="chart: flexural strength, washed vs. unwashed, by wt%" aspectRatio="379/310" />
@@ -89,7 +83,7 @@ Removing the washing process greatly reduces the energy required to process wool
 <div class="single-col wide">
   <span class="alt-block__eyebrow" style="color:#8a7568">The Irish woolscape</span>
   <h3>Why this project exists</h3>
-  <p>Wool used to matter in Ireland. It was a medieval trade tied into rural economies, then shaped by regulation like the Wool Act 1699; industrialization later gave it a manufacturing base through mills. Then it fell apart: falling prices, synthetic fibers, and globalization pushed wool from valuable to something many farmers now pay to have taken away. Today there is a small but real push toward a circular economy, contemporary mills, and craft and heritage uses trying to find wool a place again. This project sits inside that last chapter, an attempt at a new application, and an investigation into the current workings of the wool industry.</p>
+  <p>Wool used to matter in Ireland. It was a medieval trade tied into rural economies, then shaped by regulation like the Wool Act 1699; industrialization later gave it a manufacturing base through mills. Then it fell apart: falling prices, synthetic fibers, and globalization pushed wool from valuable to something many farmers now pay to have taken away. Not every stage of the supply chain exists in Ireland anymore: 90% of wool is shipped abroad for processing, and some of it is shipped back to be made into "Irish-made" products. Today there is a small but real push toward a circular economy, contemporary mills, and craft and heritage uses trying to find wool a place again. This project sits inside that last chapter, an attempt at a new application, and an investigation into the current workings of the wool industry.</p>
 </div>
 
 <div class="single-col wide">
@@ -97,10 +91,6 @@ Removing the washing process greatly reduces the energy required to process wool
   <h3>Field research and interviews</h3>
   <p>Alongside the lab work, conversations across the wool supply chain grounded the project in more than literature. Ann Gunning, a sheep farmer, gave the farmer's-eye view of what happens to wool after shearing. Cushendale, a woollen mill, offered the local textile-processing perspective. Sheep's Wool Insulation spoke to the manufacturer's view of wool as a commercial building material, a direct precedent for using wool in construction. Tabea Dewille, a weaver, showed the slower, craft and heritage end of the woolscape. Solidwool and Thermafleece gave an international view of wool-based products that have already found a market elsewhere.</p>
 </div>
-
-<PullQuote accentColor="#8a7568">
-Not every stage of the supply chain exists in Ireland. 90% of wool is shipped internationally to be processed, then some is shipped back to Ireland to become "Irish-made" products.
-</PullQuote>
 
 <div class="credits">
   <div class="credits__label">Credits</div>

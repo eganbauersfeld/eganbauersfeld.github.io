@@ -1,7 +1,7 @@
 ---
 type: build
 title: Fire Drill
-indexTitle: 'Fire Drill: running a six-person build team'
+indexTitle: 'Fire Drill, a drill-powered vehicle'
 homeTileTitle: Drill-powered vehicle
 index: '01'
 accentColor: '#b0522f'
@@ -19,12 +19,10 @@ specBar:
     value: 13 of 13 team deliverables on time
   - label: Budget
     value: $172 of $200
-footerLine: 'Status: vehicle built and running · Run Off December 3 · final report December 9'
 ---
 
 import { Image } from 'astro:assets';
 import AlternatingBlock from '../../components/AlternatingBlock.astro';
-import PullQuote from '../../components/PullQuote.astro';
 import DeliverableTimeline from '../../components/DeliverableTimeline.astro';
 import teamBus from '../../assets/images/firedrill/team-bus.jpg';
 import cadIso from '../../assets/images/firedrill/cad-iso.jpg';
@@ -40,13 +38,9 @@ import drillPlateFit from '../../assets/images/firedrill/drill-plate-fit.jpg';
 </AlternatingBlock>
 
 <div class="single-col wide">
-<h3>Building the team on purpose</h3>
+<h3>Recruiting the team</h3>
 <p>We didn't wait to get assigned a team. Our lead CAD engineer and I sat down and recruited one, looking for a mix of strengths instead of just friends. I'd worked with one of our manufacturing engineers before and knew she was a strong designer. We also found a student who had spent two summers as a test engineer, so we knew we had our testing lead before day one. Because we recruited each person for a specific job, roles were settled by the first class. I took project manager, a role I felt passionate about.</p>
 </div>
-
-<PullQuote accentColor="#b0522f">
-One person driving, everyone else supporting.
-</PullQuote>
 
 <div class="single-col wide">
 <h3>How we worked</h3>
@@ -55,8 +49,7 @@ One person driving, everyone else supporting.
 </div>
 
 <div class="single-col wide">
-<span class="alt-block__eyebrow" style="color:#b0522f">The receipts</span>
-<h3>Every deliverable, from Gradescope</h3>
+<h3>Deliverables</h3>
 <p>Each bar runs from when we turned something in to when it was due. Early on we were submitting the same day. The Motors and Drills deliverable, a gear-ratio calculation, came down to the last morning and was stressful. After that the team agreed to really hold the 48-hour line, and from then on everything went in days early, including the manufacturing review revisions, which went in 13 days early.</p>
 </div>
 
@@ -65,7 +58,7 @@ One person driving, everyone else supporting.
   start="2026-08-31"
   end="2026-12-10"
   resetDate="2026-09-23"
-  resetLabel="We tightened up here"
+  resetLabel="48-hour buffer kept from here"
   events={[
     { date: '2026-10-05', label: 'Mfg review (early)' },
     { date: '2026-11-04', label: 'Frame tack welded' },
@@ -90,12 +83,12 @@ One person driving, everyone else supporting.
 />
 
 <AlternatingBlock image={welding} alt="A teammate MIG welding the rear dropouts onto the frame" side="right" aspectRatio="4/3">
-<h3>Putting people where they shine</h3>
+<h3>Roles</h3>
 <p>One of our CAD engineers was clearly the strongest at it, so I made him lead CAD and gave him real ownership of the model. He directed the frame work with our second CAD engineer and checked in with me when he needed to, instead of me managing every part. Our testing engineer and one manufacturing engineer teamed up on the drill plate, and the other manufacturing engineer took the pillow blocks and a few other parts. I took the sprockets, the hex drill axle, the sprocket adapter and all of the purchasing.</p>
 </AlternatingBlock>
 
 <div class="single-col wide">
-<p>I also shared leadership on purpose. When our testing engineer started taking charge of assignments, I backed her and let her own them: when a document came up, she'd split it into sections and set the internal due date. That freed me up for the schedule, the shop and purchasing, and the team was better for having more than one person who could run things.</p>
+<p>I also shared leadership. When our testing engineer started taking charge of assignments, I backed her and let her own them: when a document came up, she'd split it into sections and set the internal due date. That freed me up for the schedule, the shop and purchasing, and the team was better for having more than one person who could run things.</p>
 </div>
 
 <div class="fd-gallery">
@@ -105,10 +98,9 @@ One person driving, everyone else supporting.
 </div>
 
 <div class="single-col wide">
-<span class="alt-block__eyebrow" style="color:#b0522f">When something breaks</span>
-<h3>Fix the problem, not the blame</h3>
+<h3>Fixing the head tube</h3>
 <p>The day we went to put the head tube together, I had a feeling it wouldn't fit our fork. I tried it upstairs, and it didn't. My first instinct was to figure out whose part it was. I didn't send that text, because it wouldn't have helped anyone.</p>
-<p style="margin-top:14px">Instead I took it to the shop. The first person I asked said we'd have to redesign the part, which would have cost days. I kept asking and found someone willing to cut it and try a faster fix. While I waited for him, I texted the team the new gusset length we'd need. Our lead CAD engineer had it designed by the time he got to the shop, we welded it in, and the problem was solved that same afternoon. Waiting an hour in the shop without lunch was worth not losing a week.</p>
+<p style="margin-top:14px">Instead I took it to the shop. The first person I asked said we'd have to redesign the part, which would have cost days. I kept asking and found someone willing to cut it and try a faster fix. While I waited for him, I texted the team the new gusset length we'd need. Our lead CAD engineer had it designed by the time he got to the shop, we welded it in, and the problem was solved that same afternoon.</p>
 </div>
 
 <AlternatingBlock image={cadIso} alt="CAD render of the finished drill-powered trike" side="left" aspectRatio="4/3" fit="contain">
@@ -121,7 +113,7 @@ One person driving, everyone else supporting.
 </div>
 
 <div class="tech-details">
-  <h3>By the numbers</h3>
+  <h3>Budget, parts and schedule</h3>
   <ul>
     <li><strong>Budget:</strong> $172.35 spent of $200. We predicted $149 at the manufacturing review; sprockets and hardware ran higher, and donated and provided parts covered the gap.</li>
     <li><strong>Custom parts:</strong> frame, drill plate, pillow blocks, hex drill axle, modified drill sprocket, sprocket adapter, trigger block and dropouts</li>
@@ -130,11 +122,10 @@ One person driving, everyone else supporting.
 </div>
 
 <div class="single-col wide">
-<span class="alt-block__eyebrow" style="color:#b0522f">Looking back</span>
 <h3>What I'd do differently</h3>
 <ul class="fd-lessons">
-  <li><strong>Schedule the wait.</strong> I planned shop time but not time waiting for the shop. The slack I built into the schedule absorbed it, but next time I'd plan for the wait directly.</li>
-  <li><strong>Plan the build day.</strong> On our first welding day all five of us showed up without a clear plan, and there was a lot of standing around. Fifteen minutes with a manufacturing lead the day before would have fixed it.</li>
-  <li><strong>Assign strengths deliberately.</strong> Our testing engineer ran assignments well because it played to her strengths. Next time I'd assign that role on day one instead of waiting for it to show up.</li>
+  <li>I planned shop time but not time waiting for the shop. The slack I built into the schedule absorbed it, but next time I'd plan for the wait directly.</li>
+  <li>On our first welding day all five of us showed up without a clear plan, and there was a lot of standing around. Fifteen minutes with a manufacturing lead the day before would have fixed it.</li>
+  <li>Our testing engineer ran assignments well because it played to her strengths. Next time I'd assign that role on day one instead of waiting for it to show up.</li>
 </ul>
 </div>
