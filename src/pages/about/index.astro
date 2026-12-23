@@ -15,7 +15,10 @@ const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
       </div>
       <div class="about__intro-text">
         <h1 class="about__heading">About</h1>
-        <p class="about__bio">I'm an Integrated Design Engineering student at CU Boulder with a mechanical engineering emphasis and an engineering management concentration. Most of my projects involve designing, building and testing something with a team, often as the project manager. I've also done research on optical imaging at Colorado State University and on waste wool at the University of Limerick in Ireland.</p>
+        <p class="about__bio">I'm an Integrated Design Engineering student at CU Boulder, with a mechanical engineering emphasis and a concentration in engineering management. Most of my work comes down to designing, building and testing something with a team, and more and more often I'm the one running the team.</p>
+        <p class="about__bio">This fall I was project manager for <a href="/projects/firedrill/">Fire Drill</a>, a drill-powered vehicle my six-person team designed, machined and welded. We turned in all 13 deliverables on time and finished under budget. I was also CFO of <a href="/projects/gearloop/">Gear Loop</a>, a backpack accessory venture, where I built the unit economics and helped run 22 customer interviews. Alongside that, I'm a course assistant for undergraduate Thermodynamics, and I research how study abroad builds skills students don't learn in the classroom with CU's Engineering Leadership Program. In November I presented that work on a panel at the CIEE Study Abroad Conference in Cape Town.</p>
+        <p class="about__bio">Before that, I researched <a href="/projects/wool/">composites made from waste sheep's wool</a> at the University of Limerick in Ireland, and <a href="/projects/ffoct/">optical imaging</a> at Colorado State University, where I co-authored a conference paper. In January I'll be in Peru with WindAid, building wind turbines for low-income families, and in March I start an exchange semester at the Munich University of Applied Sciences.</p>
+        <p class="about__bio">I'm a Boettcher Scholar and speak German. Outside of engineering I play trumpet, climb, fly fish and ski.</p>
       </div>
     </div>
 
@@ -78,6 +81,14 @@ const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
     line-height: 1.75;
     color: var(--color-body);
     margin: 0;
+  }
+  .about__bio + .about__bio {
+    margin-top: 16px;
+  }
+  .about__bio a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .about__education {
