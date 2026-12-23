@@ -15,10 +15,17 @@ const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
       </div>
       <div class="about__intro-text">
         <h1 class="about__heading">About</h1>
-        <p class="about__bio">I'm an Integrated Design Engineering student at CU Boulder. The part of engineering I love most is the moment an idea becomes something real: a sketch turns into a model, the model turns into parts, and a team figures out together how to make it all work.</p>
-        <p class="about__bio">I care about who the work is for. My favorite projects have started with a specific person or need: an adaptive PE student, a community food pantry, families who need reliable power. I'm especially drawn to sustainable materials and energy, and to design that makes everyday things more accessible.</p>
-        <p class="about__bio">I've found I'm just as interested in the people side as the hardware: how a team gets organized, how a product becomes a business, and how experiences outside the classroom shape the way engineers think. Travel has been a big part of that for me, and I'm excited for what's next, building wind turbines in Peru and spending a semester in Munich.</p>
-        <p class="about__bio">Lately I've been using AI tools to build things I couldn't have built alone, from everyday apps to a small 3D game. Outside of engineering, you'll find me playing trumpet, climbing, fly fishing or skiing.</p>
+        <p class="about__bio">I'm an Integrated Design Engineering student at CU Boulder. I like building physical things with a team and figuring out how to make them work. I'm based in Boulder, spending January in Peru with WindAid and the spring semester in Munich.</p>
+        <h2 class="about__subhead">Things I'm thinking about</h2>
+        <ul class="about__list">
+          <li><strong>Waste as a material.</strong> How much of what we throw away, like the wool Irish farmers can't sell, could become something useful.</li>
+          <li><strong>Designing for one person.</strong> Some of my best projects started with a specific user, and I think that makes for better engineering than designing for everyone.</li>
+          <li><strong>Why some teams ship.</strong> What makes one team finish early while another scrambles, and how much of that comes down to planning.</li>
+          <li><strong>When a product becomes a business.</strong> Whether the price, the margin and the market all hold up together, and what engineers miss when they skip that question.</li>
+          <li><strong>Learning outside the classroom.</strong> How time abroad builds skills that coursework doesn't, which is also what I research.</li>
+          <li><strong>Building with AI.</strong> How much one person can now make alone, from apps to games, and what that changes about how engineers work.</li>
+        </ul>
+        <p class="about__bio">Outside of engineering I play trumpet, climb, fly fish and ski.</p>
       </div>
     </div>
 
@@ -84,6 +91,29 @@ const LINKEDIN_HREF = 'https://www.linkedin.com/in/egan-bauersfeld';
   }
   .about__bio + .about__bio {
     margin-top: 16px;
+  }
+  .about__subhead {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--color-ink);
+    margin: 32px 0 12px;
+  }
+  .about__list {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--color-body);
+    margin: 0 0 24px;
+    padding-left: 20px;
+  }
+  .about__list li + li {
+    margin-top: 10px;
+  }
+  .about__list strong {
+    color: var(--color-ink);
+    font-weight: 600;
   }
   .about__bio a {
     color: var(--color-ink);
